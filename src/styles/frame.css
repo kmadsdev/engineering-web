@@ -166,6 +166,7 @@ dialog::backdrop{background:#0f141ab3}
 .hit-side{text-align:right;font-size:12px;line-height:18px;flex:none;max-width:38%}
 .search-note{padding:8px 20px 12px;color:var(--text2)}
 
+.guard{display:flex;align-items:center;gap:12px;border-left:4px solid var(--border-status-error);background:var(--background-status-error);border-radius:4px 10px 10px 4px;padding:10px 14px;margin:8px 0}.guard.floating{position:fixed;z-index:60;top:calc(var(--top) + 8px);left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));box-shadow:0 4px 20px #0004}
 /* 200 % zoom on a laptop: the bar has to hold everything */
 @media (max-width:899px){.theme-word{display:none}.search-open{width:min(360px,24vw)}}
 @media (max-width:719px){

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Guard } from './ui'
 import { enhance } from './enhance'
 import { Crumbs, InfoPanel, Nav, SplitPanel, TopBar } from './frame'
 import { About } from './pages/About'
@@ -132,7 +133,7 @@ export function App({ initial }: { initial: PageData }) {
         <InfoPanel />
       </div>
       <SplitPanel />
-      {searching && <Search close={() => setSearching(false)} go={go} />}
+      {searching && <Guard part="search" name="The search" onClose={() => setSearching(false)}><Search close={() => setSearching(false)} go={go} /></Guard>}
       </div>
     </Ctx.Provider>
   )

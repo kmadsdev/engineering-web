@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Component, useEffect, useState, type ReactNode } from 'react'
 import { DEPTHS } from './site'
 import type { Depth } from './types'
 
@@ -47,3 +47,20 @@ export const Progress = ({ value, max, label }: { value: number; max: number; la
 )
 export const Flash = ({ kind, children }: { kind: 'info' | 'ok' | 'warn'; children: ReactNode }) =>
   <div className={`flash f-${kind}`}><Icon name={{ info: 'info', ok: 'check', warn: 'warn' }[kind]} /><div>{children}</div></div>
+
+/** Fails on purpose when the address says `?break=lab` (or player, quiz, search), after the page has been taken over. Only the browser test uses it. */
+function Fuse({ part }: { part: string }) {
+  const [blown, setBlown] = useState(false)
+  useEffect(() => setBlown(new URLSearchParams(location.search).get('break') === part), [part])
+  if (blown) throw new Error(`Forced by ?break=${part}`)
+  return null
+}
+/** A part that fails says so in its own place, and the rest of the page goes on. */
+export class Guard extends Component<{ part: string; name: string; onClose?: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    if (!this.state.failed) return <><Fuse part={this.props.part} />{this.props.children}</>
+    return <p className={`guard${this.props.onClose ? ' floating' : ''}`} role="alert"><span><strong>{this.props.name} stopped working.</strong> The rest of the page still works. Reload the page to try again.</span>{this.props.onClose && <button type="button" className="button small" onClick={this.props.onClose}>Close</button>}</p>
+  }
+}

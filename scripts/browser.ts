@@ -270,6 +270,21 @@ const tests: Record<string, () => Promise<void>> = {
     }
   },
 }
+/** A part that fails says so in its place, and the page around it stays. `?break=` forces the failure. */
+tests.broken = async () => {
+  for (const [part, path, w] of [['lab', '/subjects/system-design/labs/race', 1440], ['lab', '/subjects/system-design', 390], ['player', CA, 1440], ['quiz', CA, 390], ['search', '/subjects/cloud', 1440]] as const) {
+    const p = await browser.newPage({ viewport: { width: w, height: 900 } })
+    await p.goto(`${site.url}${path}?break=${part}${part === 'player' ? '#rr-10' : part === 'quiz' ? '#check' : ''}`, { waitUntil: 'networkidle' })
+    if (part === 'search') await p.keyboard.press('/')
+    const note = p.locator('.guard').first()
+    await note.waitFor({ state: 'visible' })
+    ok(/stopped working/.test(await note.innerText()), `broken ${part}: no sentence`)
+    ok(await p.locator('main h1').isVisible() && (await p.locator('main').innerText()).length > 200, `broken ${part}: the page is gone`)
+    if (part === 'search') { await p.locator('.guard button').click(); ok(!(await p.locator('.guard').count()), 'broken search: the note stays') }
+    if (part === 'player') ok(await p.locator('#rr-11').count() > 0 && await p.locator('.lab').count() > 0, 'broken player: topics or labs are gone')
+    await p.close()
+  }
+}
 for (const [name, run] of Object.entries(tests)) {
   if (only && only !== name) continue
   const t = performance.now()

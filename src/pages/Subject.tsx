@@ -7,7 +7,7 @@ import { Quiz } from '../quiz'
 import { BASE, plural, subjectAt, url } from '../site'
 import { getSaved, save, toggleRead, useSaved } from '../store'
 import type { Block, LinkRef, Program, Section, SubjectPage } from '../types'
-import { Container, DepthMark, Flash, Icon } from '../ui'
+import { Container, DepthMark, Flash, Guard, Icon } from '../ui'
 
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -16,7 +16,7 @@ const Raw = memo(({ html, n }: { html: string; n: number }) =>
   <div className="prose" data-raw={n} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />)
 
 const Blocks = ({ blocks, numbers }: { blocks: Block[]; numbers: Map<Block, number> }) =>
-  <>{blocks.map((b, i) => (b.t === 'html' ? <Raw key={i} html={b.html} n={numbers.get(b)!} /> : <MotionPlayer key={b.src} motion={b} />))}</>
+  <>{blocks.map((b, i) => (b.t === 'html' ? <Raw key={i} html={b.html} n={numbers.get(b)!} /> : <Guard key={b.src} part="player" name="This slow motion"><MotionPlayer motion={b} /></Guard>))}</>
 
 function numbersOf(page: SubjectPage) {
   const map = new Map<Block, number>()
@@ -158,7 +158,7 @@ export function Subject({ page }: { page: SubjectPage }) {
             {i + 1 < count && <div className="next"><button type="button" className="button primary" onClick={() => open(i + 1)}>Next: {page.levels[i + 1]?.tab ?? 'Check yourself'} <Icon name="right" /></button></div>}
           </div>
         ))}
-        {check && <div id="check" className="panel-level" data-level={count - 1} data-closed="" suppressHydrationWarning role="tabpanel" aria-labelledby="tab-check"><Quiz page={page} /></div>}
+        {check && <div id="check" className="panel-level" data-level={count - 1} data-closed="" suppressHydrationWarning role="tabpanel" aria-labelledby="tab-check"><Guard part="quiz" name="The check"><Quiz page={page} /></Guard></div>}
       </div>
     </article>
   )
