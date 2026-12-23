@@ -45,3 +45,15 @@ Each one: what was decided, why, and what was rejected.
 26. **Colors of code are the site's own**, because the tokens have none. They were checked for contrast in both themes.
 27. **Outlines have dashed borders and no white containers**, and in lists they're gray. That a page isn't finished should be seen before it's read.
 28. **The About page says that an AI model wrote most of the texts and this site.** A reader should know that before relying on a number. The owner can change the sentence in `src/pages/About.tsx`.
+
+## Review (second agent, round 1)
+
+29. **The search compares words without a regular expression.** The words "stale-set race" made an invalid expression, and the error emptied the whole window. A test now searches for words with signs in them. Rejected: escaping the signs, which is what failed.
+30. **A first visit shows no "0 of 549".** The progress line says how many topics the finished pages have and how one is counted. The bar appears with the first topic that's marked as read. A zero is a discouraging first sentence.
+31. **"Open on its own page" instead of "Open alone".** A label says what happens after the click.
+32. **A link to a topic moves the keyboard's place to that topic**, as a link inside of a page does in a browser. Before, the next Tab started at the top of the page. Not while the search is still open.
+33. **Headings inside a lab keep their look and get their level from the lab's frame** (`aria-level`). A lab stands under an `h1`, an `h2` or an `h3`, and a fixed `h4` skipped levels.
+34. **A lab's red line says the reason, not only the limit**: how much reaches the database, how much it can answer, and what happens to the rest. The switch of the replay is called "The price is: not in the cache / in the cache", because "The copy is: missing / there" needs the page to be understood.
+35. **What a lab makes up is marked in the lab**, not only here: the office computer and its port in "Follow a packet".
+36. **Between 720 and 899 px the top bar drops the word of the theme and narrows the search.** That's a laptop at 200 % zoom, where "About" stood outside of the window and the page scrolled sideways.
+37. **The About page names Cloudflare.** The site itself has no accounts and sets no cookies, and progress stays in the browser. Cloudflare delivers the site and counts visits with a small script of its own, a setting of the whole domain. The site doesn't block it. The earlier sentence said that nobody counts visitors, which wasn't true.

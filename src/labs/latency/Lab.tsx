@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Status } from '../../ui'
 import { fmt, Pick, useSettled } from '../kit'
+import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
 import { FEELS, FIRST, human, LADDER, request, show, showHuman, type Choice } from './model'
 
@@ -21,7 +22,7 @@ export default function Latency({ onSolved }: LabProps) {
   let sum = 0
   return (
     <div className="latency">
-      <h4>One scale for every wait</h4>
+      <LabHeading>One scale for every wait</LabHeading>
       <div className="lab-row">
         <Pick label="Scale" value={scale} options={[['log', 'Each step × 10'], ['true', 'True to size']]} onChange={setScale} />
         <Pick label="Time" value={slow ? 'human' : 'real'} options={[['real', 'Real'], ['human', 'If the first took 1 second']]} onChange={(v) => setSlow(v === 'human')} />
@@ -29,7 +30,7 @@ export default function Latency({ onSolved }: LabProps) {
       <ol className="ladder">{LADDER.map((x) => <li key={x.name}><span>{x.name}</span><div className="tor-track"><i style={{ left: 0, width: `${Math.max(0.15, width(x.ns))}%` }} /></div><b>{slow ? showHuman(human(x.ns)) : show(x.ns)}</b></li>)}</ol>
       <p className="note">{scale === 'true' ? 'True to size only the last rows can be seen. That’s why the other scale exists: each step to the right is ten times as long.' : slow ? 'If the nearest memory took one second, an answer from another continent would take almost six years.' : 'The first row is 180 million times as fast as the last.'}</p>
 
-      <h4>Build a request</h4>
+      <LabHeading>Build a request</LabHeading>
       <p>Lia is in Brazil and opens her feed. Change how the app works until the answer is there in under {FEELS} ms. Below that, a person feels no delay.</p>
       <div className="lab-row">
         <Pick label="Servers" value={c.place} options={[['virginia', 'Virginia'], ['saopaulo', 'São Paulo']]} onChange={(place) => pick({ place })} />

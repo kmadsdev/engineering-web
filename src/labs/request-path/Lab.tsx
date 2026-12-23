@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Icon, Status } from '../../ui'
 import { Fact, fmt, Pick, Range, useCalm, useSettled, useWide } from '../kit'
+import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
 import { lowestHit, run, SHOP, TRIPS, type Setting } from './model'
 
@@ -82,7 +83,7 @@ export default function RequestPath({ onSolved }: LabProps) {
         <p aria-live="polite">{r.full ? <><Status kind="bad">The database gives up.</Status> {fmt(r.misses)} questions a second reach it, and it can answer {fmt(SHOP.limit)}. The rest is sent away.</> : r.programBusy > 1 ? <><Status kind="bad">Too few copies of the program.</Status> They can’t take all the questions. Add copies.</> : <Status kind="ok">Everybody is served.</Status>}</p>
       </div>
       <div className="replay">
-        <h4>Follow one shopper</h4>
+        <LabHeading>Follow one shopper</LabHeading>
         <div className="replay-bar">
           {s.cache && <Pick label="The price is" value={kind} options={[['miss', 'not in the cache'], ['hit', 'in the cache']]} onChange={setKind} />}
           <div className="motion-buttons">

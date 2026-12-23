@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Icon, Status } from '../../ui'
 import { fmt, Pick, useCalm, useSettled } from '../kit'
+import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
 import { CLIENTS, dropped, FIRST, walk, type Client, type Place, type Rules } from './model'
 
@@ -44,15 +45,15 @@ export default function Packet({ onSolved }: LabProps) {
       {client.id === 'windows' && <p className="note">The office computer and its port {client.port} are made up for this lab. The page gives only the range that Windows picks from.</p>}
       <ol className="walk" aria-live="polite">{w.stops.slice(0, at + 1).map((s, i) => <li key={i}>{s.ok ? <Status kind="ok">{WHERE[s.place]}, way {s.way}</Status> : <Status kind="bad">{WHERE[s.place]}, way {s.way}</Status>}<span>{s.says}</span></li>)}{at < 0 && <li className="note">Send a packet to see where it stops.</li>}</ol>
       {ended && <p className={`verdict-box ${w.result === 'connected' ? 'ok' : w.result === 'refused' ? 'info' : 'bad'}`} role="status"><Status kind={RESULT[w.result][0]}>{RESULT[w.result][1]}</Status> <span>{w.result === 'refused' ? 'A quick no means that the packets go through, and only the program is missing.' : w.result === 'silence' && w.answer ? 'The database says that it answered, and the client says that nobody did. Both are right.' : w.result === 'silence' ? 'A filter never says no. It says nothing.' : ''}</span></p>}
-      <h4>The rules</h4>
+      <LabHeading>The rules</LabHeading>
       <div className="packet-rules">
         <Pick label="Gate, way in" value={r.gateIn ? 'yes' : 'no'} options={[['no', 'No line'], ['yes', 'Port 5432']]} onChange={(v) => set({ gateIn: v === 'yes' })} />
         <Pick label="Door, way in" value={r.door ? 'yes' : 'no'} options={[['no', 'Nobody'], ['yes', 'Port 5432']]} onChange={(v) => set({ door: v === 'yes' })} />
         <Pick label="Database program" value={r.program ? 'yes' : 'no'} options={[['no', 'Stopped'], ['yes', 'Running']]} onChange={(v) => set({ program: v === 'yes' })} />
         <Pick label="Gate, way out" value={r.gateOut} options={[['none', 'No line'], ['linux', '32768 to 60999'], ['all', '1024 to 65535']]} onChange={(v) => set({ gateOut: v })} />
       </div>
-      <div className="answers two">{CLIENTS.map((c, i) => <section key={c.id} className={results[i] === 'connected' ? 'yes' : 'no'}><h4>{c.name}</h4><p><Status kind={RESULT[results[i]][0]}>{RESULT[results[i]][1]}</Status></p></section>)}</div>
-      <h4>What the flow log of the database says</h4>
+      <div className="answers two">{CLIENTS.map((c, i) => <section key={c.id} className={results[i] === 'connected' ? 'yes' : 'no'}><LabHeading>{c.name}</LabHeading><p><Status kind={RESULT[results[i]][0]}>{RESULT[results[i]][1]}</Status></p></section>)}</div>
+      <LabHeading>What the flow log of the database says</LabHeading>
       <div className="table-frame" role="region" tabIndex={0} aria-label="Flow log"><table className="grid log"><thead><tr><th>From</th><th>Port</th><th>To</th><th>Port</th><th>Verdict</th></tr></thead><tbody>
         <tr><td>{client.address}</td><td>{client.port}</td><td>10.40.96.15</td><td>5432</td><td><Status kind={w.question === 'ACCEPT' ? 'ok' : 'bad'}>{w.question}</Status></td></tr>
         {w.answer && <tr><td>10.40.96.15</td><td>5432</td><td>{client.address}</td><td>{client.port}</td><td><Status kind={w.answer === 'ACCEPT' ? 'ok' : 'bad'}>{w.answer}</Status></td></tr>}

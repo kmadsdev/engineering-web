@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Icon, Status } from '../../ui'
 import { useSettled } from '../kit'
+import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
 import { CALLERS, CHECKS, decide, FIRST, RULES, type Rule } from './model'
 
@@ -23,7 +24,7 @@ export default function Policy({ onSolved }: LabProps) {
       ))}</div>
       <div className="answers">{CALLERS.map((c, i) => { const a = answers[i]; return (
         <section key={c.id} className={a.allow ? 'yes' : 'no'}>
-          <h4>{c.name}</h4><p className="note">{c.what}</p>
+          <LabHeading>{c.name}</LabHeading><p className="note">{c.what}</p>
           <p role="status">{a.allow ? <Status kind="ok">Gets the file</Status> : <Status kind="bad">Refused at check {a.stop}</Status>}</p>
           <ol>{CHECKS.map((q, k) => { const n = k + 1, st = n < a.stop ? 'pass' : n === a.stop ? 'stop' : 'later'; return <li key={q} className={st}><span className="tick">{st === 'later' ? '·' : <Icon name={st === 'pass' ? 'check' : 'cross'} size={14} />}</span><span>{q}{n === a.stop && <b> {a.by === 'no yes' ? 'Nobody says yes.' : a.by === 'not inside' ? 'No.' : <><code>{a.by}</code> fits.</>}</b>}{st === 'later' && <span className="vh"> (not asked)</span>}</span></li> })}</ol>
         </section>) })}</div>

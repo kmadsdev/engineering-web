@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Status } from '../../ui'
 import { Fact, fmt, Stepper, useSettled } from '../kit'
+import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
 import { evaluate, leader, NAMES, PRESETS, refusedInFailover, REGION, spareCost, survivesAny, totalVcpu, type Plan } from './model'
 
@@ -26,7 +27,7 @@ export default function Zones({ onSolved }: LabProps) {
       <div className="zone-row">
         {NAMES.map((name, i) => (
           <section key={name} className={`zone${down[i] ? ' down' : ''}`} aria-label={`Zone ${name}`}>
-            <header><h4>Zone {name}</h4>{down[i] ? <Status kind="bad">Under water</Status> : <Status kind="ok">Running</Status>}</header>
+            <header><LabHeading>Zone {name}</LabHeading>{down[i] ? <Status kind="bad">Under water</Status> : <Status kind="ok">Running</Status>}</header>
             <div className="racks" aria-hidden="true">{Array.from({ length: 6 }, (_, k) => <span key={k} className={k < p.parts[i] ? 'rack on' : 'rack'}><i /><i /><i /></span>)}</div>
             <div className="zone-line"><span>Servers<small>{fmt(p.parts[i] * REGION.part)} vCPU</small></span><Stepper label={`Servers in zone ${name}`} value={p.parts[i]} min={0} max={6} onChange={(v) => setP({ ...p, parts: set3(p.parts, i, v) })} /></div>
             <div className="disks" aria-hidden="true">{Array.from({ length: 3 }, (_, k) => <span key={k} className={k < p.copies[i] ? 'disk on' : 'disk'}>{k === 0 && !down[i] && i === (down[lead] && r.orders === 'pause' ? newLeader : lead) ? 'leader' : ''}</span>)}</div>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Status } from '../../ui'
 import { Fact, fmt, Range } from '../kit'
+import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
 import { estimate, FIXED, NAMES, PRACA, RANGE, tornado, type Inputs } from './model'
 
@@ -56,7 +57,7 @@ export default function Estimator({ onSolved }: LabProps) {
         <ul className="legend">{([['Machines', e.compute, 1], ['Disks', e.disks, 4], ['Data to the internet', e.out, 5]] as const).map(([name, v, c]) => <li key={name} style={{ '--c': `var(--charts-palette-categorical-${c})` } as React.CSSProperties}><i />{name} <b>${fmt(v)}</b></li>)}</ul>
       </div>
       <div className="replay">
-        <h4>Which guess moves the bill most?</h4>
+        <LabHeading>Which guess moves the bill most?</LabHeading>
         <p>Nobody knows these six values for sure. Each may be wrong by the factor behind its name. Which one would you measure first?</p>
         <div className="guesses">{ORDER.map((k) => <button key={k} type="button" className="button" aria-pressed={guess === k} onClick={() => pick(k)}>{NAMES[k]} <small>× or / {RANGE[k]}</small></button>)}</div>
         {guess && <>

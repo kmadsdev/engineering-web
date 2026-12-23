@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Status } from '../../ui'
 import { Fact, fmt, Range, useSettled } from '../kit'
+import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
 import { CLUSTER, enough, loads, nodeOf, slotOf } from './model'
 
@@ -29,7 +30,7 @@ export default function LoseANode({ onSolved }: LabProps) {
         <Fact name="Shoppers" state={over ? (guard ? 'warn' : 'bad') : 'ok'} note={over ? (guard ? 'get an old page or an error' : 'soon nearly everybody waits too long') : 'everybody gets an answer'}>{over ? (guard ? `${fmt((refused / CLUSTER.reads) * 100, 1)} of 100 lose` : 'all suffer') : 'served'}</Fact>
       </dl>
       <div className="lab-row"><button type="button" className="button" aria-pressed={guard} onClick={() => setGuard(!guard)}>{guard ? 'Remove the limit at the database' : 'Put a limit in front of the database'}</button>{dead.length > 0 && <button type="button" className="button quiet" onClick={() => setDead([])}>Switch all nodes on</button>}</div>
-      <div className="keyfind"><h4>Where does a copy live?</h4>
+      <div className="keyfind"><LabHeading>Where does a copy live?</LabHeading>
         <label>Name of the copy <input type="text" value={key} maxLength={60} spellCheck={false} onChange={(e) => setKey(e.target.value)} /></label>
         <p aria-live="polite">It gets number <b>{fmt(slot)}</b> of {fmt(CLUSTER.slots)}, so it lives on <b>node {home + 1}</b>. {dead.includes(home) ? <Status kind="bad">That node is off: ask the database</Status> : <Status kind="ok">That node answers</Status>}</p>
         <p className="note">The number comes from the name alone (CRC16), so every program finds the node without asking anybody.</p></div>
