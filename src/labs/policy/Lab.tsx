@@ -16,6 +16,7 @@ export default function Policy({ onSolved }: LabProps) {
   return (
     <div className="policy">
       <p className="note">The program <code>checkout</code> of a ticket shop reads the seat map of a hall. The file is in a storage bucket of another account. Its keys were handed out at 08:40, and somebody copied them. Turn sentences on and off, and see who gets the file.</p>
+      <p className="short" aria-hidden="true"><b>Shop</b> {shop.allow ? <Status kind="ok">gets it</Status> : <Status kind="bad">refused</Status>} <b>Thief</b> {thief.allow ? <Status kind="bad">gets it</Status> : <Status kind="ok">refused</Status>}</p>
       <div className="rules">{RULES.map((x) => (
         <label key={x.id} className={`rule ${x.kind}${r[x.id] ? ' on' : ''}`}><input type="checkbox" role="switch" checked={r[x.id]} onChange={() => set({ ...r, [x.id]: !r[x.id as Rule] })} />
           <span><b><i>{KIND[x.kind]}</i> {x.says}</b><small>{x.where} · <code>{x.id}</code></small></span></label>

@@ -119,7 +119,32 @@ export async function loadContent() {
       intro: [{ t: 'html', html: p.intro }], needs: p.needs, needsNote: p.needsNote, leads: p.leads, levels: p.levels, groups: p.groups, programs, quiz: p.depth === 'deep' ? p.quiz : [],
     }
   }
-  return { areas, pages, files, credits, problems }
+  return { areas, pages, files, credits, problems, loose: repairAnchors(pages) }
+}
+
+/** A page of the archive can link to a topic that got another number since. The link then goes to the top of the page, and the build says so. */
+function repairAnchors(pages: PageData[]): string[] {
+  const places = new Map<string, Set<string>>()
+  const htmls = (p: SubjectPage) => [...p.intro, ...p.levels.flatMap((l) => [...l.intro, ...l.sections.flatMap((s) => s.blocks)])]
+  for (const p of pages) if (p.kind === 'subject') {
+    const ids = new Set(['check', 'programs', ...p.levels.flatMap((l) => [l.id, ...l.sections.map((s) => s.id)]), ...p.groups.flatMap((g) => g.topics!.map((t) => t.code.toLowerCase())), ...p.programs.map((x) => programId(x.file))])
+    for (const b of htmls(p)) if (b.t === 'html') for (const m of b.html.matchAll(/ id="([^"]+)"/g)) ids.add(m[1])
+    places.set(`${BASE}/${p.path}`, ids)
+  }
+  const loose: string[] = []
+  for (const p of pages) if (p.kind === 'subject') {
+    const own = `${BASE}/${p.path}`
+    const fix = (s: string) => s.replace(/href="([^"#]*)#([^"]+)"/g, (all, path: string, id: string) => {
+      const ids = places.get(path || own)
+      if (!ids || ids.has(id)) return all
+      loose.push(`${p.path}: ${path || 'the page itself'} has no place #${id}`)
+      return `href="${path || own}"`
+    })
+    for (const b of htmls(p)) if (b.t === 'html') b.html = fix(b.html); else b.caption = fix(b.caption)
+    for (const r of [...p.needs, ...p.leads]) if (r.href) r.href = fix(`href="${r.href}"`).slice(6, -1)
+    for (const q of p.quiz) { q.says = fix(q.says); q.truth = fix(q.truth) }
+  }
+  return loose
 }
 
 export const programId = (file: string) => 'file-' + file.toLowerCase().replace(/[^a-z0-9]+/g, '-')

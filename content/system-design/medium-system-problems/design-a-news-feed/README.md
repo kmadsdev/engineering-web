@@ -224,7 +224,7 @@ Open a social app, and you've rung the bell. Somewhere a program takes a list th
 How large are those lists, what happens in the milliseconds after the bell, and how much does it cost to guess what Rui likes?
 
 # Level 2: How it works
-The town grows. The newspaper is now an app called **Praça**, with 50 million readers a day instead of 2,000. Ana, Lua and Rui are still there, but Ana has 200 followers now, Rui follows 312 people, and Lua has 20 million fans.
+The town grows. The newspaper is now an app called **Praça**, with 50 million readers a day instead of 2,000. Ana, Lua and Rui are still there, but Ana has 200 followers now, Rui follows 300 people, and Lua has 20 million fans.
 
 These words are used from here on:
 
@@ -262,7 +262,7 @@ Praça is invented. It's the same app as in [Back-of-the-Envelope Math](../../ca
 | Feed opens | 500 M a day = 5,787/s on average, 17,000/s at the peak | set, calc |
 | Posts | 10 M a day = 116/s, 340/s at the peak, 2 KB each with everything that belongs to them | set, calc |
 | Followers of an average post | 200 with a tray, and 100 more who haven't come for a while and have none | set |
-| Rui | follows 312 accounts, 3 of them famous | set |
+| Rui | follows 300 accounts, 3 of them famous | set |
 | Famous | more than 100,000 followers: a wall instead of notes. On a given day 441 such accounts post. Lua has 20 M | set, the 441 from [Fan-Out](../../core-trade-offs/fan-out-on-write-vs-on-read/README.md) |
 | Tray | at most 800 notes of 16 B, for 50 M people, in 2 copies | set, 800 was Twitter's number in 2013 |
 | Fan-out | 6 worker machines manage 100,000 notes/s | set |
@@ -314,7 +314,7 @@ one post for 20 M trays, with 31,944 notes/s to spare: 626 s
 
 By hand (calc): 10,000,000 posts / 86,400 seconds = 116/s. The evening is 2.94 times as busy: 340/s. Times 200 trays: 68,056 notes/s, of 100,000 that are possible.
 
-- **Pushing is cheaper than pulling.** Without trays, 17,000 opens/s would each have to look at 312 lists: 5.3 million lookups/s. With trays it's 68,056 notes and 17,000 tray reads. [Fan-Out on Write vs on Read](../../core-trade-offs/fan-out-on-write-vs-on-read/README.md) owns this comparison.
+- **Pushing is cheaper than pulling.** Without trays, 17,000 opens/s would each have to look at 300 lists: 5.1 million lookups/s. With trays it's 68,056 notes and 17,000 tray reads. [Fan-Out on Write vs on Read](../../core-trade-offs/fan-out-on-write-vs-on-read/README.md) owns this comparison.
 - **For Lua the total isn't the problem, the moment is.** Her 20 million fans open the app ten times a day each, so looking her up is more work than writing 20 million notes. But one post of hers would bring all these notes *at once*. In the evening the workers have 31,944 notes/s to spare, so it would take 626 s, more than ten minutes, and everybody else's notes would wait in between.
 - **Rui's feed runs dry.** 40 new notes a day arrive in an average tray. But ten opens with 20 posts each are 200 places. So after a few opens an average person has seen everything. This is why apps fill up with **suggested posts** from accounts you don't follow, or tell you that you've reached the end: Instagram introduced "You're All Caught Up" in 2018, for people who have seen all posts of the last two days [[8]](#r8).
 
@@ -489,7 +489,7 @@ Praça has 300 M accounts, and 50 M come on a given day. Of the 300 followers of
 
 With trays for everybody, more notes would come in than the workers can place, and the queue would grow all evening.
 
-- **Waking up.** When somebody comes back after months, the feed server finds no tray and builds one: 309 lists, the last 20 posts of each, sorted, the first 800 kept. It costs the database 10 ms (set) instead of a tray read of 0.25 ms, and it happens once.
+- **Waking up.** When somebody comes back after months, the feed server finds no tray and builds one: 297 lists, the last 20 posts of each, sorted, the first 800 kept. It costs the database 10 ms (set) instead of a tray read of 0.25 ms, and it happens once.
 - **Who's active** is a choice about memory. Twitter counted everybody who had logged in within 30 days, and could change that with the space in its cache [[2]](#r2). This page counts 50 M trays, as if the same people came every day. With a rule of 30 days there are more, and each further 10 M trays are 128 GB per copy (calc).
 
 <a id="tc-14"></a>
@@ -855,7 +855,7 @@ $ python3 evening.py cures
 <a id="fa-27"></a>
 ## `FA-27` Timeline Cache Loss
 <!-- Failures |  | What happens if all 50 million trays are gone at once -->
-One tray on the floor is ten minutes of work for Iris, and for Praça 10 ms. The question is how many fall at once. The database can rebuild 10,000 trays a second (set). That's a strong one: 10,000 × 309 lists = 3.1 M lookups/s (calc), more than half of what a feed without any trays would need. With a weaker one, everything below takes longer.
+One tray on the floor is ten minutes of work for Iris, and for Praça 10 ms. The question is how many fall at once. The database can rebuild 10,000 trays a second (set). That's a strong one: 10,000 × 297 lists = 3.0 M lookups/s (calc), more than half of what a feed without any trays would need. With a weaker one, everything below takes longer.
 
 - **One of the 27 machines, with its copy**: 17,000 / 27 = 630 opens/s find no tray, at first. All are rebuilt on the spot. Rui waits 10 ms longer.
 - **All of them**, for example after a wrong command or a bad update: 17,000 opens/s need a tray, and 10,000 get one.

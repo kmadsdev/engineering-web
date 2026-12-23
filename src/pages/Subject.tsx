@@ -149,8 +149,8 @@ export function Subject({ page }: { page: SubjectPage }) {
       <div ref={panels}>
         {page.levels.map((l, i) => (
           <div key={l.id} id={l.id} className="panel-level" data-level={i} data-closed={i ? '' : undefined} suppressHydrationWarning role={tabs ? 'tabpanel' : undefined} aria-labelledby={tabs ? `tab-${l.id}` : undefined}>
-            {l.title && <div className="level-head"><h2>{l.title}</h2><Blocks blocks={l.intro} numbers={numbers} />
-              <p className="note">{[l.audience, l.minutes && `about ${l.minutes} minutes`].filter(Boolean).join(' · ')}</p></div>}
+            {l.title && <div className="level-head"><h2>{l.title}</h2>
+              <p className="note">{[l.audience, l.minutes && `about ${l.minutes} minutes`].filter(Boolean).join(' · ')}</p><Blocks blocks={l.intro} numbers={numbers} /></div>}
             {l.sections.map((s, k) => <Topic key={s.id} page={page} section={s} numbers={numbers} read={read.includes(s.id)} first={s.group !== l.sections[k - 1]?.group ? s.group : ''} />)}
             {page.programs.length > 0 && (tabs ? l.id === 'build-your-own' : i === page.levels.length - 1) && <Programs page={page} />}
             {i + 1 < count && <div className="next"><button type="button" className="button primary" onClick={() => open(i + 1)}>Next: {page.levels[i + 1]?.tab ?? 'Check yourself'} <Icon name="right" /></button></div>}

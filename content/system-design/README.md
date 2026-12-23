@@ -58,7 +58,7 @@ flowchart LR
     <tr><td nowrap><code>AD-07.12</code></td><td><a href="core-trade-offs/stateless-vs-stateful-services/README.md">Stateless vs Stateful Services</a></td><td>Where the memory of a request lives, and what that choice does to deploys, failures and speed</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.13</code></td><td><a href="core-trade-offs/synchronous-vs-asynchronous-communication/README.md">Synchronous vs Asynchronous Communication</a></td><td>Which work the caller must wait for, and what you owe the caller when it doesn't</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.14</code></td><td><a href="core-trade-offs/push-vs-pull/README.md">Push vs Pull</a></td><td>Who starts the transfer, and therefore who must know the other side's address, speed and progress</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.15</code></td><td><a href="core-trade-offs/fan-out-on-write-vs-on-read/README.md">Fan-Out on Write vs on Read</a></td><td>Whether to do the work when one person posts or when a million people look, and where the line is</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.15</code></td><td><a href="core-trade-offs/fan-out-on-write-vs-on-read/README.md">Fan-Out on Write vs on Read</a></td><td>Whether to do the work when one person posts or when a million people look, and where the line is</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.16</code></td><td><a href="core-trade-offs/simplicity-vs-flexibility/README.md">Simplicity vs Flexibility</a></td><td>Which future to pay for today, and how to price an option that you may never use</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.17</code></td><td><a href="core-trade-offs/control-plane-vs-data-plane/README.md">Control Plane vs Data Plane</a></td><td>Which part of a system may be down for an hour without a customer noticing, and how to keep it that way</td><td>plan</td></tr>
     <!-- Architecture Records -->
@@ -171,7 +171,7 @@ flowchart LR
     <h3>Cache Operations</h3>
     <h8>Scaling & Caching</h8></td>
     <td nowrap><code>AD-07.79</code></td><td><a href="cache-operations/cache-layers/README.md">Cache Layers</a></td><td>Which of seven caches between a finger and a disk served this byte, and which one served it wrong</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.80</code></td><td><a href="cache-operations/eviction-policies/README.md">Eviction Policies (LRU, LFU, TTL)</a></td><td>Which entry to throw away when memory is full, and how much hit ratio the right choice is worth</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.80</code></td><td><a href="cache-operations/eviction-policies/README.md">Eviction Policies (LRU, LFU, TTL)</a></td><td>Which entry to throw away when memory is full, and how much hit ratio the right choice is worth</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.81</code></td><td><a href="cache-operations/cache-invalidation/README.md">Cache Invalidation</a></td><td>How a copy learns that it's wrong, and how to measure how often it doesn't</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.82</code></td><td><a href="cache-operations/cache-stampede/README.md">Cache Stampede</a></td><td>Why one expired key can take down a database, and which of four doors keeps the herd out</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.83</code></td><td><a href="cache-operations/hot-keys/README.md">Hot Keys</a></td><td>What to do when one key gets more reads than one cache server can answer</td><td>plan</td></tr>

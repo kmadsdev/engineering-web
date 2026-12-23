@@ -58,7 +58,18 @@ const inspect = (page: Page) => page.evaluate((room) => {
   return out
 }, page.viewportSize()!.width)
 
+/** The room that is kept for a lab until it has loaded. If it's wrong, the text below it jumps. */
+async function room() {
+  for (const l of LABS) for (const [i, w] of [1440, 390].entries()) {
+    const t = l.topics[0], page = await open(`/${t.path}#${t.id}`, { w })
+    await page.locator(`#lab-${l.id}`).scrollIntoViewIfNeeded()
+    const h = await page.locator(`#lab-${l.id} .lab-body[data-ready]`).evaluate((e) => e.getBoundingClientRect().height)
+    ok(Math.abs(h - l.height[i]) < 60, `${l.id} ${w}: ${Math.round(h)} px high, ${l.height[i]} are kept`)
+    await page.close()
+  }
+}
 const tests: Record<string, () => Promise<void>> = {
+  room,
   async pages() {
     const paths = ['/', '/subjects/system-design', '/subjects/cloud', CA, `${CA}#rr-10`, `${CA}#check`, '/subjects/system-design/caching-strategies/read-through', '/subjects/system-design/core-trade-offs/latency-vs-throughput',
       '/subjects/cloud/cloud-models/regions-availability-zones', '/subjects/system-design/labs', ...LABS.map((l) => `/subjects/${l.area}/labs/${l.id}`), '/about', '/nothing-here']
@@ -243,6 +254,15 @@ const tests: Record<string, () => Promise<void>> = {
       await p.getByRole('switch', { name: /AWSRevokeOlderSessions/ }).click()
       await p.getByRole('switch', { name: /OnlyOurEndpoint/ }).click()
       ok(await solved(p), `policy ${w}: the private door doesn’t solve it`)
+      await p.close()
+      p = await at('packet', 'cloud')
+      for (let i = 0; i < 5; i++) await press(p, 'One step')
+      ok(/Both are right/.test(await p.locator('.verdict-box').innerText()), 'packet: the answer isn’t lost')
+      await press(p, '32768 to 60999')
+      await p.waitForTimeout(900)
+      ok(!(await p.locator('.lab-result').count()), 'packet: solved although Windows hears nothing')
+      await press(p, '1024 to 65535')
+      ok(await solved(p), `packet ${w}: the wide line doesn’t solve it`)
       await p.close()
     }
   },

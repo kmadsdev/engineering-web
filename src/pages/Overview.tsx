@@ -42,7 +42,7 @@ export function Overview({ page }: { page: OverviewPage }) {
       <Container title="Where this subject stands" className="stands">
         <dl className="kv">
           <div><dt>Learning paths</dt><dd className="big"><a href="#subjects">{count('deep')}</a></dd></div>
-          <div><dt>Pages with facts</dt><dd className="big">{count('base')}</dd></div>
+          {count('base') > 0 && <div><dt>Pages with facts</dt><dd className="big">{count('base')}</dd></div>}
           <div><dt>Outlines</dt><dd className="big">{count('plan')}</dd></div>
           <div><dt>Labs</dt><dd className="big"><a href={url(`subjects/${a.slug}/labs`)}>{labs.length}</a></dd></div>
           <div className="wide"><dt>What you have read</dt><dd><Progress value={read} max={total} label={`${read} of ${total} topics on finished pages`} /></dd></div>

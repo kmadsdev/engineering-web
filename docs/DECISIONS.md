@@ -10,6 +10,7 @@ Each one: what was decided, why, and what was rejected.
 4. **The index of an area comes from its `README.md`**, which a script of the archive writes from `map.yaml`. Rejected: reading `map.yaml`, because it needs a YAML parser and doesn't have the paths and questions.
 5. **The parser is made for the dialect and stops at what it doesn't know.** A missing picture, a link to nothing or a slow motion without texts is reported, and in the deployment the build fails. Rejected: showing the archive's HTML tables of topics as they are. They're read as data.
 6. **Links to areas that aren't on the site become dotted text** with "not on the site yet". Rejected: links to the files of the archive, because the reader would land on a raw page outside of the site.
+   A link to a topic that isn't on its page any more goes to the top of that page, and the build prints it. That's a slip in the archive, and it shouldn't hold back the deployment of all other pages.
 7. **Mermaid runs during `pnpm sync`, with the archive's own copy.** So the diagrams are the same as there, no reader downloads 3.5 MB, and the deployment needs no Mermaid. Text in them is SVG text in Arial or Helvetica, because pictures can't use the site's font.
 8. **Dark drawings are second files with other colors.** The build maps each color: gray changes sides, a tint is thinned with the card instead of white, a strong color stays or gets lighter. Rejected: CSS variables, because a picture in an `<img>` can't see the page's variables, and `filter: invert`, because it turns blue into orange.
 9. **Photos are WebP in 720 and 1,152 px**, made during the sync. Rejected: AVIF. It saves a little more, but each photo would need a second format for old browsers.
@@ -31,7 +32,7 @@ Each one: what was decided, why, and what was rejected.
 ## Labs
 
 18. **A lab is a model and a drawing in two files.** Tests compare the model with the numbers in `content/`, so a changed page shows up as a failed test.
-19. **Values that the pages don't have are marked "chosen for this lab"**: 5,000 questions a second for one copy of the program (Request path), and the room in the order book (Slow mail).
+19. **Values that the pages don't have are chosen for the lab**: 5,000 questions a second for one copy of the program (Request path) and the room in the order book (Slow mail), both marked in the lab. In "Follow a packet" the office computer and its port 62001 are invented, from the range that the page gives for Windows.
 20. **Request path calculates the wait with the Erlang C formula** for 24 cores and 2 ms per load. The page gives the trips and the limit, but no wait in between. When more comes than the database can do, the lab says "no end" and no number.
 21. **Race shows all ten orders.** Only one of them is wrong, and the text says at once that this doesn't mean one time in ten.
 22. **A lab is solved when the setting stands still for 0.7 s**, so that dragging a slider past the answer doesn't count.

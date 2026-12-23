@@ -188,6 +188,24 @@
    1152
   ]
  },
+ "system-design/cache-operations/eviction-policies/figures/atlas.jpg": {
+  "from": "dfa8f9e8ec13bec1",
+  "w": 1200,
+  "h": 797,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/cache-operations/eviction-policies/figures/bookshelf.jpg": {
+  "from": "d33e35de945652a9",
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "system-design/caching-strategies/cache-aside/figures/shoe-shop.jpg": {
   "from": "1fd2bc44e844a696",
   "w": 1152,
@@ -210,6 +228,24 @@
   "from": "d0957134ca889084",
   "w": 1200,
   "h": 685,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/core-trade-offs/fan-out-on-write-vs-on-read/figures/column.jpg": {
+  "from": "e71e5adeb710b85f",
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "system-design/core-trade-offs/fan-out-on-write-vs-on-read/figures/ticker.jpg": {
+  "from": "391a29c2d13f11c4",
+  "w": 1200,
+  "h": 900,
   "widths": [
    720,
    1152

@@ -64,6 +64,7 @@ table{border-collapse:collapse;width:100%}
 .tab-n{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid;border-radius:50%;font-size:12px;line-height:1}.tab-read{display:flex;color:var(--text-status-success)}
 .is-deep section,.is-deep .panel-level,.is-deep tr,.is-deep details{scroll-margin-top:60px}
 .level-head{margin:4px 0 16px}.level-head h2{font-size:24px;line-height:30px;margin-bottom:4px}
+.level-head .prose{margin-top:8px}
 .group-name{margin:24px 0 8px;font-weight:700}.group-name span{font-weight:400;color:var(--text2);margin-left:8px}
 .code-link{display:inline-flex;align-items:center;gap:5px;font:12px/24px var(--mono);color:var(--text2);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:0 8px}
 .case{border-left:4px solid var(--border-status-warning)}

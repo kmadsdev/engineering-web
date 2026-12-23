@@ -9,9 +9,10 @@ import { esc } from './lib/parse.ts'
 
 const ORIGIN = (process.env.SITE_ORIGIN ?? 'https://engineering.kmads.dev').replace(/\/$/, '')
 const t0 = performance.now()
-const { areas, pages, files, credits, problems } = await loadContent()
+const { areas, pages, files, credits, problems, loose } = await loadContent()
 if (problems.length) { console.error(problems.join('\n')); if (process.env.CI) process.exit(1) }
 writeGenerated(areas)
+if (loose.length) console.warn(`Links of the archive without a place, they go to the top of the page:\n${loose.join('\n')}`)
 
 rmSync('dist', { recursive: true, force: true })
 await build({ logLevel: 'warn' })

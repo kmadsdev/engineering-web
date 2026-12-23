@@ -6,6 +6,7 @@ import { FIRST, human, LADDER, request, show, showHuman } from '../src/labs/late
 import { allOrders, play, START, wrong, type Who } from '../src/labs/race/model'
 import { lowestHit, queueChance, run as shop, TRIPS } from '../src/labs/request-path/model'
 import { border, catchUp, run as mail } from '../src/labs/slow-mail/model'
+import { CLIENTS, dropped, FIRST as RULES, walk } from '../src/labs/packet/model'
 import { CALLERS, decide, FIRST as POLICY } from '../src/labs/policy/model'
 import { enough, loads, nodeOf, slotOf } from '../src/labs/node/model'
 import { evaluate, PRESETS, refusedInFailover, spareCost, survivesAny, type Plan } from '../src/labs/zones/model'
@@ -193,5 +194,28 @@ describe('lose a node', () => {
     expect(text).toContain('`GET sku:88121`, slot 6457, node 3')
     expect(slotOf('123456789')).toBe(0x31c3 % 16_384)
     expect(slotOf('{user:1}.a')).toBe(slotOf('{user:1}.b'))
+  })
+})
+
+describe('packet', () => {
+  const text = page('cloud/cloud-networking/security-groups-network-acls')
+  const [linux, windows] = CLIENTS
+  it('drops the answer at the gate if the way out has no line, and the log says ACCEPT and REJECT', () => {
+    const w = walk(linux, RULES)
+    expect(w).toMatchObject({ result: 'silence', question: 'ACCEPT', answer: 'REJECT' })
+    expect(w.stops.map((s) => [s.place, s.way, s.ok])).toEqual([['gate', 'in', true], ['door', 'in', true], ['program', 'in', true], ['door', 'out', true], ['gate', 'out', false]])
+    expect(text).toContain('**ACCEPT for the question and REJECT for the answer** can only be the ACL')
+    expect(text).toContain('10.40.12.7 10.40.96.15 41822 5432')
+  })
+  it('lets Linux through a line of 32768 to 60999, and not every Windows', () => {
+    const r = { ...RULES, gateOut: 'linux' as const }
+    expect([walk(linux, r).result, walk(windows, r).result]).toEqual(['connected', 'silence'])
+    expect([dropped(linux.picks, 'linux'), (dropped(windows.picks, 'linux') * 100).toFixed(1), (dropped([1024, 65535], 'linux') * 100).toFixed(1)]).toEqual([0, '27.7', '56.2'])
+    expect(text).toContain('27.7% dropped')
+    expect(walk(windows, { ...RULES, gateOut: 'all' }).result).toBe('connected')
+  })
+  it('refuses at once only if the program is missing', () => {
+    expect(walk(linux, { ...RULES, gateOut: 'all', program: false }).result).toBe('refused')
+    expect(walk(linux, { ...RULES, door: false, gateOut: 'all' })).toMatchObject({ result: 'silence', question: 'REJECT', answer: null })
   })
 })
