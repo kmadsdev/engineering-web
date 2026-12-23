@@ -12,7 +12,7 @@ flowchart LR
     nAD_07_06(["✓ Back-of-the-Envelope Math"])
     nAD_07_07(["✓ Latency Numbers"])
     nAD_07_04(["✓ Access Patterns #amp; Read/Write Ratio"])
-    nAD_07_11["Latency vs Throughput"]
+    nAD_07_11(["✓ Latency vs Throughput"])
     nAD_07_13(["✓ Synchronous vs Asynchronous Communication"])
     nAD_07_40["Bounded Contexts"]
     nAD_07_73(["✓ Cache-Aside"])
@@ -54,7 +54,7 @@ flowchart LR
     <tr><td rowspan="7" align="left" valign="middle">
     <h3>Core Trade-offs</h3>
     <h8>Design Process</h8></td>
-    <td nowrap><code>AD-07.11</code></td><td><a href="core-trade-offs/latency-vs-throughput/README.md">Latency vs Throughput</a></td><td>When to make one request faster, and when to make it wait so that a thousand finish sooner</td><td>base</td></tr>
+    <td nowrap><code>AD-07.11</code></td><td><a href="core-trade-offs/latency-vs-throughput/README.md">Latency vs Throughput</a></td><td>When to make one request faster, and when to make it wait so that a thousand finish sooner</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.12</code></td><td><a href="core-trade-offs/stateless-vs-stateful-services/README.md">Stateless vs Stateful Services</a></td><td>Where the memory of a request lives, and what that choice does to deploys, failures and speed</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.13</code></td><td><a href="core-trade-offs/synchronous-vs-asynchronous-communication/README.md">Synchronous vs Asynchronous Communication</a></td><td>Which work the caller must wait for, and what you owe the caller when it doesn't</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.14</code></td><td><a href="core-trade-offs/push-vs-pull/README.md">Push vs Pull</a></td><td>Who starts the transfer, and therefore who must know the other side's address, speed and progress</td><td>plan</td></tr>
@@ -82,7 +82,7 @@ flowchart LR
     <tr><td rowspan="7" align="left" valign="middle">
     <h3>Distributed Styles</h3>
     <h8>Architecture Styles</h8></td>
-    <td nowrap><code>AD-07.27</code></td><td><a href="distributed-styles/microservices/README.md">Microservices</a></td><td>What a company buys with independent deploys, what it pays per call and per team, and when the trade is good</td><td>plan</td></tr>
+    <td nowrap><code>AD-07.27</code></td><td><a href="distributed-styles/microservices/README.md">Microservices</a></td><td>What a company buys with independent deploys, what it pays per call and per team, and when the trade is good</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.28</code></td><td><a href="distributed-styles/serverless/README.md">Serverless</a></td><td>When paying per request beats renting machines, and at which traffic it stops</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.29</code></td><td><a href="distributed-styles/event-driven-architecture/README.md">Event-Driven Architecture</a></td><td>What changes when services announce facts instead of giving orders, and how to still know what happens</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.30</code></td><td><a href="distributed-styles/service-oriented-architecture/README.md">Service-Oriented Architecture (SOA)</a></td><td>What the enterprise bus promised, why logic moved into it, and what to do with one that still runs</td><td>plan</td></tr>
@@ -172,7 +172,7 @@ flowchart LR
     <h8>Scaling & Caching</h8></td>
     <td nowrap><code>AD-07.79</code></td><td><a href="cache-operations/cache-layers/README.md">Cache Layers</a></td><td>Which of seven caches between a finger and a disk served this byte, and which one served it wrong</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.80</code></td><td><a href="cache-operations/eviction-policies/README.md">Eviction Policies (LRU, LFU, TTL)</a></td><td>Which entry to throw away when memory is full, and how much hit ratio the right choice is worth</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.81</code></td><td><a href="cache-operations/cache-invalidation/README.md">Cache Invalidation</a></td><td>How a copy learns that it's wrong, and how to measure how often it doesn't</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.81</code></td><td><a href="cache-operations/cache-invalidation/README.md">Cache Invalidation</a></td><td>How a copy learns that it's wrong, and how to measure how often it doesn't</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.82</code></td><td><a href="cache-operations/cache-stampede/README.md">Cache Stampede</a></td><td>Why one expired key can take down a database, and which of four doors keeps the herd out</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.83</code></td><td><a href="cache-operations/hot-keys/README.md">Hot Keys</a></td><td>What to do when one key gets more reads than one cache server can answer</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.84</code></td><td><a href="cache-operations/negative-caching/README.md">Negative Caching</a></td><td>How long to remember that something doesn't exist, and what happens when it's born a second later</td><td>plan</td></tr>
@@ -192,8 +192,8 @@ flowchart LR
     <tr><td rowspan="13" align="left" valign="middle">
     <h3>Medium System Problems</h3>
     <h8>System Design Practice Problems</h8></td>
-    <td nowrap><code>AD-07.93</code></td><td><a href="medium-system-problems/design-a-news-feed/README.md">Design a News Feed (X, Instagram)</a></td><td>How 10 million posts a day reach 50 million people in the right order, and what one singer does to the design</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.94</code></td><td><a href="medium-system-problems/design-a-chat-app/README.md">Design a Chat App (WhatsApp)</a></td><td>How a message crosses the world in 200 ms, waits for a phone that is off, and never appears twice or out of order</td><td>base</td></tr>
+    <td nowrap><code>AD-07.93</code></td><td><a href="medium-system-problems/design-a-news-feed/README.md">Design a News Feed (X, Instagram)</a></td><td>How 10 million posts a day reach 50 million people in the right order, and what one singer does to the design</td><td>deep</td></tr>
+    <tr><td nowrap><code>AD-07.94</code></td><td><a href="medium-system-problems/design-a-chat-app/README.md">Design a Chat App (WhatsApp)</a></td><td>How a message crosses the world in 200 ms, waits for a phone that is off, and never appears twice or out of order</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.95</code></td><td><a href="medium-system-problems/design-a-file-sync-service/README.md">Design a File Sync Service (Dropbox)</a></td><td>How a 1 GB file with one changed byte becomes a 4 MB upload, and what two laptops do when both changed it</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.96</code></td><td><a href="medium-system-problems/design-a-video-platform/README.md">Design a Video Platform (YouTube, Netflix)</a></td><td>How 500 hours of video per minute become playable on every phone, and why the traffic bill rules the design</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.97</code></td><td><a href="medium-system-problems/design-a-web-crawler/README.md">Design a Web Crawler</a></td><td>How to fetch 10 billion pages a month without hurting one small server, and how to know what you've seen</td><td>plan</td></tr>

@@ -1,0 +1,46 @@
+# Decisions
+
+Each one: what was decided, why, and what was rejected.
+
+## Build and content
+
+1. **No framework, a prerender script of about 100 lines.** The site has seven kinds of pages and no server. Rejected: Astro, Next.js and React Router's framework mode. They'd bring a content pipeline that the archive's dialect doesn't fit into, and more to learn for whoever comes next.
+2. **The archive's text is in a page only once.** The HTML holds it, and the page's data has an empty place instead. React leaves it as it is when it takes the page over. A finished page is 41 KB compressed. With the text in the data as well, each page would hold it twice.
+3. **Moving to another page fetches its HTML file and reads the data out of it.** So there's one file per page and not a second one with JSON, and a page that was fetched ahead is also the page that a reload gets. Rejected: a JSON file per page.
+4. **The index of an area comes from its `README.md`**, which a script of the archive writes from `map.yaml`. Rejected: reading `map.yaml`, because it needs a YAML parser and doesn't have the paths and questions.
+5. **The parser is made for the dialect and stops at what it doesn't know.** A missing picture, a link to nothing or a slow motion without texts is reported, and in the deployment the build fails. Rejected: showing the archive's HTML tables of topics as they are. They're read as data.
+6. **Links to areas that aren't on the site become dotted text** with "not on the site yet". Rejected: links to the files of the archive, because the reader would land on a raw page outside of the site.
+7. **Mermaid runs during `pnpm sync`, with the archive's own copy.** So the diagrams are the same as there, no reader downloads 3.5 MB, and the deployment needs no Mermaid. Text in them is SVG text in Arial or Helvetica, because pictures can't use the site's font.
+8. **Dark drawings are second files with other colors.** The build maps each color: gray changes sides, a tint is thinned with the card instead of white, a strong color stays or gets lighter. Rejected: CSS variables, because a picture in an `<img>` can't see the page's variables, and `filter: invert`, because it turns blue into orange.
+9. **Photos are WebP in 720 and 1,152 px**, made during the sync. Rejected: AVIF. It saves a little more, but each photo would need a second format for old browsers.
+
+## Reading
+
+10. **The levels are tabs, and the closed ones are `hidden="until-found"`.** The browser's own search finds text in them and opens the right one. React writes only `hidden`, so the build and an effect set the value. In a browser without it the closed levels are simply hidden.
+11. **"Continue" remembers the topic that was last in the upper part of the window**, not only the page. Outlines aren't remembered: nobody wants to come back to them.
+12. **The panel on the right starts open on subjects and closed elsewhere.** On a subject it's the list of contents. On an overview the room is worth more.
+13. **A source number shows its source in the panel.** On a phone it comes up from the bottom. The text stays where it was.
+14. **"Start with" leads to the first finished page of the reading path**, although an outline stands before it. A beginner shouldn't meet an outline first.
+15. **"Check yourself" asks for the right correction, not for true or false.** All sentences in the table "What People Get Wrong" are wrong, so true or false would be no question. The other two answers are corrections of other sentences.
+
+## Slow motion
+
+16. **The player moves the clock of the drawing by hand**, frame by frame. So all parts show the same moment, a step can stop at its end, and a change of colors keeps the place. The texts of the steps come from the captions in the drawing, because the `<desc>` of three drawings doesn't list them.
+17. **One step plays and then waits.** With reduced motion it shows the end of the step at once.
+
+## Labs
+
+18. **A lab is a model and a drawing in two files.** Tests compare the model with the numbers in `content/`, so a changed page shows up as a failed test.
+19. **Values that the pages don't have are marked "chosen for this lab"**: 5,000 questions a second for one copy of the program (Request path), and the room in the order book (Slow mail).
+20. **Request path calculates the wait with the Erlang C formula** for 24 cores and 2 ms per load. The page gives the trips and the limit, but no wait in between. When more comes than the database can do, the lab says "no end" and no number.
+21. **Race shows all ten orders.** Only one of them is wrong, and the text says at once that this doesn't mean one time in ten.
+22. **A lab is solved when the setting stands still for 0.7 s**, so that dragging a slider past the answer doesn't count.
+23. **Labs load when they come near the window.** Their room is kept free, so nothing jumps.
+
+## Look
+
+24. **Colors, radii and distances are read from Cloudscape's design tokens at build time**, only those that are used. Its components would load several times as much as the whole site.
+25. **The page's background is a shade off white** (`#fbfbfc`, and `#0f141a` in the dark), so that the white containers stand out.
+26. **Colors of code are the site's own**, because the tokens have none. They were checked for contrast in both themes.
+27. **Outlines have dashed borders and no white containers**, and in lists they're gray. That a page isn't finished should be seen before it's read.
+28. **The About page says that an AI model wrote most of the texts and this site.** A reader should know that before relying on a number. The owner can change the sentence in `src/pages/About.tsx`.

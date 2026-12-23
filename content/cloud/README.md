@@ -9,14 +9,14 @@ The pages that most others stand on, in the order to read them: [Regions & Avail
 ```mermaid
 flowchart LR
     nNW_13_03(["✓ Regions #amp; Availability Zones"])
-    nNW_13_15["Functions (Lambda, Cloud Run Functions)"]
+    nNW_13_15(["✓ Functions (Lambda, Cloud Run Functions)"])
     nNW_13_19(["✓ Virtual Private Cloud (VPC)"])
     nNW_13_26(["✓ Cloud IAM Roles #amp; Policies"])
     nNW_13_39["Warehouse-Scale Computers"]
     nNW_13_12(["✓ Virtual Machines (EC2, Compute Engine)"])
-    nNW_13_21["Security Groups #amp; Network ACLs"]
+    nNW_13_21(["✓ Security Groups #amp; Network ACLs"])
     nNW_13_32(["✓ Cost Allocation #amp; Showback"])
-    nNW_13_36["Data Transfer Costs"]
+    nNW_13_36(["✓ Data Transfer Costs"])
     nNW_13_03 --> nNW_13_12
     nNW_13_19 --> nNW_13_21
     nNW_13_03 --> nNW_13_36
@@ -56,7 +56,7 @@ flowchart LR
     <td nowrap><code>NW-13.12</code></td><td><a href="compute/virtual-machines/README.md">Virtual Machines (EC2, Compute Engine)</a></td><td>What happens between an API call and a login prompt, and what you really bought by the second</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.13</code></td><td><a href="compute/managed-containers/README.md">Managed Containers (ECS, Fargate, Cloud Run)</a></td><td>Who starts your container, on what machine, and what the missing machine costs you</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.14</code></td><td><a href="compute/managed-kubernetes/README.md">Managed Kubernetes (EKS, GKE, AKS)</a></td><td>Which half of Kubernetes the provider runs, and what is left to break in yours</td><td>plan</td></tr>
-    <tr><td nowrap><code>NW-13.15</code></td><td><a href="compute/functions/README.md">Functions (Lambda, Cloud Run Functions)</a></td><td>Who holds your code between two requests, and why one request per sandbox shapes everything</td><td>plan</td></tr>
+    <tr><td nowrap><code>NW-13.15</code></td><td><a href="compute/functions/README.md">Functions (Lambda, Cloud Run Functions)</a></td><td>Who holds your code between two requests, and why one request per sandbox shapes everything</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.16</code></td><td><a href="compute/edge-functions/README.md">Edge Functions (Cloudflare Workers, Lambda@Edge)</a></td><td>Which code is worth running 10 ms from the user, when the data is still 100 ms away</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.17</code></td><td><a href="compute/autoscaling-groups/README.md">Autoscaling Groups</a></td><td>Why new machines arrive minutes after the load, and how to make that harmless</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.18</code></td><td><a href="compute/cold-starts/README.md">Cold Starts</a></td><td>Where 900 ms go before the first line of your handler, and which of them you control</td><td>plan</td></tr>
@@ -66,7 +66,7 @@ flowchart LR
     <h8>Cloud Services</h8></td>
     <td nowrap><code>NW-13.19</code></td><td><a href="cloud-networking/virtual-private-cloud/README.md">Virtual Private Cloud (VPC)</a></td><td>How millions of customers all use 10.0.0.0/16 on the same cables without meeting</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.20</code></td><td><a href="cloud-networking/public-private-subnets/README.md">Public & Private Subnets</a></td><td>Why one line in a route table is the whole difference, and what else must be true to be reachable</td><td>plan</td></tr>
-    <tr><td nowrap><code>NW-13.21</code></td><td><a href="cloud-networking/security-groups-network-acls/README.md">Security Groups & Network ACLs</a></td><td>Where a packet is judged, what the judge remembers, and what happens when its memory is full</td><td>base</td></tr>
+    <tr><td nowrap><code>NW-13.21</code></td><td><a href="cloud-networking/security-groups-network-acls/README.md">Security Groups & Network ACLs</a></td><td>Where a packet is judged, what the judge remembers, and what happens when its memory is full</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.22</code></td><td><a href="cloud-networking/internet-nat-gateways/README.md">Internet & NAT Gateways</a></td><td>How a private machine reaches the internet, and why its door runs out of ports before bandwidth</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.23</code></td><td><a href="cloud-networking/vpc-peering-transit-gateways/README.md">VPC Peering & Transit Gateways</a></td><td>How 80 private networks become one, and how they stay apart where they must</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.24</code></td><td><a href="cloud-networking/private-endpoints/README.md">Private Endpoints (PrivateLink)</a></td><td>How to call one service in someone else's network without joining the networks</td><td>plan</td></tr>
@@ -89,7 +89,7 @@ flowchart LR
     <tr><td nowrap><code>NW-13.33</code></td><td><a href="finops/rightsizing/README.md">Rightsizing</a></td><td>How to give a machine what it needs when its graph says 12 % and its owner says no</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.34</code></td><td><a href="finops/savings-plans-reserved-capacity/README.md">Savings Plans & Reserved Capacity</a></td><td>How much to promise for how long, and what an empty promise costs</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.35</code></td><td><a href="finops/spot-instances/README.md">Spot Instances</a></td><td>What you really buy at 60 to 90 % off, and which work survives losing it in two minutes</td><td>plan</td></tr>
-    <tr><td nowrap><code>NW-13.36</code></td><td><a href="finops/data-transfer-costs/README.md">Data Transfer Costs</a></td><td>What one gigabyte costs on each path, and why the same byte can be billed four times</td><td>base</td></tr>
+    <tr><td nowrap><code>NW-13.36</code></td><td><a href="finops/data-transfer-costs/README.md">Data Transfer Costs</a></td><td>What one gigabyte costs on each path, and why the same byte can be billed four times</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.37</code></td><td><a href="finops/unit-economics/README.md">Unit Economics</a></td><td>Whether two cents per order is good news, and what it becomes at ten times the orders</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.38</code></td><td><a href="finops/budgets-anomaly-alerts/README.md">Budgets & Anomaly Alerts</a></td><td>How to learn about a $9,000 mistake on Saturday instead of on the third of next month</td><td>plan</td></tr>
     <!-- Cloud Internals -->

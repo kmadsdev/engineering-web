@@ -31,7 +31,8 @@
     "serve": "node scripts/serve.ts",
     "test": "vitest run",
     "links": "node scripts/links.ts",
-    "browser": "node scripts/browser.ts"
+    "browser": "node scripts/browser.ts",
+    "check": "pnpm generate && pnpm types && pnpm test && SITE_BASE=/engineering-web pnpm build && SITE_BASE=/engineering-web pnpm links && pnpm build && pnpm links && pnpm browser"
   },
   "engines": {
     "node": ">=24"

@@ -1,6 +1,6 @@
 @font-face{font-family:'Open Sans';src:url('/fonts/open-sans.woff2') format('woff2');font-weight:300 800;font-display:swap}
 /* Arial, stretched to the widths of Open Sans, so that nothing jumps when the font arrives */
-@font-face{font-family:'Open Sans Stand-in';src:local('Arial'),local('Helvetica');size-adjust:105.4%;ascent-override:101%;descent-override:28%;line-gap-override:0%}
+@font-face{font-family:'Open Sans Stand-in';src:local('Arial'),local('Helvetica');size-adjust:103.7%;ascent-override:101%;descent-override:28%;line-gap-override:0%}
 :root{color-scheme:light;--top:56px;--bar:42px;--head:98px;--nav:280px;--panel:300px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--bg:var(--background-layout-main);--line:var(--border-divider-default);--soft:var(--border-divider-secondary);--card:var(--background-container-content);--text:var(--text-body-default);--text2:var(--text-form-secondary);--link:var(--text-link-default);--accent:var(--text-accent);--shade:var(--background-cell-shaded);--r:var(--border-radius-container);--page:#fbfbfc}
 [data-theme=dark]{color-scheme:dark;--page:#0f141a}
 *{box-sizing:border-box}

@@ -26,6 +26,24 @@
    1152
   ]
  },
+ "cloud/cloud-networking/security-groups-network-acls/figures/garden-gate.jpg": {
+  "from": "e6ce63e7409b8b94",
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "cloud/cloud-networking/security-groups-network-acls/figures/network-card.jpg": {
+  "from": "62460b23ebce9b0b",
+  "w": 1200,
+  "h": 758,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "cloud/cloud-networking/virtual-private-cloud/figures/operators.jpg": {
   "from": "13f254d57356ca82",
   "w": 1200,
@@ -42,6 +60,24 @@
   "widths": [
    720,
    800
+  ]
+ },
+ "cloud/compute/functions/figures/server.jpg": {
+  "from": "3e8b1d317c92afae",
+  "w": 1200,
+  "h": 730,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/compute/functions/figures/taxi-stand.jpg": {
+  "from": "4e5a8aaf39488eaa",
+  "w": 1200,
+  "h": 801,
+  "widths": [
+   720,
+   1152
   ]
  },
  "cloud/compute/virtual-machines/figures/corridor.jpg": {
@@ -75,6 +111,42 @@
   "from": "72a837a5176f6695",
   "w": 1200,
   "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/finops/data-transfer-costs/figures/cable.jpg": {
+  "from": "c34f65b028985d0c",
+  "w": 1200,
+  "h": 797,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/finops/data-transfer-costs/figures/storage-units.jpg": {
+  "from": "d6295bd472210a4f",
+  "w": 1200,
+  "h": 736,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/cache-operations/cache-invalidation/figures/chart.jpg": {
+  "from": "abe78f385ad7f055",
+  "w": 921,
+  "h": 658,
+  "widths": [
+   720,
+   921
+  ]
+ },
+ "system-design/cache-operations/cache-invalidation/figures/timetable.jpg": {
+  "from": "00b0c0e127146ea5",
+  "w": 1200,
+  "h": 900,
   "widths": [
    720,
    1152
@@ -143,6 +215,24 @@
    1152
   ]
  },
+ "system-design/core-trade-offs/latency-vs-throughput/figures/cable-car.jpg": {
+  "from": "5cfd5b14858d3611",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/core-trade-offs/latency-vs-throughput/figures/vt100.jpg": {
+  "from": "ce98e2a2e27baddb",
+  "w": 1200,
+  "h": 1065,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "system-design/core-trade-offs/stateless-vs-stateful-services/figures/beer-garden.jpg": {
   "from": "2e55747626f8e916",
   "w": 1200,
@@ -170,6 +260,24 @@
    1152
   ]
  },
+ "system-design/distributed-styles/microservices/figures/food-court.jpg": {
+  "from": "b58d4e6584ab4dfb",
+  "w": 1200,
+  "h": 675,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/distributed-styles/microservices/figures/restaurant-pager.jpg": {
+  "from": "8efb9a54ada688cc",
+  "w": 1200,
+  "h": 798,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "system-design/easy-system-problems/design-a-url-shortener/figures/post-office-boxes.jpg": {
   "from": "d35170a16a043fd2",
   "w": 1200,
@@ -183,6 +291,51 @@
   "from": "3708ada796e87402",
   "w": 1200,
   "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/medium-system-problems/design-a-chat-app/figures/leaky-feeder.jpg": {
+  "from": "f348391a512942af",
+  "w": 1200,
+  "h": 903,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/medium-system-problems/design-a-chat-app/figures/operators.jpg": {
+  "from": "f65fc3a4c25bde47",
+  "w": 1024,
+  "h": 798,
+  "widths": [
+   720,
+   1024
+  ]
+ },
+ "system-design/medium-system-problems/design-a-chat-app/figures/pigeonholes.jpg": {
+  "from": "540f50e485656a42",
+  "w": 1200,
+  "h": 824,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/medium-system-problems/design-a-news-feed/figures/sorting-by-hand.jpg": {
+  "from": "b07882083aae56c7",
+  "w": 1200,
+  "h": 916,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/medium-system-problems/design-a-news-feed/figures/sorting-room.jpg": {
+  "from": "c1afecd4abc62aee",
+  "w": 1200,
+  "h": 903,
   "widths": [
    720,
    1152
