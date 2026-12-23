@@ -13,7 +13,7 @@ export const About = ({ page }: { page: AboutPage }) => (
     <Container title="What the depths mean"><DepthHelp /></Container>
     <Container title="How the site is built"><div className="prose">
       <p>Every address is a finished HTML file. React takes it over in your browser, so that the labs, the search and the players work. There's no server program and no database.</p>
-      <p>What you have read, your labs and your colors are stored in this browser and nowhere else. The site sets no cookies, counts no visitors and asks no other server for anything.</p>
+      <p>What you have read, your labs and your colors are stored in this browser and nowhere else. The site itself has no accounts and sets no cookies. Cloudflare delivers it, and counts visits with a small script of its own.</p>
       <p>The labs are small models. They use the numbers of the page that they belong to, and tests compare the two. A lab shows how something behaves. It doesn't replace a measurement of your own system.</p>
     </div></Container>
     <Container title="Licenses"><div className="prose">

@@ -45,7 +45,7 @@ export function Overview({ page }: { page: OverviewPage }) {
           {count('base') > 0 && <div><dt>Pages with facts</dt><dd className="big">{count('base')}</dd></div>}
           <div><dt>Outlines</dt><dd className="big">{count('plan')}</dd></div>
           <div><dt>Labs</dt><dd className="big"><a href={url(`subjects/${a.slug}/labs`)}>{labs.length}</a></dd></div>
-          <div className="wide"><dt>What you have read</dt><dd><Progress value={read} max={total} label={`${read} of ${total} topics on finished pages`} /></dd></div>
+          <div className="wide"><dt>Your progress</dt><dd>{read ? <Progress value={read} max={total} label={`You have read ${read} of ${total} topics on finished pages`} /> : <span className="note">The finished pages have {total} topics. Mark one as read, and this browser counts it here.</span>}</dd></div>
         </dl>
       </Container>
       <LabFrame lab={labs.find((l) => l.id === say.hero)!} />

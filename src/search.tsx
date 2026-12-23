@@ -9,6 +9,8 @@ export const loadIndex = () => (index ??= fetch(url('search.json')).then((r) => 
 
 interface Hit { href: string; title: string; sub: string; depth: Depth; score: number; kind: string }
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+/** Does a word of the title start with w? Without a regular expression, so that "stale-set", "c++" or "(" can't break it. */
+const startsWord = (t: string, w: string) => { for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + 1)) if (i === 0 || !/[a-z0-9]/.test(t[i - 1])) return true; return false }
 
 export function find(entries: Entry[], query: string, limit = 30): Hit[] {
   const words = fold(query).split(/\s+/).filter(Boolean)
@@ -21,7 +23,7 @@ export function find(entries: Entry[], query: string, limit = 30): Hit[] {
       if (c === w || (/^[\d.]+$/.test(w) && (c.endsWith(`-${w}`) || c.endsWith(`.${w}`)))) sum += 60
       else if (t === w) sum += 50
       else if (t.startsWith(w)) sum += 32
-      else if (new RegExp(`(^|[^a-z0-9])${w.replace(/[^\p{L}\p{N}]/gu, '\\$&')}`, 'u').test(t)) sum += 24
+      else if (startsWord(t, w)) sum += 24
       else if (t.includes(w)) sum += 12
       else if (r.includes(w)) sum += 6
       else return 0

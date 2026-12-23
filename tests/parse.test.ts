@@ -123,4 +123,10 @@ describe('small helpers', () => {
     expect(find(list, '13.02')[0].title).toBe('Zones old')
     expect(find(list, 'nothing')).toEqual([])
   })
+  it('searches for words with signs in them', () => {
+    const list: Entry[] = [{ path: 'subjects/system-design/cache-aside', title: 'Cache-Aside', code: 'AD-07.73', depth: 'deep', question: '', topics: [{ id: 'rr-10', title: 'Stale-Set Race', answers: '' }, { id: 'rr-11', title: 'Lease Tokens', answers: '' }] }]
+    expect(find(list, 'stale-set race')[0].title).toBe('Stale-Set Race')
+    expect(find(list, 'set')[0].title).toBe('Stale-Set Race')
+    for (const q of ['c++', '(', '[a', 'a.b*', '\\', '-', '$^']) expect(() => find(list, q)).not.toThrow()
+  })
 })
