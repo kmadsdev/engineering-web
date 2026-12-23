@@ -431,6 +431,23 @@
    1152
   ]
  },
+ "system-design/domain-driven-design/aggregates/figures/elevators.jpg": {
+  "from": "462db54cbf01735e",
+  "w": 1200,
+  "h": 1200,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/domain-driven-design/aggregates/figures/treehouse.jpg": {
+  "from": "feb058f2bb235726",
+  "w": 640,
+  "h": 853,
+  "widths": [
+   640
+  ]
+ },
  "system-design/domain-driven-design/bounded-contexts/figures/apple-harvest.jpg": {
   "from": "4bad3a8b3a9dc83d",
   "w": 1200,
@@ -471,6 +488,24 @@
   "from": "3708ada796e87402",
   "w": 1200,
   "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/event-patterns/cqrs/figures/exchange.jpg": {
+  "from": "959ed304b0e0c465",
+  "w": 1200,
+  "h": 869,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/event-patterns/cqrs/figures/scoreboard.jpg": {
+  "from": "aad15936d9beff4d",
+  "w": 1200,
+  "h": 724,
   "widths": [
    720,
    1152
@@ -552,6 +587,24 @@
   "from": "4ad36f800cfe1e75",
   "w": 1200,
   "h": 842,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/multi-tenancy/tenant-isolation/figures/laundry-room.jpg": {
+  "from": "f02519a0cd85ec08",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/multi-tenancy/tenant-isolation/figures/lockers.jpg": {
+  "from": "2314ae6bdfefadfa",
+  "w": 1200,
+  "h": 761,
   "widths": [
    720,
    1152
@@ -672,6 +725,24 @@
   "widths": [
    720,
    1152
+  ]
+ },
+ "system-design/system-evolution/expand-contract/figures/dual-gauge.jpg": {
+  "from": "d65c215fecb9eab6",
+  "w": 796,
+  "h": 911,
+  "widths": [
+   720,
+   796
+  ]
+ },
+ "system-design/system-evolution/expand-contract/figures/gardens.jpg": {
+  "from": "96b5455e55cdd4f9",
+  "w": 1000,
+  "h": 666,
+  "widths": [
+   720,
+   1000
   ]
  },
  "system-design/system-evolution/live-data-migration/figures/cards.jpg": {

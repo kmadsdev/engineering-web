@@ -105,7 +105,7 @@ flowchart LR
     <tr><td nowrap><code>AD-07.39</code></td><td><a href="domain-driven-design/subdomains/README.md">Subdomains (Core, Supporting, Generic)</a></td><td>Which part of the business deserves your best engineers, and which part should be bought by Friday</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.40</code></td><td><a href="domain-driven-design/bounded-contexts/README.md">Bounded Contexts</a></td><td>Where one meaning of a word ends, and why that line is the best place for a wall in code, data and teams</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.41</code></td><td><a href="domain-driven-design/context-mapping/README.md">Context Mapping</a></td><td>Which side of an integration has the power, and what the weaker side should do about it</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.42</code></td><td><a href="domain-driven-design/aggregates/README.md">Aggregates</a></td><td>Which rows must change together in one transaction, and why the answer should be as few as possible</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.42</code></td><td><a href="domain-driven-design/aggregates/README.md">Aggregates</a></td><td>Which rows must change together in one transaction, and why the answer should be as few as possible</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.43</code></td><td><a href="domain-driven-design/entities-value-objects/README.md">Entities & Value Objects</a></td><td>Which things are followed through time, and which are only worth what they contain</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.44</code></td><td><a href="domain-driven-design/domain-events/README.md">Domain Events</a></td><td>Which facts of the business deserve a name, and how one aggregate tells the others without calling them</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.45</code></td><td><a href="domain-driven-design/event-storming/README.md">Event Storming</a></td><td>How twelve people and a paper wall find in one day what documents hide for months</td><td>plan</td></tr>
@@ -124,7 +124,7 @@ flowchart LR
     <tr><td rowspan="5" align="left" valign="middle">
     <h3>Event Patterns</h3>
     <h8>Service Boundaries</h8></td>
-    <td nowrap><code>AD-07.53</code></td><td><a href="event-patterns/cqrs/README.md">CQRS</a></td><td>When one table can't serve both the change and the question, and what a second model costs to keep true</td><td>plan</td></tr>
+    <td nowrap><code>AD-07.53</code></td><td><a href="event-patterns/cqrs/README.md">CQRS</a></td><td>When one table can't serve both the change and the question, and what a second model costs to keep true</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.54</code></td><td><a href="event-patterns/event-sourcing/README.md">Event Sourcing</a></td><td>What you gain by storing every change instead of the last state, and what you must be ready to maintain for ten years</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.55</code></td><td><a href="event-patterns/event-notification-vs-state-transfer/README.md">Event Notification vs State Transfer</a></td><td>Whether an event should ring the bell or carry the furniture</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.56</code></td><td><a href="event-patterns/orchestration-vs-choreography/README.md">Orchestration vs Choreography</a></td><td>Who decides the next step, and where to look when order 8 412 907 has been stuck since Tuesday</td><td>plan</td></tr>
@@ -133,7 +133,7 @@ flowchart LR
     <tr><td rowspan="4" align="left" valign="middle">
     <h3>Multi-Tenancy</h3>
     <h8>Service Boundaries</h8></td>
-    <td nowrap><code>AD-07.58</code></td><td><a href="multi-tenancy/tenant-isolation/README.md">Tenant Isolation (Silo, Pool, Bridge)</a></td><td>How close two customers may live, and which wall stops one from reading the other's rows</td><td>plan</td></tr>
+    <td nowrap><code>AD-07.58</code></td><td><a href="multi-tenancy/tenant-isolation/README.md">Tenant Isolation (Silo, Pool, Bridge)</a></td><td>How close two customers may live, and which wall stops one from reading the other's rows</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.59</code></td><td><a href="multi-tenancy/noisy-neighbors/README.md">Noisy Neighbors</a></td><td>How to keep one tenant's import from slowing the other 7,999, when all of them share one queue</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.60</code></td><td><a href="multi-tenancy/tenant-routing/README.md">Tenant Routing</a></td><td>How a request finds the one database that holds its tenant, even while that tenant is moving</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.61</code></td><td><a href="multi-tenancy/per-tenant-limits-metering/README.md">Per-Tenant Limits & Metering</a></td><td>How to count what each customer uses, precisely enough for an invoice and fast enough for a limit</td><td>plan</td></tr>
@@ -144,7 +144,7 @@ flowchart LR
     <td nowrap><code>AD-07.62</code></td><td><a href="system-evolution/strangler-fig/README.md">Strangler Fig</a></td><td>How to replace a system that can't be switched off, one route at a time, and how to really finish</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.63</code></td><td><a href="system-evolution/branch-by-abstraction/README.md">Branch by Abstraction</a></td><td>How to replace a part that 300 files use, without a branch that lives for three months</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.64</code></td><td><a href="system-evolution/parallel-run/README.md">Parallel Run (Shadow Traffic)</a></td><td>How to prove that new code gives the same answers as the old, on real traffic, before anyone depends on it</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.65</code></td><td><a href="system-evolution/expand-contract/README.md">Expand & Contract</a></td><td>How to rename a column or change an API while old and new code run at the same time</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.65</code></td><td><a href="system-evolution/expand-contract/README.md">Expand & Contract</a></td><td>How to rename a column or change an API while old and new code run at the same time</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.66</code></td><td><a href="system-evolution/live-data-migration/README.md">Live Data Migration (Dual Writes)</a></td><td>How to move 4 TB to another database while 2,800 orders per minute arrive, and how to know it's right</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.67</code></td><td><a href="system-evolution/deprecation-sunset/README.md">Deprecation & Sunset</a></td><td>How to switch something off while people still use it, and stay on speaking terms with them</td><td>plan</td></tr>
     <!-- Scaling Techniques -->
