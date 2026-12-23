@@ -12,7 +12,7 @@ flowchart LR
     nNW_13_15(["✓ Functions (Lambda, Cloud Run Functions)"])
     nNW_13_19(["✓ Virtual Private Cloud (VPC)"])
     nNW_13_26(["✓ Cloud IAM Roles #amp; Policies"])
-    nNW_13_39["Warehouse-Scale Computers"]
+    nNW_13_39(["✓ Warehouse-Scale Computers"])
     nNW_13_12(["✓ Virtual Machines (EC2, Compute Engine)"])
     nNW_13_21(["✓ Security Groups #amp; Network ACLs"])
     nNW_13_32(["✓ Cost Allocation #amp; Showback"])
@@ -96,7 +96,7 @@ flowchart LR
     <tr><td rowspan="4" align="left" valign="middle">
     <h3>Cloud Internals</h3>
     <h8>Inside a Cloud</h8></td>
-    <td nowrap><code>NW-13.39</code></td><td><a href="cloud-internals/warehouse-scale-computers/README.md">Warehouse-Scale Computers</a></td><td>Why a building with 56,000 servers is designed, programmed and paid for as one machine</td><td>plan</td></tr>
+    <td nowrap><code>NW-13.39</code></td><td><a href="cloud-internals/warehouse-scale-computers/README.md">Warehouse-Scale Computers</a></td><td>Why a building with 56,000 servers is designed, programmed and paid for as one machine</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.40</code></td><td><a href="cloud-internals/virtualization-offload/README.md">Virtualization Offload (Nitro)</a></td><td>What happens when the hypervisor's work moves to a card, and who the card answers to</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.41</code></td><td><a href="cloud-internals/isolates-vs-containers-at-the-edge/README.md">Isolates vs Containers at the Edge</a></td><td>How 10,000 customers share one process, and what guards them from each other</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.42</code></td><td><a href="cloud-internals/custom-cloud-processors/README.md">Custom Cloud Processors (Graviton, Axion, Cobalt)</a></td><td>Why cloud companies design processors, and what your code must do to profit</td><td>plan</td></tr>

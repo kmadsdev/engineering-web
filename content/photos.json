@@ -17,6 +17,33 @@
    1152
   ]
  },
+ "cloud/cloud-internals/warehouse-scale-computers/figures/beehives.jpg": {
+  "from": "6640655c5142c3d6",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/cloud-internals/warehouse-scale-computers/figures/data-center-roof.jpg": {
+  "from": "dc1a3880b25cd040",
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "cloud/cloud-internals/warehouse-scale-computers/figures/machine-hall.jpg": {
+  "from": "5b951487cfcc36b2",
+  "w": 860,
+  "h": 500,
+  "widths": [
+   720,
+   860
+  ]
+ },
  "cloud/cloud-models/regions-availability-zones/figures/data-center.jpg": {
   "from": "f9be95c44160d5ca",
   "w": 1200,
