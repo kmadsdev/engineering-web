@@ -12,7 +12,6 @@ export function LabPageView({ id }: { id: string }) {
   const others = useMemo(() => LABS.filter((l) => l.id !== id), [id])
   return (
     <><LabFrame lab={lab} level={1} bare />
-      <p className="lede">{lab.about}</p>
       <h2 className="section-title">Other labs</h2>
       <ul className="plain-list">{others.map((l) => <li key={l.id}><a href={url(`subjects/${l.area}/labs/${l.id}`)}>{l.title}</a> <span className="note">{l.task}</span></li>)}</ul></>
   )

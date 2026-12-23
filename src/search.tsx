@@ -18,7 +18,7 @@ export function find(entries: Entry[], query: string, limit = 30): Hit[] {
     const t = fold(title), r = fold(rest), c = fold(code)
     let sum = 0
     for (const w of words) {
-      if (c === w || c.endsWith('.' + w)) sum += 60
+      if (c === w || (/^[\d.]+$/.test(w) && (c.endsWith(`-${w}`) || c.endsWith(`.${w}`)))) sum += 60
       else if (t === w) sum += 50
       else if (t.startsWith(w)) sum += 32
       else if (new RegExp(`(^|[^a-z0-9])${w.replace(/[^\p{L}\p{N}]/gu, '\\$&')}`, 'u').test(t)) sum += 24

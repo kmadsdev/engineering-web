@@ -56,7 +56,7 @@ export default function RequestPath({ onSolved }: LabProps) {
   }
   const cores = Math.round(Math.min(SHOP.cores, r.cores))
   return (
-    <div className="lab-grid" ref={box}>
+    <div className="lab-grid path" ref={box}>
       <div className="lab-stage">
         <svg className="net" viewBox={`0 0 ${vw} ${vh}`} role="img" aria-label={`${fmt(s.reads)} questions a second. ${fmt(r.misses)} of them go to the database, which can answer ${fmt(SHOP.limit)}. ${r.refused ? `${fmt(r.refused)} are refused.` : 'Nobody is refused.'}`}>
           {edges.map((e) => { const on = hop && hop.from === e.a && hop.to === e.b; const d = line(e.a, e.b)

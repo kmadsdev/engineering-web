@@ -237,7 +237,7 @@ export function parsePage(source: string, env: Env): ParsedPage {
 
 /** The start of a paragraph for the description of a page, cut at the end of a sentence. */
 export function firstSentences(s: string, max = 200): string {
-  const parts = s.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [s]
+  const parts = s.match(/\S.*?[.!?]+(?=\s|$)/g) ?? [s]
   let out = parts[0].trim()
   for (const p of parts.slice(1)) { if ((out + ' ' + p.trim()).length > max) break; out += ' ' + p.trim() }
   return out

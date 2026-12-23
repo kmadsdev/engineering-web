@@ -1,0 +1,245 @@
+// Opens the built site in a real browser: every kind of page, light and dark, on a laptop and a phone, and then uses it.
+// Run: pnpm browser   (CHROME_BIN says where Chrome is)
+import { chromium, type Page } from 'playwright-core'
+import { LABS } from '../src/labs/registry.ts'
+import { serve } from './serve.ts'
+
+const site = await serve(0)
+const browser = await chromium.launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' })
+const problems: string[] = []
+let checks = 0
+const ok = (yes: unknown, what: string) => { checks++; if (!yes) problems.push(what) }
+const CA = '/subjects/system-design/caching-strategies/cache-aside'
+const only = process.argv[2]
+
+async function open(path: string, o: { w?: number; dark?: boolean; calm?: boolean } = {}) {
+  const w = o.w ?? 1440
+  const page = await browser.newPage({ viewport: { width: w, height: w < 700 ? 844 : 900 }, colorScheme: o.dark ? 'dark' : 'light', hasTouch: w < 700, isMobile: w < 700, reducedMotion: o.calm ? 'reduce' : 'no-preference' })
+  page.setDefaultTimeout(8000)
+  const name = `${path} ${w}${o.dark ? ' dark' : ''}`
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) problems.push(`${name}: console: ${m.text().slice(0, 300)}`) })
+  page.on('pageerror', (e) => problems.push(`${name}: ${e.message.slice(0, 300)}`))
+  page.on('request', (r) => { if (!r.url().startsWith(site.url) && !/^(data|blob):/.test(r.url())) problems.push(`${name}: asks another server: ${r.url()}`) })
+  page.on('response', (r) => { if (r.status() >= 400 && !path.includes('nothing')) problems.push(`${name}: ${r.status()} for ${r.url()}`) })
+  await page.goto(site.url + path, { waitUntil: 'networkidle' })
+  return page
+}
+
+/** Contrast of every visible text, names of controls and the size of what can be touched. */
+const inspect = (page: Page) => page.evaluate(() => {
+  const out: string[] = []
+  const rgb = (s: string) => { const c = document.createElement('canvas').getContext('2d')!; c.fillStyle = '#000'; c.fillStyle = s; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255] }
+  const memo = new Map<string, number[]>()
+  const parse = (s: string) => { if (!memo.has(s)) memo.set(s, rgb(s)); return memo.get(s)! }
+  const lum = (c: number[]) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+  const back = (el: Element | null): number[] => { for (; el; el = el.parentElement) { const c = parse(getComputedStyle(el).backgroundColor); if (c[3] > 0.98) return c } return [255, 255, 255, 1] }
+  const seen = new Set<string>()
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  while (walk.nextNode()) {
+    const el = walk.currentNode.parentElement!
+    if (!walk.currentNode.textContent!.trim() || el.closest('svg, script, noscript, .vh, :disabled, .off') || !el.checkVisibility({ opacityProperty: true, contentVisibilityAuto: true })) continue
+    const s = getComputedStyle(el), key = `${s.color}|${s.fontSize}|${s.fontWeight}|${el.className}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    const a = lum(parse(s.color)), b = lum(back(el)), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    const large = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.6 && Number(s.fontWeight) >= 700)
+    if (ratio < (large ? 3 : 4.5)) out.push(`contrast ${ratio.toFixed(2)} of "${el.textContent!.trim().slice(0, 40)}" (${el.className || el.tagName})`)
+  }
+  for (const el of document.querySelectorAll<HTMLElement>('button, input, summary, [role=tab]')) {
+    if (!el.checkVisibility({ contentVisibilityAuto: true })) continue
+    const r = el.getBoundingClientRect()
+    if (r.width < 24 || r.height < 24) out.push(`too small to touch: ${el.outerHTML.slice(0, 90)} ${r.width.toFixed(0)}×${r.height.toFixed(0)}`)
+    if (!(el.getAttribute('aria-label') || el.textContent!.trim() || (el as HTMLInputElement).labels?.length)) out.push(`a control without a name: ${el.outerHTML.slice(0, 90)}`)
+  }
+  if (document.documentElement.scrollWidth > innerWidth) {
+    const wide = [...document.querySelectorAll('main *')].find((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.table-frame, pre, .tabs, dialog'))
+    out.push(`scrolls sideways: ${document.documentElement.scrollWidth} px, ${wide?.outerHTML.slice(0, 100)}`)
+  }
+  return out
+})
+
+const tests: Record<string, () => Promise<void>> = {
+  async pages() {
+    const paths = ['/', '/subjects/system-design', '/subjects/cloud', CA, `${CA}#rr-10`, `${CA}#check`, '/subjects/system-design/caching-strategies/read-through', '/subjects/system-design/core-trade-offs/latency-vs-throughput',
+      '/subjects/cloud/cloud-models/regions-availability-zones', '/subjects/system-design/labs', ...LABS.map((l) => `/subjects/${l.area}/labs/${l.id}`), '/about', '/nothing-here']
+    const jobs = paths.flatMap((p) => [1440, 390].flatMap((w) => [false, true].map((dark) => ({ p, w, dark }))))
+    await Promise.all(Array.from({ length: 4 }, async () => {
+      for (let j = jobs.pop(); j; j = jobs.pop()) {
+        const page = await open(j.p, { w: j.w, dark: j.dark })
+        ok((await page.locator('h1').count()) === 1, `${j.p}: not exactly one h1`)
+        for (const x of await inspect(page)) problems.push(`${j.p} ${j.w}${j.dark ? ' dark' : ''}: ${x}`)
+        checks++
+        await page.close()
+      }
+    }))
+    // The missing page answers with 404, and Chrome writes that into the console
+    for (let i = problems.length - 1; i >= 0; i--) if (/nothing-here .*console: Failed to load resource/.test(problems[i])) problems.splice(i, 1)
+  },
+  async reading() {
+    const page = await open(`${CA}#rr-10`)
+    ok(await page.locator('#tab-under-the-hood[aria-selected=true]').count(), 'a link to a topic does not open its level')
+    const top = await page.locator('#rr-10').evaluate((e) => e.getBoundingClientRect().top)
+    ok(top > 90 && top < 240, `the topic of the link is at ${top} px`)
+    ok((await page.locator('#the-idea').getAttribute('hidden')) === 'until-found', 'the browser can’t search in closed levels')
+    await page.locator('#rr-10 a.cite').first().click()
+    ok(/Nishtala/.test(await page.locator('.panel .source').innerText()), 'a number doesn’t show its source')
+    ok(page.url().endsWith('#rr-10'), 'a number of a source moves the page')
+    await page.locator('#rr-10 .topic-foot button').click()
+    await page.locator('#tab-under-the-hood').press('ArrowRight')
+    ok(await page.locator('#tab-build-your-own[aria-selected=true]').count(), 'the arrow keys don’t change the level')
+    await page.locator('#file-model-py summary').click()
+    await page.waitForFunction(() => document.querySelector('#file-model-py code')?.parentElement && document.querySelector('#file-model-py pre')!.textContent!.includes('def misses'))
+    await page.reload({ waitUntil: 'networkidle' })
+    ok(await page.locator('#rr-10 .s-ok').count(), 'a read topic is forgotten')
+    await page.goto(`${site.url}/subjects/system-design`, { waitUntil: 'networkidle' })
+    ok(await page.getByRole('link', { name: 'Continue with Cache-Aside' }).count(), 'the overview has no way back to the last page')
+    await page.close()
+  },
+  async moving() {
+    const page = await open('/subjects/system-design')
+    await page.evaluate(() => { (window as any).same = true })
+    await page.locator('.map a', { hasText: 'Cache-Aside' }).click()
+    await page.waitForURL(`**${CA}`)
+    await page.locator('h1', { hasText: /^Cache-Aside$/ }).waitFor()
+    ok((await page.locator('#id-01 .prose').innerText()).includes('Clara owns a shoe shop'), 'a page that is opened by a link has no text')
+    ok(/^Cache-Aside · /.test(await page.title()), 'the title doesn’t change')
+    await page.goBack()
+    await page.waitForFunction(() => document.querySelector('h1')?.textContent?.startsWith('Say how many'))
+    ok(await page.evaluate(() => (window as any).same), 'the page was loaded again')
+    await page.goForward()
+    await page.waitForFunction(() => document.querySelector('#id-01 .prose')?.textContent?.includes('Clara'))
+    await page.close()
+    // The first page keeps its text after going away and coming back
+    const first = await open(CA)
+    await first.locator('.refs a', { hasText: 'Cache Stampede' }).click()
+    await first.waitForFunction(() => document.querySelector('h1')?.textContent === 'Cache Stampede')
+    await first.goBack()
+    await first.waitForFunction(() => document.querySelector('h1')?.textContent === 'Cache-Aside')
+    ok((await first.locator('#id-01 .prose').innerText()).includes('Clara owns'), 'the first page lost its text')
+    await first.close()
+  },
+  async search() {
+    const page = await open('/subjects/cloud')
+    await page.keyboard.press('/')
+    await page.keyboard.type('lease tok')
+    await page.locator('#hits li').first().waitFor()
+    ok((await page.locator('#hits li b').first().innerText()) === 'Lease Tokens', 'the search doesn’t find Lease Tokens first')
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/cache-aside#rr-11')
+    await page.locator('#tab-under-the-hood[aria-selected=true]').waitFor()
+    await page.waitForTimeout(200)
+    const top = await page.locator('#rr-11').evaluate((e) => e.getBoundingClientRect().top)
+    ok(top > 90 && top < 240, `the topic that was found is at ${top} px`)
+    await page.close()
+  },
+  async table() {
+    const page = await open('/subjects/system-design')
+    await page.getByLabel('Find subjects').fill('cache')
+    const n = await page.locator('#subjects tbody tr').count()
+    ok(n > 3 && n < 30, `the filter leaves ${n} rows`)
+    await page.locator('#subjects tbody button').first().click()
+    await page.locator('.split-topics li').first().waitFor()
+    await page.keyboard.press('Escape')
+    ok(!(await page.locator('.split').count()), 'Escape doesn’t close the details')
+    await page.close()
+  },
+  async motion() {
+    const page = await open(`${CA}#rr-10`)
+    const box = page.locator('#rr-10 .motion')
+    const time = () => box.locator('.motion-stage').evaluate((e) => Number(e.shadowRoot!.getAnimations()[0].currentTime))
+    await box.getByRole('button', { name: 'Step 5' }).click()
+    await page.waitForTimeout(300)
+    const at = await time()
+    ok(at > 19_400 && at < 24_100, `step 5 is at ${at} ms`)
+    ok(/COMMIT|Clara changes/.test(await box.locator('.motion-text').evaluate((e) => e.textContent!)), 'the text doesn’t follow the step')
+    await box.getByRole('button', { name: 'Pause' }).click()
+    const a = await time(); await page.waitForTimeout(200)
+    ok(a === (await time()), 'pause doesn’t stop')
+    await page.getByRole('button', { name: 'Change between light and dark' }).click()
+    await page.waitForFunction(() => document.querySelector('#rr-10 .motion-stage')!.shadowRoot!.innerHTML.length && !document.querySelector('#rr-10 .motion-stage')!.shadowRoot!.innerHTML.includes('#191919'))
+    ok(Math.abs((await time()) - a) < 5, 'the drawing starts again when the colors change')
+    const calm = await open(`${CA}#rr-10`, { calm: true })
+    await calm.locator('#rr-10 .motion').getByRole('button', { name: 'Step 5' }).click()
+    ok(await calm.locator('#rr-10 .motion').getByRole('button', { name: 'Play' }).count(), 'a step moves although the reader wants no motion')
+    await calm.close(); await page.close()
+  },
+  async figures() {
+    const page = await open(CA, { w: 390 })
+    await page.locator('#id-01 .drawing .fig-open').click()
+    const w = await page.locator('dialog.full img').evaluate((e) => e.getBoundingClientRect().width)
+    ok(w >= 860, `a drawing in full size is ${w} px wide`)
+    await page.keyboard.press('Escape')
+    await page.locator('dialog.full').waitFor({ state: 'detached' })
+    await page.locator('#id-01 .photo img').scrollIntoViewIfNeeded()
+    await page.close()
+  },
+  async quiz() {
+    const page = await open(`${CA}#check`)
+    const q = page.locator('.question').first()
+    for (let i = 0; i < 3; i++) await q.locator('.choice').nth(i).click()
+    ok(await q.locator('.choice[data-state=right]').count(), 'no answer is right')
+    await page.close()
+  },
+  async labs() {
+    const solved = (page: Page) => page.locator('.lab-result').waitFor().then(() => true, () => false)
+    const slide = (page: Page, name: string, v: number) => page.getByLabel(name, { exact: true }).evaluate((e, x) => { const i = e as HTMLInputElement; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(i, String(x)); i.dispatchEvent(new Event('input', { bubbles: true })) }, v)
+    const press = async (page: Page, ...names: string[]) => { for (const n of names) await page.getByRole('button', { name: n, exact: true }).click() }
+    for (const w of [1440, 390]) {
+      const at = (l: string, a = 'system-design') => open(`/subjects/${a}/labs/${l}`, { w })
+      let p = await at('request-path')
+      await press(p, 'Switch the cache off')
+      ok(/88 of 100/.test(await p.locator('.lab-facts').innerText()), 'request path: without a cache 88 of 100 are not refused')
+      await slide(p, 'Hits in the cache', 88)
+      ok(await solved(p), `request path ${w}: 88 % is not the answer`)
+      await press(p, 'One step forward', 'One step forward', 'One step forward')
+      ok(/2\.00 ms/.test(await p.locator('.hops .sum').innerText()), 'request path: a miss is not 2.00 ms')
+      await p.close()
+      p = await at('race')
+      for (const n of ['Look into the cache', 'Read the price in the database', 'Change the price to 49', 'Delete the copy', 'Store the price in the cache']) await p.getByRole('button', { name: n }).click()
+      ok(await solved(p), `race ${w}: the order of the page is not wrong`)
+      ok(/The cache is wrong/.test(await p.locator('.verdict-box').innerText()), 'race: no verdict')
+      await press(p, 'Lease token')
+      for (const n of ['Look into the cache', 'Read the price in the database', 'Change the price to 49', 'Delete the copy', 'Store the price in the cache']) await p.getByRole('button', { name: n }).click()
+      ok(/The cache is right/.test(await p.locator('.verdict-box').innerText()), 'race: the token doesn’t help')
+      await p.close()
+      p = await at('zones', 'cloud')
+      await press(p, 'Three zones, no spare', 'Flood zone A')
+      ok(/150 % load/.test(await p.locator('.lab-facts').innerText()), 'zones: no overload without a spare')
+      for (const z of 'ABC') await press(p, `Servers in zone ${z}: one more`)
+      ok(await solved(p), `zones ${w}: three zones with a spare don’t survive`)
+      ok(/\$350,400/.test(await p.locator('.lab-facts').innerText()), 'zones: the spare doesn’t cost 350,400')
+      await p.close()
+      p = await at('estimator')
+      ok(/\$45,381/.test(await p.locator('.lab-facts').innerText()), 'estimator: the bill is not 45,381')
+      await p.locator('.guesses button').nth(4).click()
+      ok(!(await p.locator('.lab-result').count()), 'estimator: a wrong guess counts')
+      await p.locator('.guesses button').nth(1).click()
+      ok(await solved(p), `estimator ${w}: the right guess doesn’t count`)
+      await p.close()
+      p = await at('latency')
+      await press(p, 'Packed to 10 KB', 'Twice as fast')
+      ok(!(await p.locator('.lab-result').count()), 'latency: solved from Virginia')
+      await press(p, 'São Paulo')
+      ok(await solved(p), `latency ${w}: São Paulo doesn’t solve it`)
+      await p.close()
+      p = await at('slow-mail')
+      await slide(p, 'Time for one mail', 9)
+      ok(/after 108 s/.test(await p.locator('.lab-controls').innerText()), 'slow mail: not full after 108 s')
+      await slide(p, 'Time', 600)
+      await press(p, 'An order book')
+      await slide(p, 'Time', 600)
+      ok(await solved(p), `slow mail ${w}: the order book doesn’t save the shop`)
+      await p.close()
+    }
+  },
+}
+for (const [name, run] of Object.entries(tests)) {
+  if (only && only !== name) continue
+  const t = performance.now()
+  await run().catch((e: Error) => problems.push(`${name}: ${e.message.split('\n').slice(0, 4).join(' ')}`))
+  console.log(`${name}: ${((performance.now() - t) / 1000).toFixed(1)} s`)
+}
+await browser.close(); site.close()
+const unique = [...new Set(problems)]
+console.log(`${checks} checks, ${unique.length ? `${unique.length} problems` : 'no problem'}`)
+if (unique.length) { console.error(unique.slice(0, 80).join('\n')); process.exit(1) }

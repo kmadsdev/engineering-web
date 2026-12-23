@@ -69,7 +69,8 @@ main{flex:1;min-width:0;max-width:1240px;margin:0 auto;padding:20px 24px 80px}
 [data-nav=open] .nav,[data-panel=open] .panel{display:block}
 [data-nav=open] .nav-toggle,[data-panel=open] .panel-toggle{background:var(--accent);color:var(--card)}
 @media (min-width:1100px){html:not([data-nav=closed]) .nav{display:block}html:not([data-nav=closed]) .nav-toggle{background:var(--accent);color:var(--card)}}
-@media (min-width:1320px){html:not([data-panel=closed]) .panel{display:block}html:not([data-panel=closed]) .panel-toggle{background:var(--accent);color:var(--card)}}
+/* A subject starts with its contents open. Everywhere else the reader opens the panel */
+@media (min-width:1320px){html:not([data-panel=closed]) .k-subject .panel{display:block}html:not([data-panel=closed]) .k-subject .panel-toggle{background:var(--accent);color:var(--card)}}
 @media (max-width:1099px){.nav{position:fixed;left:0;top:0;height:100dvh;z-index:50;width:min(320px,88vw)}[data-nav=open] .nav-veil{display:block}}
 @media (max-width:1319px){.panel{position:fixed;right:0;top:0;height:100dvh;z-index:50;width:min(340px,88vw);box-shadow:0 0 24px #0003}[data-panel=open] .panel-veil{display:block}}
 .veil{position:fixed;inset:0;z-index:45;background:#0f141a99}
@@ -141,7 +142,7 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
 /* Panel at the bottom */
 .split{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:min(46dvh,440px);overflow:auto;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 30px #0003}
 @media (min-width:1100px){html:not([data-nav=closed]) .split{left:var(--nav)}}
-@media (min-width:1320px){html:not([data-panel=closed]) .split{right:var(--panel)}}
+@media (min-width:1320px){html:not([data-panel=closed]) .k-subject .split,[data-panel=open] .split{right:var(--panel)}}
 .split-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px 24px;position:sticky;top:0;background:var(--card)}
 .split-head h2{font-size:18px;line-height:22px}
 .split-body{padding:0 24px 24px}
@@ -168,6 +169,7 @@ dialog::backdrop{background:#0f141ab3}
 main{padding:16px 12px 64px}
 .container-head{padding:14px 16px 6px}.container-body{padding:6px 16px 16px}.container-foot{padding:10px 16px}
 .crumbs li:not(:last-child):not(:nth-last-child(2)){display:none}.crumbs li:nth-last-child(2)::before{display:none}
+.container-head .segments{flex-wrap:wrap;border-radius:12px}.container-head .segments button{padding:5px 10px}
 .search li{display:block}.hit-side{display:flex;gap:10px;max-width:none;text-align:left}
 }
 @media (max-width:400px){.brand span{max-width:104px;white-space:normal;line-height:17px;font-size:14px}}

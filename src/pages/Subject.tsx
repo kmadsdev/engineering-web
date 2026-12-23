@@ -27,7 +27,7 @@ function numbersOf(page: SubjectPage) {
 }
 
 const Refs = ({ label, refs }: { label: string; refs: LinkRef[] }) => refs.length === 0 ? null : (
-  <div className="refs"><h3>{label}</h3><ul>{refs.map((r) => {
+  <div className="refs"><h2>{label}</h2><ul>{refs.map((r) => {
     const s = r.href ? subjectAt(r.href.slice(BASE.length + 1)) : null
     return <li key={r.title}>{r.href ? <a href={r.href}>{r.title}</a> : <span>{r.title}</span>} {s ? <DepthMark depth={s.depth} /> : <span className="status s-off">not on the site yet</span>}</li>
   })}</ul></div>
@@ -61,10 +61,11 @@ export function Subject({ page }: { page: SubjectPage }) {
   }, [target])
   const land = () => {
     const id = goal.current
-    if (!id) return
+    const el = id && document.getElementById(id)
+    // Its level may not be open yet: then the next round goes there
+    const level = el && el.closest<HTMLElement>('[data-level]')
+    if (!el || (level && Number(level.dataset.level) !== active)) return
     goal.current = ''
-    const el = document.getElementById(id)
-    if (!el) return
     for (let d = el.closest('details'); d; d = d.parentElement!.closest('details')) d.open = true
     el.scrollIntoView({ block: 'start' })
     if (el.matches('section, tr, details')) { el.classList.remove('found'); void el.offsetWidth; el.classList.add('found') }
@@ -122,7 +123,7 @@ export function Subject({ page }: { page: SubjectPage }) {
       <div className="container intro"><div className="container-body">
         <Blocks blocks={page.intro} numbers={numbers} />
         {(page.needs.length > 0 || page.leads.length > 0 || page.needsNote) && <div className="refs-row">
-          {page.needs.length > 0 || !page.needsNote ? <Refs label="Needs" refs={page.needs} /> : <div className="refs"><h3>Needs</h3><p dangerouslySetInnerHTML={{ __html: page.needsNote }} /></div>}
+          {page.needs.length > 0 || !page.needsNote ? <Refs label="Needs" refs={page.needs} /> : <div className="refs"><h2>Needs</h2><p dangerouslySetInnerHTML={{ __html: page.needsNote }} /></div>}
           <Refs label="Leads to" refs={page.leads} />
         </div>}
       </div></div>

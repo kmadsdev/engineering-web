@@ -29,7 +29,9 @@
     "types": "tsc",
     "build": "node scripts/build.ts",
     "serve": "node scripts/serve.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "links": "node scripts/links.ts",
+    "browser": "node scripts/browser.ts"
   },
   "engines": {
     "node": ">=24"

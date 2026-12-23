@@ -36,7 +36,7 @@
 .map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map svg.icon{position:static;width:14px;height:14px}
 .map path{vector-effect:non-scaling-stroke}.map>svg path{fill:none;stroke:var(--accent);stroke-width:2;opacity:.65}
-.map-node{display:flex;gap:10px;align-items:flex-start;width:90%;min-height:68px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--text)}
+.map-node{display:flex;gap:10px;align-items:flex-start;width:86%;min-height:68px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--text)}
 .map-node.d-deep{border-color:var(--border-status-success)}.map-node.d-plan{border-style:dashed}
 .map-node:hover{border-color:var(--accent);background:var(--background-button-normal-hover)}
 .map-node b{display:block;line-height:18px}.map-facts{display:flex;flex-wrap:wrap;gap:0 10px;font-size:12px;line-height:18px}.map-node .num{line-height:18px}
@@ -57,7 +57,7 @@ table{border-collapse:collapse;width:100%}
 /* A subject */
 .intro .container-body{padding-top:16px}.intro .prose{font-size:17px;line-height:28px}
 .refs-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 32px;margin-top:16px;padding-top:16px;border-top:1px solid var(--soft)}
-.refs h3{font-size:14px;line-height:20px;margin-bottom:4px}.refs li{display:flex;flex-wrap:wrap;gap:0 10px;padding:3px 0}.refs li>.status{font-size:12px}
+.refs h2{font-size:14px;line-height:20px;margin-bottom:4px}.refs li{display:flex;flex-wrap:wrap;gap:0 10px;padding:3px 0}.refs li>.status{font-size:12px}
 .tabs{position:sticky;top:var(--head);z-index:10;display:flex;gap:2px;margin:0 -4px 16px;padding:0 4px;overflow-x:auto;scrollbar-width:none;background:var(--page);border-bottom:1px solid var(--line)}
 .tabs button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:12px 11px 9px;font-size:15px;font-weight:700;white-space:nowrap;color:var(--text-interactive-default);border-bottom:4px solid transparent;border-radius:4px 4px 0 0}
 .tabs button:hover{color:var(--accent)}.tabs [aria-selected=true]{color:var(--accent);border-color:var(--accent)}.tabs :focus-visible{outline-offset:-3px}

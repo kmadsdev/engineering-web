@@ -32,6 +32,7 @@ export default function Zones({ onSolved }: LabProps) {
             <div className="disks" aria-hidden="true">{Array.from({ length: 3 }, (_, k) => <span key={k} className={k < p.copies[i] ? 'disk on' : 'disk'}>{k === 0 && !down[i] && i === (down[lead] && r.orders === 'pause' ? newLeader : lead) ? 'leader' : ''}</span>)}</div>
             <div className="zone-line"><span>Orders database<small>{p.copies[i] === 1 ? '1 copy' : `${p.copies[i]} copies`}</small></span><Stepper label={`Copies in zone ${name}`} value={p.copies[i]} min={copies === 1 && p.copies[i] === 1 ? 1 : 0} max={copies >= 3 ? p.copies[i] : 3} onChange={(v) => setP({ ...p, copies: set3(p.copies, i, v) })} /></div>
             <button type="button" className={`button${down[i] ? '' : ' danger'}`} aria-pressed={down[i]} onClick={() => setDown(down.map((d, k) => (k === i ? !d : d)))}>{down[i] ? `Bring zone ${name} back` : `Flood zone ${name}`}</button>
+            {down[i] && <p className="zone-says"><Status kind={r.enough ? 'ok' : 'bad'}>{r.enough ? 'The website works' : r.vcpu ? 'Too few servers are left' : 'The website is down'}</Status><Status kind={r.orders === 'stop' ? 'bad' : 'ok'}>{r.orders === 'stop' ? 'No new orders' : r.orders === 'pause' ? 'Orders again after 3 s' : 'Orders go on'}</Status></p>}
           </section>
         ))}
       </div>

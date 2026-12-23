@@ -9,6 +9,7 @@ import { Overview } from './pages/Overview'
 import { Subject } from './pages/Subject'
 import { loadPage, pathOf } from './router'
 import { BASE } from './site'
+import { Search } from './search'
 import { save } from './store'
 import type { PageData } from './types'
 
@@ -31,7 +32,7 @@ export const wide = (px: number) => matchMedia(`(min-width: ${px}px)`).matches
 export function togglePanel(which: 'nav' | 'panel', on?: boolean) {
   const root = document.documentElement
   const px = which === 'nav' ? 1100 : 1320
-  const now = root.dataset[which] === 'open' || (root.dataset[which] !== 'closed' && wide(px))
+  const now = getComputedStyle(document.querySelector(`.${which}`)!).display !== 'none'
   const next = (on ?? !now) ? 'open' : 'closed'
   root.dataset[which] = next
   // What's opened over the page on a small screen is not a wish for the next visit
@@ -47,7 +48,6 @@ export function App({ initial }: { initial: PageData }) {
   const [topic, setTopic] = useState('')
   const [source, setSource] = useState<Source | null>(null)
   const [split, setSplit] = useState<Frame['split']>(null)
-  const [Search, setSearch] = useState<{ C: (p: { close(): void; go(href: string): void }) => ReactNode } | null>(null)
   const [searching, setSearching] = useState(false)
   const [busy, setBusy] = useState(false)
   const current = useRef(initial.path)
@@ -82,7 +82,7 @@ export function App({ initial }: { initial: PageData }) {
   useEffect(() => { if (first.current) { first.current = false; return } if (!target.id) document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }) // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page])
 
-  const openSearch = useCallback(() => { setSearching(true); void import('./search').then((m) => setSearch({ C: m.Search })) }, [])
+  const openSearch = useCallback(() => setSearching(true), [])
 
   useEffect(() => {
     if (location.hash) setTarget({ id: decodeURIComponent(location.hash.slice(1)), n: 1 })
@@ -119,6 +119,7 @@ export function App({ initial }: { initial: PageData }) {
 
   return (
     <Ctx.Provider value={{ page, target, topic, setTopic, source, setSource, split, setSplit, openSearch }}>
+      <div className={`app k-${page.kind}`}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector<HTMLElement>('main h1')?.focus() }}>Skip to the text</a>
       <TopBar busy={busy} />
       <Crumbs />
@@ -131,7 +132,8 @@ export function App({ initial }: { initial: PageData }) {
         <InfoPanel />
       </div>
       <SplitPanel />
-      {searching && Search && <Search.C close={() => setSearching(false)} go={go} />}
+      {searching && <Search close={() => setSearching(false)} go={go} />}
+      </div>
     </Ctx.Provider>
   )
 }

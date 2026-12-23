@@ -30,6 +30,7 @@ export function LabFrame({ lab, level = 2, here, bare }: { lab: Lab; level?: 1 |
         <div>
           <H id={`lab-${lab.id}-title`}>{lab.title} <span className="badge">Lab</span></H>
           <p className="task">{lab.task}</p>
+          {bare && <p className="note">{lab.about}</p>}
         </div>
         <div className="actions">{done ? <Status kind="ok">Done</Status> : <Status kind="off">Not done yet</Status>}{!bare && <a className="button" href={url(`subjects/${lab.area}/labs/${lab.id}`)}>Open alone</a>}</div>
       </header>

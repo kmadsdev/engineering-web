@@ -4,6 +4,7 @@ import { chapterId } from '../frame'
 import { LabFrame } from '../labs/LabFrame'
 import { LABS } from '../labs/registry'
 import { area, DEPTHS, plural, subjectsOf, url } from '../site'
+import { loadIndex } from '../search'
 import { useSaved } from '../store'
 import type { Depth, OverviewPage, SubjectRef } from '../types'
 import { Container, DepthMark, Icon, Progress } from '../ui'
@@ -89,7 +90,7 @@ function StartMap({ page }: { page: OverviewPage }) {
   const row: number[] = []
   columns.forEach((col, c) => { const used = new Set<number>(); for (const i of col) { let r = c ? row[page.start[i].needs.find((n) => rank[n] === c - 1) ?? page.start[i].needs[0]] : used.size; while (used.has(r)) r++; used.add(r); row[i] = r } })
   const rows = Math.max(...row) + 1
-  const x = (i: number, end: boolean) => ((rank[i] + (end ? 0.9 : 0)) / cols) * 100
+  const x = (i: number, end: boolean) => ((rank[i] + (end ? 0.86 : 0)) / cols) * 100
   const y = (i: number) => ((row[i] + 0.5) / rows) * 100
   return (
     <Container id="start" title="Start here" count={page.start.length} note="The pages that most others stand on, in the order to read them. A line leads from a page to the pages that build on it.">
@@ -134,7 +135,7 @@ function SubjectTable({ page, all }: { page: OverviewPage; all: SubjectRef[] }) 
   const Head = ({ k, children }: { k: Sort; children: string }) => (
     <th aria-sort={sort.by === k ? (sort.down ? 'descending' : 'ascending') : undefined}><button type="button" onClick={() => setSort({ by: k, down: sort.by === k && !sort.down })}>{children}<svg width="9" height="9" viewBox="0 0 8 8" aria-hidden="true"><path d={sort.by === k && !sort.down ? 'M4 1 7.5 7H.500z' : 'M.5 1h7L4 7z'} /></svg></button></th>
   )
-  const details = (s: SubjectRef) => void import('../search').then(({ loadIndex }) => loadIndex()).then((index) => {
+  const details = (s: SubjectRef) => void loadIndex().then((index) => {
     const path = `subjects/${a.slug}/${s.path}`
     const topics = index.find((x) => x.path === path)?.topics ?? []
     setSplit({ title: s.title, body: <><p>{page.questions[s.path]}.</p><p className="facts"><DepthMark depth={s.depth} />{s.minutes && <span>about {s.minutes} minutes</span>}<a href={url(path)}>Open the page</a></p>

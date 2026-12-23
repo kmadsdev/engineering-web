@@ -1,0 +1,126 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { darkColor, darkSvg } from '../scripts/lib/figures'
+import { firstSentences, mermaidBlocks, motionSteps, parsePage, parseStart, plain, type Env } from '../scripts/lib/parse'
+import { options } from '../src/quiz'
+import { find, type Entry } from '../src/search'
+
+const env: Env = {
+  dir: 'system-design/a/b',
+  link: (href) => (href.startsWith('#') ? { href, kind: 'anchor' } : /^https?:/.test(href) ? { href, kind: 'web' } : href.includes('system-design') || href.startsWith('../') && !href.startsWith('../../../') ? { href: `/x/${href.split('#')[1] ?? ''}`, kind: 'page' } : null),
+  image: (src, alt, caption) => `<figure data-src="${src}" data-alt="${alt}">${caption}</figure>`,
+  diagram: (_, caption) => `<figure class="diagram">${caption}</figure>`,
+  code: (s, lang) => `<pre data-lang="${lang}">${s}</pre>`,
+}
+const html = (p: ReturnType<typeof parsePage>) => p.levels.flatMap((l) => l.sections.flatMap((s) => s.blocks.map((b) => (b.t === 'html' ? b.html : '')))).join('')
+
+const PAGE = `<!-- AD-07.99 | deep | S -->
+# Tea & Biscuits
+\`AD-07.99\` [System Design](../../README.md) › Kitchen › Hot Drinks · about 12 minutes
+
+A pot costs $5 and a cup $2. It's cheap. [[1]](#r1)
+
+**Needs**: [Water](../water/README.md), [Fire](../../../physics/fire/README.md). **Leads to**: [Milk](../milk/README.md#mi-02).
+
+## Topics
+<!-- topics -->
+<table><tbody>
+    <tr><td colspan="4" align="left"><b>Level 1: The idea</b> · You've never heard of it · about 8 minutes</td></tr>
+    <tr><td rowspan="2"><h3>The Idea</h3>
+    <h8>A scene</h8></td>
+    <td nowrap><code>ID-01</code></td><td><a href="#id-01">Pot & Cup</a></td><td>Why a pot</td></tr>
+    <tr><td nowrap><code>ID-02</code></td><td><a href="#id-02">Lid</a></td><td>Why a lid</td></tr>
+    <tr><td colspan="4" align="left"><b>Reference</b> · You look something up · about 2 minutes</td></tr>
+    <tr><td rowspan="1"><h3>Reference</h3></td><td><code>RF-03</code></td><td><a href="#rf-03">What People Get Wrong</a></td><td>Three</td></tr>
+</tbody></table>
+<!-- /topics -->
+
+# Level 1: The idea
+A kitchen.
+
+<a id="id-01"></a>
+## \`ID-01\` Pot & Cup
+<!-- The Idea | A scene | Why a pot -->
+It costs $5, and $6 with a lid.
+
+![A pot \\[full\\]](./figures/pot.svg)
+*Figure 1: The pot. By [me](https://example.org).*
+
+\`\`\`python
+# not a heading
+## neither is this
+\`\`\`
+
+<a id="id-02"></a>
+## \`ID-02\` Lid
+See [Fire](../../../physics/fire/README.md#fi-01) and [Milk](../milk/README.md#mi-02).
+
+<details><summary>Answer</summary>
+
+**Yes**, with \`code\`.
+
+\`\`\`text
+$ boil
+\`\`\`
+</details>
+
+# Reference
+To look up.
+
+<a id="rf-03"></a>
+## \`RF-03\` What People Get Wrong
+| What people say | What is true |
+|---|---|
+| "One" | first \\| second |
+| "Two" | two |
+| "Three" | three |
+`
+describe('the dialect of the archive', () => {
+  const p = parsePage(PAGE, env)
+  it('reads the head', () => {
+    expect(p).toMatchObject({ code: 'AD-07.99', depth: 'deep', title: 'Tea & Biscuits', minutes: 12, crumbs: ['Kitchen', 'Hot Drinks'] })
+    expect(p.needs).toEqual([{ title: 'Water', href: '/x/' }, { title: 'Fire', href: null }])
+    expect(p.leads).toEqual([{ title: 'Milk', href: '/x/mi-02' }])
+  })
+  it('leaves dollars alone', () => { expect(p.intro).toContain('A pot costs $5 and a cup $2.'); expect(html(p)).toContain('It costs $5, and $6 with a lid.') })
+  it('takes levels, topics and what they answer', () => {
+    expect(p.levels.map((l) => [l.tab, l.number, l.minutes])).toEqual([['The idea', 1, 8], ['Reference', null, 2]])
+    expect(p.levels[0].sections.map((s) => [s.id, s.title, s.answers, s.group])).toEqual([['id-01', 'Pot & Cup', 'Why a pot', 'The Idea'], ['id-02', 'Lid', 'Why a lid', 'The Idea']])
+  })
+  it('does not take a comment in code for a heading', () => expect(html(p)).toContain('## neither is this'))
+  it('keeps the description of a picture and puts its caption below', () => expect(html(p)).toMatch(/data-alt="A pot \[full\]">Figure 1: The pot\. By <a href="https:\/\/example\.org"/))
+  it('has no dead link to an area that is not on the site', () => { expect(html(p)).toContain('class="offsite" title="not on the site yet">Fire'); expect(html(p)).toContain('<a href="/x/mi-02">Milk</a>') })
+  it('renders Markdown inside a box with an answer', () => expect(html(p)).toMatch(/<summary>Answer<\/summary>[\s\S]*<strong>Yes<\/strong>[\s\S]*\$ boil[\s\S]*<\/details>/))
+  it('makes questions from the table of mistakes', () => expect(p.quiz).toEqual([{ says: '&quot;One&quot;', truth: 'first | second' }, { says: '&quot;Two&quot;', truth: 'two' }, { says: '&quot;Three&quot;', truth: 'three' }]))
+})
+describe('small helpers', () => {
+  it('reads the steps of a slow motion', () => {
+    const svg = '<g class="an a1"><text x="1">1 / 2</text><text class="m">0.0 ms</text><text>Ana asks.</text><text>And waits.</text></g><g><text x="1">2 / 2</text><text class="m">2.5 ms</text><text>Done &amp; over.</text></g>'
+    expect(motionSteps(svg, [0, 4])).toEqual([{ at: 0, time: '0.0 ms', text: 'Ana asks. And waits.' }, { at: 4, time: '2.5 ms', text: 'Done & over.' }])
+  })
+  it('finds every slow motion of the archive complete', () => {
+    const svg = readFileSync('content/system-design/caching-strategies/cache-aside/figures/race.svg', 'utf8')
+    expect(motionSteps(svg, /data-starts="([^"]+)"/.exec(svg)![1].split(',').map(Number))).toHaveLength(8)
+  })
+  it('reads the reading path', () => {
+    const s = parseStart('## Start here\n[A](x/a/README.md) → [B](x/b/README.md)\n```mermaid\n nAD_07_01 --> nAD_07_04\n```\n## Subjects')
+    expect(s).toEqual({ order: ['x/a', 'x/b'], edges: [['AD-07.01', 'AD-07.04']] })
+  })
+  it('turns HTML into text', () => expect(plain('<b>a</b> &amp; &lt;b&gt;')).toBe('a & <b>'))
+  it('cuts at the end of a sentence', () => expect(firstSentences('One. Two is 1.5 long. Three.', 22)).toBe('One. Two is 1.5 long.'))
+  it('finds diagrams', () => expect(mermaidBlocks('a\n```mermaid\nflowchart LR\n```\n')).toEqual(['flowchart LR\n']))
+  it('makes white dark and keeps white text on a colored box', () => {
+    expect(darkColor('#fff')).toBe('#161d26')
+    expect(darkSvg('<rect fill="#fff"/><text fill="#fff">a</text>')).toBe('<rect fill="#161d26"/><text fill="#ffffff">a</text>')
+  })
+  it('puts the right answer among three different ones', () => {
+    for (let n = 3; n < 12; n++) for (let i = 0; i < n; i++) { const o = options(n, i); expect(o).toHaveLength(3); expect(new Set(o).size).toBe(3); expect(o).toContain(i); expect(Math.max(...o)).toBeLessThan(n) }
+  })
+  it('finds a subject before its topics, and finished pages first', () => {
+    const e = (title: string, depth: Entry['depth'], code: string): Entry => ({ path: `subjects/cloud/${title}`, title, code, depth, question: '', topics: [{ id: 'aa-01', title: `${title} basics`, answers: '' }] })
+    const list = [e('Zones old', 'plan', 'NW-13.02'), e('Zones', 'deep', 'NW-13.03')]
+    expect(find(list, 'zones')[0].title).toBe('Zones')
+    expect(find(list, '13.02')[0].title).toBe('Zones old')
+    expect(find(list, 'nothing')).toEqual([])
+  })
+})
