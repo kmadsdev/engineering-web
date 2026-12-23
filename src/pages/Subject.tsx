@@ -68,6 +68,8 @@ export function Subject({ page }: { page: SubjectPage }) {
     goal.current = ''
     for (let d = el.closest('details'); d; d = d.parentElement!.closest('details')) d.open = true
     el.scrollIntoView({ block: 'start' })
+    // The keyboard goes on from the topic, as after a link inside of a page. Not while the search is still open.
+    if (!document.querySelector('dialog[open]')) { if (!el.hasAttribute('tabindex')) el.tabIndex = -1; el.focus({ preventScroll: true }) }
     if (el.matches('section, tr, details')) { el.classList.remove('found'); void el.offsetWidth; el.classList.add('found') }
   }
   useIsoLayout(() => {

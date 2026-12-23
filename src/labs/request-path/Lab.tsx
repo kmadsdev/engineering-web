@@ -79,12 +79,12 @@ export default function RequestPath({ onSolved }: LabProps) {
         <Range label="Questions a second" value={s.reads / 1000} min={5} max={200} step={5} show={fmt(s.reads)} onChange={(v) => set({ ...s, reads: v * 1000 })} />
         <Range label="Copies of the program" value={s.programs} min={2} max={40} show={String(s.programs)} hint="Each answers 5,000 a second. That number is chosen for this lab." onChange={(v) => set({ ...s, programs: v })} />
         <div className="hero-row flat"><button type="button" className="button" aria-pressed={!s.cache} onClick={() => set({ ...s, cache: !s.cache })}>{s.cache ? 'Switch the cache off' : 'Switch the cache on'}</button><button type="button" className="button quiet" onClick={() => set({ reads: 100_000, hit: 0.99, programs: 24, cache: true })}>Start again</button></div>
-        <p aria-live="polite">{r.full ? <Status kind="bad">The database can answer 12,000 a second.</Status> : r.programBusy > 1 ? <Status kind="bad">The programs are the bottleneck.</Status> : <Status kind="ok">Everybody is served.</Status>}</p>
+        <p aria-live="polite">{r.full ? <><Status kind="bad">The database gives up.</Status> {fmt(r.misses)} questions a second reach it, and it can answer {fmt(SHOP.limit)}. The rest is sent away.</> : r.programBusy > 1 ? <><Status kind="bad">Too few copies of the program.</Status> They can’t take all the questions. Add copies.</> : <Status kind="ok">Everybody is served.</Status>}</p>
       </div>
       <div className="replay">
         <h4>Follow one shopper</h4>
         <div className="replay-bar">
-          {s.cache && <Pick label="The copy is" value={kind} options={[['miss', 'missing'], ['hit', 'there']]} onChange={setKind} />}
+          {s.cache && <Pick label="The price is" value={kind} options={[['miss', 'not in the cache'], ['hit', 'in the cache']]} onChange={setKind} />}
           <div className="motion-buttons">
             <button type="button" className="round" aria-label="One step back" disabled={at < 0} onClick={() => { setPlaying(false); setAt(at - 1) }}><Icon name="prev" /></button>
             <button type="button" className="button primary" onClick={() => { if (!playing && at + 1 >= trips.length) setAt(-1); setPlaying(!playing) }}><Icon name={playing ? 'pause' : 'play'} />{playing ? 'Pause' : 'Play'}</button>

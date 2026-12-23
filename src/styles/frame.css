@@ -166,6 +166,8 @@ dialog::backdrop{background:#0f141ab3}
 .hit-side{text-align:right;font-size:12px;line-height:18px;flex:none;max-width:38%}
 .search-note{padding:8px 20px 12px;color:var(--text2)}
 
+/* 200 % zoom on a laptop: the bar has to hold everything */
+@media (max-width:899px){.theme-word{display:none}.search-open{width:min(360px,24vw)}}
 @media (max-width:719px){
 .topbar{padding:0 12px;gap:4px}.brand{font-size:15px}.brand svg{display:none}
 .menu summary{padding:6px 8px;margin:0}.menu ul{left:auto;right:-90px}
