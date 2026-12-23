@@ -9,7 +9,7 @@ export const LabsPageView = ({ area: slug }: { area: string }) => (
 )
 export function LabPageView({ id }: { id: string }) {
   const lab = labById(id)!
-  const others = useMemo(() => LABS.filter((l) => l.id !== id), [id])
+  const others = useMemo(() => LABS.filter((l) => l.id !== id).sort((a, b) => Number(b.area === lab.area) - Number(a.area === lab.area)), [id, lab.area])
   return (
     <><LabFrame lab={lab} level={1} bare />
       <h2 className="section-title">Other labs</h2>

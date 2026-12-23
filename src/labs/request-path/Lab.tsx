@@ -91,7 +91,7 @@ export default function RequestPath({ onSolved }: LabProps) {
             <button type="button" className="round" aria-label="One step forward" disabled={at + 1 >= trips.length} onClick={() => { setPlaying(false); setAt(at + 1) }}><Icon name="next" /></button>
           </div>
         </div>
-        <ol className="hops">{trips.map((t, i) => <li key={i}><button type="button" aria-current={i === at ? 'step' : undefined} data-past={i < at ? '' : undefined} onClick={() => { setPlaying(false); setAt(i) }}><b>{t.label}</b><span>program → {t.to}</span><code>{fmt(t.ms, 2)} ms</code></button></li>)}
+        <ol className="hops">{trips.map((t, i) => <li key={i}><button type="button" aria-current={i === at ? 'step' : undefined} data-past={i < at ? '' : undefined} onClick={() => { setPlaying(false); setAt(i) }}><b>{t.label}</b><span>to the {t.to}</span><code>{fmt(t.ms, 2)} ms</code></button></li>)}
           <li className="sum"><span>so far</span><code>{fmt(clock, 2)} ms</code></li></ol>
         <div className="inspect" aria-live="polite">{hop ? <><pre>{hop.carries}</pre><p>{hop.why}</p></> : <p className="note">Press Play, or choose a step to see what it carries.</p>}</div>
       </div>

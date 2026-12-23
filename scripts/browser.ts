@@ -26,7 +26,7 @@ async function open(path: string, o: { w?: number; dark?: boolean; calm?: boolea
 }
 
 /** Contrast of every visible text, names of controls and the size of what can be touched. */
-const inspect = (page: Page) => page.evaluate(() => {
+const inspect = (page: Page) => page.evaluate((room) => {
   const out: string[] = []
   const rgb = (s: string) => { const c = document.createElement('canvas').getContext('2d')!; c.fillStyle = '#000'; c.fillStyle = s; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255] }
   const memo = new Map<string, number[]>()
@@ -51,12 +51,12 @@ const inspect = (page: Page) => page.evaluate(() => {
     if (r.width < 24 || r.height < 24) out.push(`too small to touch: ${el.outerHTML.slice(0, 90)} ${r.width.toFixed(0)}×${r.height.toFixed(0)}`)
     if (!(el.getAttribute('aria-label') || el.textContent!.trim() || (el as HTMLInputElement).labels?.length)) out.push(`a control without a name: ${el.outerHTML.slice(0, 90)}`)
   }
-  if (document.documentElement.scrollWidth > innerWidth) {
-    const wide = [...document.querySelectorAll('main *')].find((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.table-frame, pre, .tabs, dialog'))
+  if (document.documentElement.scrollWidth > room) {
+    const wide = [...document.querySelectorAll('main *')].find((e) => e.getBoundingClientRect().right > room + 1 && !e.closest('.table-frame, pre, .tabs, dialog'))
     out.push(`scrolls sideways: ${document.documentElement.scrollWidth} px, ${wide?.outerHTML.slice(0, 100)}`)
   }
   return out
-})
+}, page.viewportSize()!.width)
 
 const tests: Record<string, () => Promise<void>> = {
   async pages() {
@@ -229,6 +229,20 @@ const tests: Record<string, () => Promise<void>> = {
       await press(p, 'An order book')
       await slide(p, 'Time', 600)
       ok(await solved(p), `slow mail ${w}: the order book doesn’t save the shop`)
+      await p.close()
+      p = await at('node')
+      await p.getByRole('button', { name: /^Node 3,/ }).click()
+      ok(/17,500\/s/.test(await p.locator('.lab-facts').innerText()), 'node: one of six is not 17,500 loads')
+      await slide(p, 'Nodes', 9)
+      ok(await solved(p), `node ${w}: nine nodes are not the answer`)
+      await p.close()
+      p = await at('policy', 'cloud')
+      await p.getByRole('switch', { name: /AWSRevokeOlderSessions/ }).click()
+      await p.waitForTimeout(900)
+      ok(!(await p.locator('.lab-result').count()), 'policy: stopping both counts as solved')
+      await p.getByRole('switch', { name: /AWSRevokeOlderSessions/ }).click()
+      await p.getByRole('switch', { name: /OnlyOurEndpoint/ }).click()
+      ok(await solved(p), `policy ${w}: the private door doesn’t solve it`)
       await p.close()
     }
   },

@@ -152,7 +152,7 @@ export const DepthHelp = () => (
 
 function SourceText() {
   const { source } = useFrame()
-  return <div className="source"><h3>Source {source!.number}</h3><div dangerouslySetInnerHTML={{ __html: source!.html }} />
+  return <div className="source"><div dangerouslySetInnerHTML={{ __html: source!.html }} />
     <p className="note"><code>read</code>: the source was opened, and the fact is in its text. <code>seen</code>: only an excerpt was read. <code>lit</code>: known literature.</p></div>
 }
 

@@ -88,7 +88,7 @@ main{flex:1;min-width:0;max-width:1240px;margin:0 auto;padding:20px 24px 80px}
 .nav-chapter{display:flex;width:100%;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:8px;background:none;text-align:left;font-weight:700;color:var(--text-heading-default)}
 .nav-chapter:hover{background:var(--shade)}
 .nav-chapter .icon{transition:transform .12s}.nav-chapter[aria-expanded=true] .icon{transform:rotate(90deg)}
-.count{margin-left:auto;font-weight:400;font-size:12px;color:var(--text2)}.count b{color:var(--text-status-success)}
+.count{margin-left:auto;white-space:nowrap;font-weight:400;font-size:12px;color:var(--text2)}.count b{color:var(--text-status-success)}
 .read-mark{font-size:11px;line-height:16px;font-weight:700;color:var(--text-status-success);border:1px solid;border-radius:4px;padding:0 4px;flex:none}
 .panel-head{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:6px 10px 6px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
 .panel-head h2{font-size:16px;line-height:20px}
@@ -97,12 +97,12 @@ main{flex:1;min-width:0;max-width:1240px;margin:0 auto;padding:20px 24px 80px}
 .toc-level{display:block;font-weight:700;padding:8px 8px 4px;color:var(--text-heading-default);text-decoration:none}.toc-level span{font-weight:400;font-size:12px;color:var(--text2)}
 .toc li a{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:18px;padding:4px 8px 4px 12px;color:var(--text-interactive-default);text-decoration:none;border-left:2px solid var(--soft)}
 .toc li a:hover{color:var(--accent)}.toc li a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:700}
-.source{padding:16px 20px;overflow-wrap:anywhere}.source h3{font-size:16px;margin-bottom:8px}.source .note{margin-top:20px;font-size:12px;line-height:16px}.mark{margin-top:8px}
+.split .source{padding:0}.source{padding:16px 20px;overflow-wrap:anywhere}.source h3{font-size:16px;margin-bottom:8px}.source .note{margin-top:20px;font-size:12px;line-height:16px}.mark{margin-top:8px}
 .depth-help{padding:16px 20px}.depth-help h3{font-size:14px;margin:0 0 10px}.depth-help dl{display:grid;gap:14px;margin-bottom:24px}.depth-help dd{color:var(--text2);margin-top:2px}
 .container .depth-help{padding:0}.container .depth-help h3,.container .depth-help h3~h3+dl{display:none}
 
 /* Status: always an icon and a word, so that no meaning hangs on a color alone */
-.status{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.status{display:inline-flex;vertical-align:top;align-items:center;gap:5px;white-space:nowrap}
 .d-deep.status,.s-ok{color:var(--text-status-success)}.d-base.status,.s-info{color:var(--text-status-info)}.d-plan.status,.s-off{color:var(--text-status-inactive)}.s-bad{color:var(--text-status-error)}.s-warn{color:var(--text-status-warning)}
 .badge{display:inline-block;vertical-align:2px;margin-left:6px;padding:0 8px;border-radius:4px;font-size:12px;line-height:18px;font-weight:400;background:#006ce0;color:#fff}
 

@@ -40,7 +40,7 @@ export default function Latency({ onSolved }: LabProps) {
       </div>
       <div className="total" aria-live="polite"><b>{fmt(r.total, 2)} ms</b>{r.total < FEELS ? <Status kind="ok">no delay to feel</Status> : <Status kind="bad">{fmt(r.total - FEELS, 1)} ms too much</Status>}</div>
       <div className="waterfall">
-        <span className="limit" style={{ '--x': FEELS / line } as React.CSSProperties}><small>{FEELS} ms</small></span>
+        <span className="wf-limit" style={{ '--x': FEELS / line } as React.CSSProperties}><small>{FEELS} ms</small></span>
         {r.parts.map((p) => { const from = sum; sum += p.ms; return <div key={p.name}><span>{p.name}</span><div className="wf-track"><i style={{ left: `${(from / line) * 100}%`, width: `${Math.max(0.3, (p.ms / line) * 100)}%`, '--c': `var(--charts-palette-categorical-${KIND[p.kind]})` } as React.CSSProperties} /></div><b>{fmt(p.ms, 2)}</b></div> })}
       </div>
       <ul className="legend">{(Object.keys(KINDS) as (keyof typeof KINDS)[]).map((k) => <li key={k} style={{ '--c': `var(--charts-palette-categorical-${KIND[k]})` } as React.CSSProperties}><i />{KINDS[k]}</li>)}</ul>

@@ -6,6 +6,8 @@ import { FIRST, human, LADDER, request, show, showHuman } from '../src/labs/late
 import { allOrders, play, START, wrong, type Who } from '../src/labs/race/model'
 import { lowestHit, queueChance, run as shop, TRIPS } from '../src/labs/request-path/model'
 import { border, catchUp, run as mail } from '../src/labs/slow-mail/model'
+import { CALLERS, decide, FIRST as POLICY } from '../src/labs/policy/model'
+import { enough, loads, nodeOf, slotOf } from '../src/labs/node/model'
 import { evaluate, PRESETS, refusedInFailover, spareCost, survivesAny, type Plan } from '../src/labs/zones/model'
 
 const page = (p: string) => readFileSync(`content/${p}/README.md`, 'utf8')
@@ -152,5 +154,44 @@ describe('slow mail', () => {
     expect(r.fullAt).toBeNull()
     expect(r.seconds.at(-1)!.book).toBe(12_600)
     expect(Math.round(catchUp(12_600))).toBe(111)
+  })
+})
+
+describe('policy', () => {
+  const text = page('cloud/accounts-access/cloud-iam-roles-policies')
+  const [shop, thief, report, vendor] = CALLERS
+  const all = { ...POLICY, OnlyOurEndpoint: true }
+  it('decides like evaluate.py: rows 1 to 4 and 11', () => {
+    const row = (n: number) => text.split('\n').find((l) => new RegExp(`^ ?${n} .*(ALLOW|DENY) +(ALLOW|DENY)`).test(l))!
+    const same = (n: number, a: { allow: boolean; by: string }) => { expect(row(n)).toContain(a.allow ? 'ALLOW     ALLOW' : 'DENY      DENY'); if (!a.allow && a.by !== 'no yes') expect(row(n)).toContain(a.by) }
+    same(1, decide(shop, all)); same(2, decide(thief, all)); same(3, decide(report, all)); same(4, decide(vendor, all))
+    same(11, decide(shop, { ...all, AWSRevokeOlderSessions: true }))
+    expect(row(3)).toContain('res: no allow')
+    expect(decide(report, all).stop).toBe(6)
+  })
+  it('stops the laptop at the third check, and passes all eight from the server', () => {
+    expect(decide(thief, all)).toEqual({ allow: false, stop: 3, by: 'OnlyOurEndpoint' })
+    expect(decide(shop, all).allow).toBe(true)
+    expect(text).toContain('**`OnlyOurEndpoint` fits: DENY**')
+  })
+  it('has only one sentence that stops the thief and not the shop', () => {
+    const hits = (Object.keys(POLICY) as (keyof typeof POLICY)[]).filter((k) => { const r = { ...POLICY, [k]: !POLICY[k] }; return decide(shop, r).allow && !decide(thief, r).allow })
+    expect(hits).toEqual(['OnlyOurEndpoint'])
+  })
+})
+
+describe('lose a node', () => {
+  const text = page('system-design/cache-operations/distributed-caches')
+  it('has the table of DL-28', () => {
+    for (const nodes of [6, 9, 12, 24]) expect(text.replace(/ +/g, ' ')).toContain(`of ${nodes} nodes ${[0, 1, 2, 3].map((k) => n(loads(nodes, k))).join(' ')} 100,000`)
+    expect(enough).toBe(9)
+    expect(text).toContain('the loss of one fits from 9 primaries on')
+  })
+  it('puts sku:88121 into slot 6457 on node 3', () => {
+    expect(slotOf('sku:88121')).toBe(6457)
+    expect(nodeOf(6457, 6) + 1).toBe(3)
+    expect(text).toContain('`GET sku:88121`, slot 6457, node 3')
+    expect(slotOf('123456789')).toBe(0x31c3 % 16_384)
+    expect(slotOf('{user:1}.a')).toBe(slotOf('{user:1}.b'))
   })
 })

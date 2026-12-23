@@ -39,4 +39,4 @@ export function Quiz({ page }: { page: SubjectPage }) {
     </>
   )
 }
-const strip = (h: string) => h.replace(/<\/?a\b[^>]*>/g, '').replace(/\[\d+\]/g, '')
+const strip = (h: string) => h.replace(/<\/?a\b[^>]*>/g, '').replace(/\[\d+\]/g, '').replace(/^(\s*(?:<[^>]+>)*)([a-z])(?=[a-z' ]*\b)/, (_, tags: string, c: string) => (tags.includes('<code') ? tags + c : tags + c.toUpperCase()))

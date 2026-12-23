@@ -24,6 +24,9 @@ const BE = 'subjects/system-design/capacity-estimation/back-of-the-envelope-math
 const LN = 'subjects/system-design/capacity-estimation/latency-numbers'
 const SA = 'subjects/system-design/core-trade-offs/synchronous-vs-asynchronous-communication'
 
+const IAM = 'subjects/cloud/accounts-access/cloud-iam-roles-policies'
+const DC = 'subjects/system-design/cache-operations/distributed-caches'
+
 export const LABS: Lab[] = [
   {
     id: 'request-path', area: 'system-design', title: 'Request path',
@@ -66,6 +69,20 @@ export const LABS: Lab[] = [
     about: 'A shop that waits for its mail server, and the same shop with an order book.',
     topics: [{ path: SA, id: 'sm-13', title: 'Full Pool' }, { path: SA, id: 'fb-15', title: 'Full Buffer' }],
     height: [860, 1300], load: () => import('./slow-mail/Lab'),
+  },
+  {
+    id: 'node', area: 'system-design', title: 'Lose a node',
+    task: 'Find the smallest cluster that can lose one node without drowning the database.',
+    about: 'The same copies on few large nodes or on many small ones, and the database behind them.',
+    topics: [{ path: DC, id: 'dl-28', title: 'Node Loss & Database Load' }, { path: DC, id: 'cl-08', title: 'Hash Slots' }],
+    height: [760, 1150], load: () => import('./node/Lab'),
+  },
+  {
+    id: 'policy', area: 'cloud', title: 'Test a policy',
+    task: 'A thief has copied the shop’s keys. Shut the thief out, and let the shop go on.',
+    about: 'Eight sentences of permission that you turn on and off, and four callers who want the same file.',
+    topics: [{ path: IAM, id: 'pe-15', title: 'One Read, Check by Check' }, { path: IAM, id: 'pe-18', title: 'Policy Evaluation Order' }],
+    height: [900, 2000], load: () => import('./policy/Lab'),
   },
 ]
 export const labById = (id: string) => LABS.find((l) => l.id === id)

@@ -74,6 +74,9 @@ export function Subject({ page }: { page: SubjectPage }) {
     panels.current?.querySelectorAll<HTMLElement>('[data-level]').forEach((p) => {
       if (Number(p.dataset.level) === active) p.removeAttribute('hidden'); else p.setAttribute('hidden', 'until-found')
     })
+    // On a phone the row of levels is wider than the window
+    const tab = tablist.current?.children[active] as HTMLElement | undefined
+    if (tab) tablist.current!.scrollLeft = tab.offsetLeft - (tablist.current!.clientWidth - tab.offsetWidth) / 2
     land()
   }, [active, page])
 
