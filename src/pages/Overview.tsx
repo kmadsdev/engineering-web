@@ -36,6 +36,7 @@ export function Overview({ page }: { page: OverviewPage }) {
         <h1 tabIndex={-1}>{say.big}</h1>
         <div className="hero-row">
           {last ? <a className="button primary" href={url(last.path) + (last.topic ? `#${last.topic}` : '')}>Continue with {last.title}</a> : <a className="button primary" href={url(`subjects/${a.slug}/${first.path}`)}>Start with {first.title}</a>}
+          <a className="button" href="#chapters">All {a.groups.length} chapters</a>
           <span className="note">{last ? (last.topicTitle ? `You stopped at “${last.topicTitle}”.` : 'You opened it last.') : 'No knowledge needed.'}</span>
         </div>
       </header>
@@ -51,7 +52,7 @@ export function Overview({ page }: { page: OverviewPage }) {
       <LabFrame lab={labs.find((l) => l.id === say.hero)!} />
       <StartMap page={page} />
       {labs.length > 1 && <LabCards slug={a.slug} skip={say.hero} />}
-      <h2 className="section-title">Chapters <span className="counter">({a.groups.length})</span></h2>
+      <h2 className="section-title" id="chapters">Chapters <span className="counter">({a.groups.length})</span></h2>
       <div className="cards three">
         {a.groups.map((g, i) => {
           const ready = g.subjects.filter((s) => s.depth === 'deep')

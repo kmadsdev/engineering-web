@@ -59,3 +59,10 @@ Each one: what was decided, why, and what was rejected.
 37. **The About page names Cloudflare.** The site itself has no accounts and sets no cookies, and progress stays in the browser. Cloudflare delivers the site and counts visits with a small script of its own, a setting of the whole domain. The site doesn't block it. The earlier sentence said that nobody counts visitors, which wasn't true.
 38. **Without JavaScript a finished page shows all its levels, one below the other**, and no tabs. Before, only Level 1 could be read: the other levels were closed, and the tabs that open them need a script. A `noscript` style in `index.html` does it. The labs, the search and "Check yourself" still need JavaScript, and the labs say so.
 39. **A first read topic shows as "under 1 %".** One of 549 rounded to "0 %", next to the sentence that says the reader has read one.
+
+## Review, round 2
+
+40. **A part that fails says so in its own place.** A lab, a slow motion, "Check yourself" and the search each stand in a guard. If one throws an error, one sentence takes its place and the rest of the page goes on. Before, any error emptied the window. The address parameter `?break=lab` (or `player`, `quiz`, `search`) forces the failure after the page has loaded. Only the browser test uses it. Rejected: one guard around the whole page, which would still lose the text.
+41. **Request path tells one story when the database is full.** The shop sends away what the database can't answer, so that the line doesn't grow without end. Those who get in wait "long", without a number, because the page gives none for a full database. Before, the lab showed "Sent away" and "Wait: no end" side by side.
+42. **A link "All chapters" stands next to the start button.** On a phone the chapters are about 4,000 px down. The order of the overview stays.
+43. **Without JavaScript, buttons that do nothing are hidden**: the tabs, "Next", "Mark as read", "Copy", the full-size button, the search, the theme, the two toggles of the frame, the player's bar, "Check yourself", and the filter of the subject table. The table's column heads stay, because they hold the names of the columns.

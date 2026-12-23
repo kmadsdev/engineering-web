@@ -71,7 +71,7 @@ export default function RequestPath({ onSolved }: LabProps) {
         </svg>
         <dl className="lab-facts">
           <Fact name="Sent away" state={r.refused ? 'bad' : 'ok'} note={r.refused ? `${fmt(r.refused)} a second` : 'everybody gets an answer'}>{fmt(r.refusedShare * 100, r.refused && r.refusedShare < 0.1 ? 1 : 0)} of 100</Fact>
-          <Fact name="Wait on average" note={r.mean === null ? 'the line at the database never ends' : `a miss ${fmt(r.missTime + r.wait!, 2)} ms`}>{r.mean === null ? 'no end' : `${fmt(r.mean, 2)} ms`}</Fact>
+          <Fact name="Wait on average" note={r.mean === null ? 'for those who get in. The database is full, so each waits for a free core' : `a miss ${fmt(r.missTime + r.wait!, 2)} ms`}>{r.mean === null ? 'long' : `${fmt(r.mean, 2)} ms`}</Fact>
           <Fact name="Database" state={r.full ? 'bad' : r.busy > 0.8 ? 'warn' : 'ok'} note="of its 24 cores">{fmt(r.busy * 100)} %</Fact>
         </dl>
       </div>
@@ -80,7 +80,7 @@ export default function RequestPath({ onSolved }: LabProps) {
         <Range label="Questions a second" value={s.reads / 1000} min={5} max={200} step={5} show={fmt(s.reads)} onChange={(v) => set({ ...s, reads: v * 1000 })} />
         <Range label="Copies of the program" value={s.programs} min={2} max={40} show={String(s.programs)} hint="Each answers 5,000 a second. That number is chosen for this lab." onChange={(v) => set({ ...s, programs: v })} />
         <div className="hero-row flat"><button type="button" className="button" aria-pressed={!s.cache} onClick={() => set({ ...s, cache: !s.cache })}>{s.cache ? 'Switch the cache off' : 'Switch the cache on'}</button><button type="button" className="button quiet" onClick={() => set({ reads: 100_000, hit: 0.99, programs: 24, cache: true })}>Start again</button></div>
-        <p aria-live="polite">{r.full ? <><Status kind="bad">The database gives up.</Status> {fmt(r.misses)} questions a second reach it, and it can answer {fmt(SHOP.limit)}. The rest is sent away.</> : r.programBusy > 1 ? <><Status kind="bad">Too few copies of the program.</Status> They can’t take all the questions. Add copies.</> : <Status kind="ok">Everybody is served.</Status>}</p>
+        <p className="lab-says" aria-live="polite">{r.full ? <><Status kind="bad">The database gives up.</Status> {fmt(r.misses)} questions a second reach it, and it can answer {fmt(SHOP.limit)}. The shop sends the rest away, so that the line doesn’t grow without end.</> : r.programBusy > 1 ? <><Status kind="bad">Too few copies of the program.</Status> They can’t take all the questions. Add copies.</> : <Status kind="ok">Everybody is served.</Status>}</p>
       </div>
       <div className="replay">
         <LabHeading>Follow one shopper</LabHeading>
