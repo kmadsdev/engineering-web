@@ -73,7 +73,7 @@ flowchart LR
     <tr><td rowspan="5" align="left" valign="middle">
     <h3>Single-Deployment Styles</h3>
     <h8>Architecture Styles</h8></td>
-    <td nowrap><code>AD-07.22</code></td><td><a href="single-deployment-styles/monolith/README.md">Monolith</a></td><td>How far one deployable program carries a company, and which real limit ends it</td><td>plan</td></tr>
+    <td nowrap><code>AD-07.22</code></td><td><a href="single-deployment-styles/monolith/README.md">Monolith</a></td><td>How far one deployable program carries a company, and which real limit ends it</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.23</code></td><td><a href="single-deployment-styles/layered-monolith/README.md">Layered Monolith</a></td><td>What horizontal layers protect you from, and why one new field still touches six files</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.24</code></td><td><a href="single-deployment-styles/modular-monolith/README.md">Modular Monolith</a></td><td>How to get the boundaries of services without the network, and how to stop them from eroding</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.25</code></td><td><a href="single-deployment-styles/plug-in-architecture/README.md">Plug-In Architecture (Microkernel)</a></td><td>How strangers can add features to your program without being able to break it</td><td>plan</td></tr>

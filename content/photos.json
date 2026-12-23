@@ -421,5 +421,23 @@
    720,
    1152
   ]
+ },
+ "system-design/single-deployment-styles/monolith/figures/breaker-panel.jpg": {
+  "from": "cdd5d0315e38096f",
+  "w": 800,
+  "h": 1067,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "system-design/single-deployment-styles/monolith/figures/camper-van.jpg": {
+  "from": "49d9c8c14f46af23",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
  }
 }
