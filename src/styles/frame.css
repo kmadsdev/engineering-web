@@ -70,7 +70,10 @@ main{flex:1;min-width:0;max-width:1240px;margin:0 auto;padding:20px 24px 80px}
 [data-nav=open] .nav-toggle,[data-panel=open] .panel-toggle{background:var(--accent);color:var(--card)}
 @media (min-width:1100px){html:not([data-nav=closed]) .nav{display:block}html:not([data-nav=closed]) .nav-toggle{background:var(--accent);color:var(--card)}}
 /* A subject starts with its contents open. Everywhere else the reader opens the panel */
-@media (min-width:1320px){html:not([data-panel=closed]) .k-subject .panel{display:block}html:not([data-panel=closed]) .k-subject .panel-toggle{background:var(--accent);color:var(--card)}}
+@media (min-width:1320px){html:not([data-panel=closed]) .k-subject .panel{display:block}.panel{position:fixed;right:0}
+/* The room of the panel is kept from the start: its HTML comes after the text */
+html:not([data-panel=closed]) .k-subject .frame,[data-panel=open] .frame{padding-right:var(--panel)}
+html:not([data-panel=closed]) .k-subject .panel-toggle{background:var(--accent);color:var(--card)}}
 @media (max-width:1099px){.nav{position:fixed;left:0;top:0;height:100dvh;z-index:50;width:min(320px,88vw)}[data-nav=open] .nav-veil{display:block}}
 @media (max-width:1319px){.panel{position:fixed;right:0;top:0;height:100dvh;z-index:50;width:min(340px,88vw);box-shadow:0 0 24px #0003}[data-panel=open] .panel-veil{display:block}}
 .veil{position:fixed;inset:0;z-index:45;background:#0f141a99}

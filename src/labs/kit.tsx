@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 export const fmt = (x: number, digits = 0) => x.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 export const useCalm = () => { const [calm, set] = useState(false); useEffect(() => set(matchMedia('(prefers-reduced-motion: reduce)').matches), []); return calm }
@@ -24,7 +24,8 @@ export const Fact = ({ name, children, state, note }: { name: string; children: 
 export function useWide(px = 620) {
   const ref = useRef<HTMLDivElement>(null)
   const [is, set] = useState(true)
-  useEffect(() => {
+  useLayoutEffect(() => {
+    set(ref.current!.getBoundingClientRect().width >= px)
     const o = new ResizeObserver(([e]) => set(e.contentRect.width >= px))
     o.observe(ref.current!)
     return () => o.disconnect()
