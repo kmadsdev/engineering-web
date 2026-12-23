@@ -43,7 +43,7 @@ export function Container({ id, title, count, note, actions, children, footer, c
 
 export const Progress = ({ value, max, label }: { value: number; max: number; label: string }) => (
   <div className="progress"><span className="note">{label}</span>
-    <div className="progress-row"><progress value={value} max={max || 1} aria-label={label} /><span>{max ? Math.round((value / max) * 100) : 0} %</span></div></div>
+    <div className="progress-row"><progress value={value} max={max || 1} aria-label={label} /><span>{max ? (value > 0 && value / max < 0.005 ? 'under 1' : Math.round((value / max) * 100)) : 0} %</span></div></div>
 )
 export const Flash = ({ kind, children }: { kind: 'info' | 'ok' | 'warn'; children: ReactNode }) =>
   <div className={`flash f-${kind}`}><Icon name={{ info: 'info', ok: 'check', warn: 'warn' }[kind]} /><div>{children}</div></div>

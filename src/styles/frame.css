@@ -141,7 +141,7 @@ html:not([data-panel=closed]) .k-subject .panel-toggle{background:var(--accent);
 .f-ok{border-color:var(--border-status-success);background:var(--background-status-success)}.f-ok .icon{color:var(--border-status-success)}
 progress{appearance:none;flex:1;height:4px;border:0;border-radius:4px;overflow:hidden;background:var(--soft)}
 progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}
-.progress-row{display:flex;align-items:center;gap:12px;margin-top:4px}
+.progress-row{display:flex;align-items:center;gap:12px;margin-top:4px}.progress-row span{white-space:nowrap}
 
 /* Panel at the bottom */
 .split{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:min(46dvh,440px);overflow:auto;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 30px #0003}
