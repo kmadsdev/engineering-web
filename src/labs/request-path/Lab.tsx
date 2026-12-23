@@ -51,9 +51,11 @@ export default function RequestPath({ onSolved }: LabProps) {
     ...(s.cache ? [{ a: 'program' as Node, b: 'cache' as Node, rate: r.inside, text: '' }] : []), { a: 'program', b: 'database', rate: r.misses, text: '', bad: r.full },
   ]
   const lit = (n: Node) => hop && (hop.from === n || hop.to === n)
+  /** What this one shopper has waited for a box until now. */
+  const spent = (n: Node) => trips.slice(0, at + 1).reduce((sum, t) => sum + (t.to === n ? t.ms : 0), 0)
   const N = ({ id, lines, bad, children }: { id: Node; lines: string[]; bad?: boolean; children?: React.ReactNode }) => {
     const [x, y, w, h] = B[id]
-    return <g className={`node${bad ? ' bad' : ''}${lit(id) ? ' lit' : ''}`} transform={`translate(${x} ${y})`}><rect width={w} height={h} rx="10" /><text x="12" y="22" className="t">{NAMES[id]}</text>{lines.map((l, i) => <text key={i} x="12" y={41 + i * 17}>{l}</text>)}{children}</g>
+    return <g className={`node${bad ? ' bad' : ''}${lit(id) ? ' lit' : ''}`} transform={`translate(${x} ${y})`}><rect width={w} height={h} rx="10" /><text x="12" y="22" className="t">{NAMES[id]}</text>{lines.map((l, i) => <text key={i} x="12" y={41 + i * 17}>{l}</text>)}{children}{spent(id) > 0 && <g className="spent" transform={`translate(${w - 76} -11)`}><rect width="66" height="22" rx="11" /><text x="33" y="15.5">{fmt(spent(id), 2)} ms</text></g>}</g>
   }
   const cores = Math.round(Math.min(SHOP.cores, r.cores))
   return (

@@ -204,6 +204,7 @@ const tests: Record<string, () => Promise<void>> = {
       ok(await solved(p), `request path ${w}: 88 % is not the answer`)
       await press(p, 'One step forward', 'One step forward', 'One step forward')
       ok(/2\.00 ms/.test(await p.locator('.hops .sum').innerText()), 'request path: a miss is not 2.00 ms')
+      ok((await p.locator('.spent text').allTextContents()).join() === '0.50 ms,1.50 ms', 'request path: the boxes don’t show 0.50 and 1.50 ms')
       await p.close()
       p = await at('race')
       for (const n of ['Look into the cache', 'Read the price in the database', 'Change the price to 49', 'Delete the copy', 'Store the price in the cache']) await p.getByRole('button', { name: n }).click()

@@ -1,0 +1,17 @@
+date,service,what it is,announcement on aws.amazon.com
+2006-03-13,S3,files,/about-aws/whats-new/2006/03/13/announcing-amazon-s3---simple-storage-service/
+2006-07-11,SQS,a queue,/about-aws/whats-new/2006/07/11/amazon-simple-queue-service-amazon-sqs-now-generally-available/
+2006-08-24,EC2,computers by the hour,/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta/
+2008-08-20,EBS,network disks,/about-aws/whats-new/2008/08/20/amazon-elastic-block-store-now-available/
+2008-11-18,CloudFront,copies near the reader,/about-aws/whats-new/2008/11/18/whats-new-cloudfront/
+2009-05-17,Load Balancing,"with Auto Scaling and CloudWatch",/about-aws/whats-new/2009/05/17/monitoring-auto-scaling-elastic-load-balancing/
+2010-09-02,IAM,rights (preview),/about-aws/whats-new/2010/09/02/announcing-aws-identity-and-access-management-iam-preview-beta/
+2010-12-06,Route 53,names,/about-aws/whats-new/2010/12/06/announcing-amazon-route-53-dns-service/
+2012-01-18,DynamoDB,a key-value database,/about-aws/whats-new/2012/01/18/aws-announces-dynamodb/
+2013-11-14,Kinesis,a log of events,/about-aws/whats-new/2013/11/14/introducing-amazon-kinesis/
+2014-11-12,Aurora,a relational database of its own,/about-aws/whats-new/2014/11/12/introducing-amazon-rds-for-aurora/
+2014-11-13,Lambda,functions,/about-aws/whats-new/2014/11/13/introducing-aws-lambda/
+2017-11-29,Fargate,containers without machines,/about-aws/whats-new/2017/11/introducing-aws-fargate-a-technology-to-run-containers-without-managing-infrastructure/
+2018-06-05,EKS,Kubernetes,/about-aws/whats-new/2018/06/amazon-elastic-container-service-for-kubernetes-eks-now-ga/
+2019-07-11,EventBridge,a switchboard for events,/about-aws/whats-new/2019/07/introducing-amazon-eventbridge/
+2023-09-28,Bedrock,language models,/about-aws/whats-new/2023/09/amazon-bedrock-generally-available/

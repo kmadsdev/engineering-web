@@ -9,6 +9,7 @@
 .hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.2;letter-spacing:-.02em;max-width:22em}
 .hero>p:not(.eyebrow){font-size:16px;line-height:26px;max-width:68ch;margin-top:14px}
 .hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+@media (max-width:640px){.hero .hero-row .note{order:1;flex-basis:100%}.hero .hero-row .button:not(.primary){order:2}}
 .kv{display:flex;flex-wrap:wrap;gap:16px 0}
 .kv>div{flex:1 1 110px;padding:0 20px;border-left:1px solid var(--line)}.kv>div:first-child{border:0;padding-left:0}.kv .wide{flex:2 1 260px}
 .kv dt{font-weight:700}.big{font-size:32px;line-height:42px;font-weight:700;color:var(--text-heading-default)}.big a{text-decoration-thickness:2px}

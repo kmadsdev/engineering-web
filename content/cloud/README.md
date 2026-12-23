@@ -44,7 +44,7 @@ flowchart LR
     <tr><td rowspan="5" align="left" valign="middle">
     <h3>Providers</h3>
     <h8>Cloud Fundamentals</h8></td>
-    <td nowrap><code>NW-13.07</code></td><td><a href="providers/aws/README.md">AWS</a></td><td>How one signed HTTPS request reaches one of 200 services, and why they fail the way they do</td><td>plan</td></tr>
+    <td nowrap><code>NW-13.07</code></td><td><a href="providers/aws/README.md">AWS</a></td><td>How one signed HTTPS request reaches one of 200 services, and why they fail the way they do</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.08</code></td><td><a href="providers/google-cloud/README.md">Google Cloud (GCP)</a></td><td>What changes for a customer when the cloud is cut out of one planet-wide private system</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.09</code></td><td><a href="providers/cloudflare/README.md">Cloudflare</a></td><td>How a cloud works when every server in every city runs every service</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.10</code></td><td><a href="providers/microsoft-azure/README.md">Microsoft Azure</a></td><td>Why Azure thinks in tenants and resource groups, and what sits between a PUT and a server</td><td>plan</td></tr>
@@ -87,7 +87,7 @@ flowchart LR
     <h8>Cloud Cost</h8></td>
     <td nowrap><code>NW-13.32</code></td><td><a href="finops/cost-allocation-showback/README.md">Cost Allocation & Showback</a></td><td>How millions of metered seconds become one number per team that the team believes</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.33</code></td><td><a href="finops/rightsizing/README.md">Rightsizing</a></td><td>How to give a machine what it needs when its graph says 12 % and its owner says no</td><td>plan</td></tr>
-    <tr><td nowrap><code>NW-13.34</code></td><td><a href="finops/savings-plans-reserved-capacity/README.md">Savings Plans & Reserved Capacity</a></td><td>How much to promise for how long, and what an empty promise costs</td><td>plan</td></tr>
+    <tr><td nowrap><code>NW-13.34</code></td><td><a href="finops/savings-plans-reserved-capacity/README.md">Savings Plans & Reserved Capacity</a></td><td>How much to promise for how long, and what an empty promise costs</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.35</code></td><td><a href="finops/spot-instances/README.md">Spot Instances</a></td><td>What you really buy at 60 to 90 % off, and which work survives losing it in two minutes</td><td>plan</td></tr>
     <tr><td nowrap><code>NW-13.36</code></td><td><a href="finops/data-transfer-costs/README.md">Data Transfer Costs</a></td><td>What one gigabyte costs on each path, and why the same byte can be billed four times</td><td>deep</td></tr>
     <tr><td nowrap><code>NW-13.37</code></td><td><a href="finops/unit-economics/README.md">Unit Economics</a></td><td>Whether two cents per order is good news, and what it becomes at ten times the orders</td><td>plan</td></tr>

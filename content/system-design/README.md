@@ -8,13 +8,13 @@ The pages that most others stand on, in the order to read them: [Functional Requ
 
 ```mermaid
 flowchart LR
-    nAD_07_01["Functional Requirements"]
+    nAD_07_01(["✓ Functional Requirements"])
     nAD_07_06(["✓ Back-of-the-Envelope Math"])
     nAD_07_07(["✓ Latency Numbers"])
     nAD_07_04(["✓ Access Patterns #amp; Read/Write Ratio"])
     nAD_07_11(["✓ Latency vs Throughput"])
     nAD_07_13(["✓ Synchronous vs Asynchronous Communication"])
-    nAD_07_40["Bounded Contexts"]
+    nAD_07_40(["✓ Bounded Contexts"])
     nAD_07_73(["✓ Cache-Aside"])
     nAD_07_85(["✓ Distributed Caches (Redis, Memcached)"])
     nAD_07_01 --> nAD_07_04
@@ -36,8 +36,8 @@ flowchart LR
     <tr><td rowspan="5" align="left" valign="middle">
     <h3>Requirements</h3>
     <h8>Design Process</h8></td>
-    <td nowrap><code>AD-07.01</code></td><td><a href="requirements/functional-requirements/README.md">Functional Requirements</a></td><td>Which behaviors a design must have, which it refuses, and how to prove each one was built</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.02</code></td><td><a href="requirements/non-functional-requirements/README.md">Non-Functional Requirements</a></td><td>Which numbers for speed, uptime, durability and cost decide the architecture, and what each extra nine costs</td><td>plan</td></tr>
+    <td nowrap><code>AD-07.01</code></td><td><a href="requirements/functional-requirements/README.md">Functional Requirements</a></td><td>Which behaviors a design must have, which it refuses, and how to prove each one was built</td><td>deep</td></tr>
+    <tr><td nowrap><code>AD-07.02</code></td><td><a href="requirements/non-functional-requirements/README.md">Non-Functional Requirements</a></td><td>Which numbers for speed, uptime, durability and cost decide the architecture, and what each extra nine costs</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.03</code></td><td><a href="requirements/constraints-assumptions/README.md">Constraints & Assumptions</a></td><td>What you can't change, what you only believe, and which belief to test before it becomes a wall</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.04</code></td><td><a href="requirements/access-patterns-read-write-ratio/README.md">Access Patterns & Read/Write Ratio</a></td><td>How the list of queries, their frequency and their skew choose the storage before anyone names a database</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.05</code></td><td><a href="requirements/core-entities-interfaces/README.md">Core Entities & Interfaces</a></td><td>Which five nouns and which six calls hold a design, before any box is drawn</td><td>plan</td></tr>
@@ -60,13 +60,13 @@ flowchart LR
     <tr><td nowrap><code>AD-07.14</code></td><td><a href="core-trade-offs/push-vs-pull/README.md">Push vs Pull</a></td><td>Who starts the transfer, and therefore who must know the other side's address, speed and progress</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.15</code></td><td><a href="core-trade-offs/fan-out-on-write-vs-on-read/README.md">Fan-Out on Write vs on Read</a></td><td>Whether to do the work when one person posts or when a million people look, and where the line is</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.16</code></td><td><a href="core-trade-offs/simplicity-vs-flexibility/README.md">Simplicity vs Flexibility</a></td><td>Which future to pay for today, and how to price an option that you may never use</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.17</code></td><td><a href="core-trade-offs/control-plane-vs-data-plane/README.md">Control Plane vs Data Plane</a></td><td>Which part of a system may be down for an hour without a customer noticing, and how to keep it that way</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.17</code></td><td><a href="core-trade-offs/control-plane-vs-data-plane/README.md">Control Plane vs Data Plane</a></td><td>Which part of a system may be down for an hour without a customer noticing, and how to keep it that way</td><td>deep</td></tr>
     <!-- Architecture Records -->
     <tr><td rowspan="4" align="left" valign="middle">
     <h3>Architecture Records</h3>
     <h8>Design Process</h8></td>
     <td nowrap><code>AD-07.18</code></td><td><a href="architecture-records/c4-model/README.md">C4 Model</a></td><td>Which of four zoom levels a reader needs, so that a diagram answers a question instead of starting ten</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.19</code></td><td><a href="architecture-records/architecture-decision-records/README.md">Architecture Decision Records (ADRs)</a></td><td>How to write a decision so that a stranger in three years knows whether it's still right</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.19</code></td><td><a href="architecture-records/architecture-decision-records/README.md">Architecture Decision Records (ADRs)</a></td><td>How to write a decision so that a stranger in three years knows whether it's still right</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.20</code></td><td><a href="architecture-records/quality-attribute-scenarios/README.md">Quality Attribute Scenarios (ATAM)</a></td><td>How to test an architecture on paper, with a room full of people who want different things</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.21</code></td><td><a href="architecture-records/reference-architectures/README.md">Reference Architectures</a></td><td>How to use someone else's drawing without buying someone else's problems</td><td>plan</td></tr>
     <!-- Single-Deployment Styles -->
@@ -75,7 +75,7 @@ flowchart LR
     <h8>Architecture Styles</h8></td>
     <td nowrap><code>AD-07.22</code></td><td><a href="single-deployment-styles/monolith/README.md">Monolith</a></td><td>How far one deployable program carries a company, and which real limit ends it</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.23</code></td><td><a href="single-deployment-styles/layered-monolith/README.md">Layered Monolith</a></td><td>What horizontal layers protect you from, and why one new field still touches six files</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.24</code></td><td><a href="single-deployment-styles/modular-monolith/README.md">Modular Monolith</a></td><td>How to get the boundaries of services without the network, and how to stop them from eroding</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.24</code></td><td><a href="single-deployment-styles/modular-monolith/README.md">Modular Monolith</a></td><td>How to get the boundaries of services without the network, and how to stop them from eroding</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.25</code></td><td><a href="single-deployment-styles/plug-in-architecture/README.md">Plug-In Architecture (Microkernel)</a></td><td>How strangers can add features to your program without being able to break it</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.26</code></td><td><a href="single-deployment-styles/pipes-filters/README.md">Pipes & Filters</a></td><td>When a chain of small steps with one format beats one program that does it all</td><td>plan</td></tr>
     <!-- Distributed Styles -->
@@ -84,7 +84,7 @@ flowchart LR
     <h8>Architecture Styles</h8></td>
     <td nowrap><code>AD-07.27</code></td><td><a href="distributed-styles/microservices/README.md">Microservices</a></td><td>What a company buys with independent deploys, what it pays per call and per team, and when the trade is good</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.28</code></td><td><a href="distributed-styles/serverless/README.md">Serverless</a></td><td>When paying per request beats renting machines, and at which traffic it stops</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.29</code></td><td><a href="distributed-styles/event-driven-architecture/README.md">Event-Driven Architecture</a></td><td>What changes when services announce facts instead of giving orders, and how to still know what happens</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.29</code></td><td><a href="distributed-styles/event-driven-architecture/README.md">Event-Driven Architecture</a></td><td>What changes when services announce facts instead of giving orders, and how to still know what happens</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.30</code></td><td><a href="distributed-styles/service-oriented-architecture/README.md">Service-Oriented Architecture (SOA)</a></td><td>What the enterprise bus promised, why logic moved into it, and what to do with one that still runs</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.31</code></td><td><a href="distributed-styles/cell-based-architecture/README.md">Cell-Based Architecture</a></td><td>How to cap an outage at 2 % of the customers, and what copying the whole system 50 times costs</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.32</code></td><td><a href="distributed-styles/space-based-architecture/README.md">Space-Based Architecture</a></td><td>How to take the database out of the request path, and what you then lose in a crash</td><td>plan</td></tr>
@@ -103,7 +103,7 @@ flowchart LR
     <h8>Architecture Styles</h8></td>
     <td nowrap><code>AD-07.38</code></td><td><a href="domain-driven-design/ubiquitous-language/README.md">Ubiquitous Language</a></td><td>How a wrong word in a meeting becomes a wrong column, and how to make code and people say the same thing</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.39</code></td><td><a href="domain-driven-design/subdomains/README.md">Subdomains (Core, Supporting, Generic)</a></td><td>Which part of the business deserves your best engineers, and which part should be bought by Friday</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.40</code></td><td><a href="domain-driven-design/bounded-contexts/README.md">Bounded Contexts</a></td><td>Where one meaning of a word ends, and why that line is the best place for a wall in code, data and teams</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.40</code></td><td><a href="domain-driven-design/bounded-contexts/README.md">Bounded Contexts</a></td><td>Where one meaning of a word ends, and why that line is the best place for a wall in code, data and teams</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.41</code></td><td><a href="domain-driven-design/context-mapping/README.md">Context Mapping</a></td><td>Which side of an integration has the power, and what the weaker side should do about it</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.42</code></td><td><a href="domain-driven-design/aggregates/README.md">Aggregates</a></td><td>Which rows must change together in one transaction, and why the answer should be as few as possible</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.43</code></td><td><a href="domain-driven-design/entities-value-objects/README.md">Entities & Value Objects</a></td><td>Which things are followed through time, and which are only worth what they contain</td><td>plan</td></tr>
@@ -114,7 +114,7 @@ flowchart LR
     <tr><td rowspan="6" align="left" valign="middle">
     <h3>Microservice Patterns</h3>
     <h8>Service Boundaries</h8></td>
-    <td nowrap><code>AD-07.47</code></td><td><a href="microservice-patterns/service-decomposition/README.md">Service Decomposition</a></td><td>Where to cut a system in two, and how to know on paper that the cut is wrong</td><td>plan</td></tr>
+    <td nowrap><code>AD-07.47</code></td><td><a href="microservice-patterns/service-decomposition/README.md">Service Decomposition</a></td><td>Where to cut a system in two, and how to know on paper that the cut is wrong</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.48</code></td><td><a href="microservice-patterns/database-per-service/README.md">Database per Service</a></td><td>How to take a shared database apart, and what replaces the join, the foreign key and the transaction</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.49</code></td><td><a href="microservice-patterns/service-discovery/README.md">Service Discovery</a></td><td>How a caller finds an address that is four minutes old, and what happens when it's already dead</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.50</code></td><td><a href="microservice-patterns/api-composition/README.md">API Composition</a></td><td>How to rebuild a join out of five calls, and at which size it can't be done any more</td><td>plan</td></tr>
@@ -145,7 +145,7 @@ flowchart LR
     <tr><td nowrap><code>AD-07.63</code></td><td><a href="system-evolution/branch-by-abstraction/README.md">Branch by Abstraction</a></td><td>How to replace a part that 300 files use, without a branch that lives for three months</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.64</code></td><td><a href="system-evolution/parallel-run/README.md">Parallel Run (Shadow Traffic)</a></td><td>How to prove that new code gives the same answers as the old, on real traffic, before anyone depends on it</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.65</code></td><td><a href="system-evolution/expand-contract/README.md">Expand & Contract</a></td><td>How to rename a column or change an API while old and new code run at the same time</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.66</code></td><td><a href="system-evolution/live-data-migration/README.md">Live Data Migration (Dual Writes)</a></td><td>How to move 4 TB to another database while 2,800 orders per minute arrive, and how to know it's right</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.66</code></td><td><a href="system-evolution/live-data-migration/README.md">Live Data Migration (Dual Writes)</a></td><td>How to move 4 TB to another database while 2,800 orders per minute arrive, and how to know it's right</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.67</code></td><td><a href="system-evolution/deprecation-sunset/README.md">Deprecation & Sunset</a></td><td>How to switch something off while people still use it, and stay on speaking terms with them</td><td>plan</td></tr>
     <!-- Scaling Techniques -->
     <tr><td rowspan="5" align="left" valign="middle">
@@ -211,7 +211,7 @@ flowchart LR
     <h8>System Design Practice Problems</h8></td>
     <td nowrap><code>AD-07.106</code></td><td><a href="hard-system-problems/design-a-collaborative-editor/README.md">Design a Collaborative Editor (Google Docs)</a></td><td>How 100 people type into one paragraph without waiting for each other and all end with the same text</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.107</code></td><td><a href="hard-system-problems/design-maps-navigation/README.md">Design Maps & Navigation (Google Maps)</a></td><td>How to answer a route over 2,000 km in milliseconds, when the exact search would visit half a continent</td><td>plan</td></tr>
-    <tr><td nowrap><code>AD-07.108</code></td><td><a href="hard-system-problems/design-a-payment-system/README.md">Design a Payment System (Stripe)</a></td><td>How to charge a card once when the bank's answer never arrives, and prove every cent a year later</td><td>plan</td></tr>
+    <tr><td nowrap><code>AD-07.108</code></td><td><a href="hard-system-problems/design-a-payment-system/README.md">Design a Payment System (Stripe)</a></td><td>How to charge a card once when the bank's answer never arrives, and prove every cent a year later</td><td>deep</td></tr>
     <tr><td nowrap><code>AD-07.109</code></td><td><a href="hard-system-problems/design-a-stock-exchange/README.md">Design a Stock Exchange</a></td><td>Why the fastest and fairest market runs on one thread, and how it survives the death of its machine</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.110</code></td><td><a href="hard-system-problems/design-an-ad-click-aggregator/README.md">Design an Ad Click Aggregator</a></td><td>How to count a billion clicks per day once each, when every click is money and some arrive tomorrow</td><td>plan</td></tr>
     <tr><td nowrap><code>AD-07.111</code></td><td><a href="hard-system-problems/design-an-object-store/README.md">Design an Object Store (S3)</a></td><td>How a trillion objects survive two broken disks per day, and what eleven nines really promise</td><td>plan</td></tr>

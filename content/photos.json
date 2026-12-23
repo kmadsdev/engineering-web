@@ -134,6 +134,60 @@
    1152
   ]
  },
+ "cloud/finops/savings-plans-reserved-capacity/figures/base-load.jpg": {
+  "from": "cf607f23f6e7c38d",
+  "w": 1200,
+  "h": 820,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/finops/savings-plans-reserved-capacity/figures/bread-rolls.jpg": {
+  "from": "c1b16f26ce28c797",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/providers/aws/figures/ashburn.jpg": {
+  "from": "abc53796d90818b3",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/providers/aws/figures/department-store.jpg": {
+  "from": "deaa374c34761b87",
+  "w": 800,
+  "h": 992,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "system-design/architecture-records/architecture-decision-records/figures/jetty.jpg": {
+  "from": "ef1cf5d1110cf946",
+  "w": 1200,
+  "h": 768,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/architecture-records/architecture-decision-records/figures/logbook.jpg": {
+  "from": "ba474841e21c6fb5",
+  "w": 1200,
+  "h": 890,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "system-design/cache-operations/cache-invalidation/figures/chart.jpg": {
   "from": "abe78f385ad7f055",
   "w": 921,
@@ -233,6 +287,24 @@
    1152
   ]
  },
+ "system-design/core-trade-offs/control-plane-vs-data-plane/figures/cisco-6509.jpg": {
+  "from": "23ad1d4b6335de4a",
+  "w": 1200,
+  "h": 1141,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/core-trade-offs/control-plane-vs-data-plane/figures/street-signs.jpg": {
+  "from": "bf393917d926fa5e",
+  "w": 800,
+  "h": 640,
+  "widths": [
+   720,
+   800
+  ]
+ },
  "system-design/core-trade-offs/fan-out-on-write-vs-on-read/figures/column.jpg": {
   "from": "e71e5adeb710b85f",
   "w": 1000,
@@ -296,6 +368,24 @@
    1152
   ]
  },
+ "system-design/distributed-styles/event-driven-architecture/figures/small-airport.jpg": {
+  "from": "7eba071a581801c9",
+  "w": 1200,
+  "h": 986,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/distributed-styles/event-driven-architecture/figures/tape-drive.jpg": {
+  "from": "b02eb780914b2f1e",
+  "w": 1200,
+  "h": 798,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "system-design/distributed-styles/microservices/figures/food-court.jpg": {
   "from": "b58d4e6584ab4dfb",
   "w": 1200,
@@ -314,6 +404,33 @@
    1152
   ]
  },
+ "system-design/domain-driven-design/bounded-contexts/figures/apple-harvest.jpg": {
+  "from": "4bad3a8b3a9dc83d",
+  "w": 1200,
+  "h": 755,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/domain-driven-design/bounded-contexts/figures/meter.jpg": {
+  "from": "30b22a1b9d3eee69",
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/domain-driven-design/bounded-contexts/figures/orbiter-test.jpg": {
+  "from": "0cdb80b6360de29b",
+  "w": 1000,
+  "h": 1306,
+  "widths": [
+   720,
+   1000
+  ]
+ },
  "system-design/easy-system-problems/design-a-url-shortener/figures/post-office-boxes.jpg": {
   "from": "d35170a16a043fd2",
   "w": 1200,
@@ -327,6 +444,24 @@
   "from": "3708ada796e87402",
   "w": 1200,
   "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/hard-system-problems/design-a-payment-system/figures/card-imprinter.jpg": {
+  "from": "d261e0be869a1696",
+  "w": 1200,
+  "h": 902,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/hard-system-problems/design-a-payment-system/figures/river-fog.jpg": {
+  "from": "7b46f37e336c0530",
+  "w": 1200,
+  "h": 674,
   "widths": [
    720,
    1152
@@ -377,6 +512,24 @@
    1152
   ]
  },
+ "system-design/microservice-patterns/service-decomposition/figures/core-memory.jpg": {
+  "from": "7f954573ac0f1d32",
+  "w": 1200,
+  "h": 1200,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/microservice-patterns/service-decomposition/figures/wooden-toys.jpg": {
+  "from": "4ad36f800cfe1e75",
+  "w": 1200,
+  "h": 842,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "system-design/requirements/access-patterns-read-write-ratio/figures/disk-head.jpg": {
   "from": "7e65604eb0ef9230",
   "w": 1200,
@@ -404,6 +557,42 @@
    1152
   ]
  },
+ "system-design/requirements/functional-requirements/figures/mars-climate-orbiter.jpg": {
+  "from": "0cdb80b6360de29b",
+  "w": 1000,
+  "h": 1306,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "system-design/requirements/functional-requirements/figures/needle.jpg": {
+  "from": "6d15e16b6ac5a913",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/requirements/non-functional-requirements/figures/gamewell-call-box.jpg": {
+  "from": "abaf43d5de5470a0",
+  "w": 1200,
+  "h": 1200,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/requirements/non-functional-requirements/figures/village-fire-station.jpg": {
+  "from": "746af3577206e72b",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "system-design/scaling-techniques/vertical-vs-horizontal-scaling/figures/system-360-model-30.jpg": {
   "from": "65d26eb6d606906e",
   "w": 1200,
@@ -417,6 +606,24 @@
   "from": "56117defa1d1fa5e",
   "w": 1200,
   "h": 801,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/single-deployment-styles/modular-monolith/figures/card-storage.jpg": {
+  "from": "9911b0ba69670bc8",
+  "w": 1200,
+  "h": 948,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/single-deployment-styles/modular-monolith/figures/doors.jpg": {
+  "from": "344f89e1c96e1ca6",
+  "w": 1200,
+  "h": 1200,
   "widths": [
    720,
    1152
@@ -438,6 +645,24 @@
   "widths": [
    720,
    1152
+  ]
+ },
+ "system-design/system-evolution/live-data-migration/figures/cards.jpg": {
+  "from": "ba325bd935e15cc6",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/system-evolution/live-data-migration/figures/tsb.jpg": {
+  "from": "fb29a930f895075d",
+  "w": 800,
+  "h": 646,
+  "widths": [
+   720,
+   800
   ]
  }
 }

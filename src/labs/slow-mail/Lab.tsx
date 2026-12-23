@@ -57,7 +57,7 @@ export default function SlowMail({ onSolved }: LabProps) {
           <Pick label="When it’s full" value={s.whenFull} options={[['wait', 'Wait'], ['refuse', 'Refuse']]} onChange={(v) => set({ whenFull: v })} />
         </>}
         <dl className="lab-facts">
-          <Fact name="Mails" state={r.pile ? 'bad' : 'ok'} note={`${CHECKOUT.orders} orders a second come in`}>{fmt(r.sends, r.sends < 10 ? 1 : 0)}/s go out</Fact>
+          <Fact name="Mails" state={r.pile ? 'bad' : 'ok'} note={`${CHECKOUT.orders} orders a second come in`}>{fmt(r.sends, r.sends < 10 ? 1 : 0)}/s can go out</Fact>
           <Fact name="Shop is full" state={r.fullAt === null ? 'ok' : 'bad'} note={r.fullAt === null ? 'not within ten minutes' : 'after the mail server became slow'}>{r.fullAt === null ? 'never' : `after ${fmt(r.fullAt)} s`}</Fact>
           {s.handover && <Fact name="Order book" state={r.bookFullAt === null ? 'ok' : 'warn'} note={r.bookFullAt === null ? 'receipts after ten minutes' : `then ${s.whenFull === 'wait' ? 'orders wait in the shop again' : 'orders are refused, and nobody waits'}`}>{r.bookFullAt === null ? fmt(r.pile * CHECKOUT.seconds) : `full after ${fmt(r.bookFullAt)} s`}</Fact>}
         </dl>

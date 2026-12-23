@@ -1,0 +1,40 @@
+Buying	A customer changes the order until she clicks buy
+Buying	An order without a customer is a basket
+Buying	The order expires after 30 minutes without a click
+Buying	A voucher lowers the price of the order
+Buying	The customer gives the order a delivery address
+Buying	The customer cancels the order with one click
+Buying	A customer is somebody with a password
+Buying	The price holds until the customer pays
+Buying	We count orders per customer and campaign
+Buying	An order can hold a gift card and a shoe
+Payments	An order is an amount and a reference
+Payments	The bank approves the amount for seven days
+Payments	We take the amount when the parcel leaves
+Payments	A customer is a card and a risk score
+Payments	A canceled order releases the amount
+Payments	The bank refuses one card in twenty
+Payments	A refund never exceeds the amount
+Payments	We ask the bank twice before we give up
+Payments	The risk score decides if we ask for a code
+Payments	An order can be paid with two cards
+Goods	An order is a box with a weight
+Goods	Two orders for one address share a box
+Goods	The picker takes the order to the shelf
+Goods	A heavy box goes to another carrier
+Goods	A customer is an address with a doorbell
+Goods	The order is finished when the carrier has the box
+Goods	The shelf is empty although the screen says three
+Goods	An order that comes back goes to the shelf
+Goods	A gift card has no weight and no box
+Goods	The carrier scans the box at the gate
+Books	An order becomes an invoice when the parcel leaves
+Books	An invoice is never deleted, only corrected
+Books	The tax depends on the country of the address
+Books	A customer is a debtor until the invoice is paid
+Books	The order is finished when the invoice is paid
+Books	The month is closed on the third working day
+Books	An invoice keeps its address when the customer moves
+Books	A gift card is a debt and not a sale
+Books	The invoice number has no gaps
+Books	We keep each invoice for eight years

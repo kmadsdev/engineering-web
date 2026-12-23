@@ -34,6 +34,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .net text{font-size:13px;fill:var(--text2)}.net .t{font-size:14px;font-weight:700;fill:var(--text-heading-default)}
 .node>rect:first-of-type{fill:var(--card);stroke:var(--border-input-default);stroke-width:1.5}.node.bad>rect:first-of-type{stroke:var(--border-status-error);stroke-width:2.5}.node.lit>rect:first-of-type{stroke:var(--accent);stroke-width:3}.off{opacity:.45}
 .cell{fill:var(--soft)}.cell.on{fill:var(--charts-palette-categorical-1)}.cell.hot{fill:var(--border-status-error)}.bar{fill:var(--soft)}.bar-on.ok{fill:var(--charts-palette-categorical-3)}
+.spent rect{fill:var(--card);stroke:var(--border-status-success);stroke-width:1.5}.net .spent text{font-weight:700;text-anchor:middle;fill:var(--text-status-success)}
 .verdict{font-weight:700}.bad .verdict{fill:var(--text-status-error)}
 .edge path{fill:none;stroke:var(--border-input-default);stroke-linecap:round;opacity:.45}.edge.bad path{stroke:var(--border-status-error)}.edge.lit path{stroke:var(--accent);opacity:1}
 .edge .flow{stroke:var(--accent);opacity:1;stroke-width:3;stroke-dasharray:1 17;animation:flow 1s linear infinite}.edge.bad .flow{stroke:var(--text-status-error)}@keyframes flow{to{stroke-dashoffset:-18}}
