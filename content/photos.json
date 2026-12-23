@@ -1,0 +1,236 @@
+{
+ "cloud/accounts-access/cloud-iam-roles-policies/figures/nursing-badge.jpg": {
+  "from": "fb8450bdda2de4c7",
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/accounts-access/cloud-iam-roles-policies/figures/pharmacy.jpg": {
+  "from": "6c944e39430e3afb",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/cloud-models/regions-availability-zones/figures/data-center.jpg": {
+  "from": "f9be95c44160d5ca",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/cloud-networking/virtual-private-cloud/figures/operators.jpg": {
+  "from": "13f254d57356ca82",
+  "w": 1200,
+  "h": 773,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/cloud-networking/virtual-private-cloud/figures/rack.jpg": {
+  "from": "60d1cfeddef86df6",
+  "w": 800,
+  "h": 1203,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "cloud/compute/virtual-machines/figures/corridor.jpg": {
+  "from": "77f3628d867d96e9",
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/compute/virtual-machines/figures/system-360-40.jpg": {
+  "from": "7b6770eac392d257",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/finops/cost-allocation-showback/figures/fridge.jpg": {
+  "from": "7d2a32afc0935d94",
+  "w": 1200,
+  "h": 1593,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "cloud/finops/cost-allocation-showback/figures/meters.jpg": {
+  "from": "72a837a5176f6695",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/cache-operations/cache-stampede/figures/breaker-panel.jpg": {
+  "from": "05944ee2ff2b3521",
+  "w": 1200,
+  "h": 1293,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/cache-operations/cache-stampede/figures/coffee-maker.jpg": {
+  "from": "98b1bbbd66e180f5",
+  "w": 1200,
+  "h": 1350,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/cache-operations/distributed-caches/figures/blackboards.jpg": {
+  "from": "eff2c4ae1fb55cb8",
+  "w": 1200,
+  "h": 725,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/cache-operations/distributed-caches/figures/memory-module.jpg": {
+  "from": "3b02f3195a6402d1",
+  "w": 1200,
+  "h": 291,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/caching-strategies/cache-aside/figures/shoe-shop.jpg": {
+  "from": "1fd2bc44e844a696",
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/capacity-estimation/back-of-the-envelope-math/figures/grill.jpg": {
+  "from": "f9de87862e3cd706",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/capacity-estimation/latency-numbers/figures/spices.jpg": {
+  "from": "d0957134ca889084",
+  "w": 1200,
+  "h": 685,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/core-trade-offs/stateless-vs-stateful-services/figures/beer-garden.jpg": {
+  "from": "2e55747626f8e916",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/core-trade-offs/stateless-vs-stateful-services/figures/tally-sticks.jpg": {
+  "from": "5bdd89833dc73e71",
+  "w": 1000,
+  "h": 557,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "system-design/core-trade-offs/synchronous-vs-asynchronous-communication/figures/opticians-shop.jpg": {
+  "from": "4807477efc2bbb9f",
+  "w": 1200,
+  "h": 1068,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/easy-system-problems/design-a-url-shortener/figures/post-office-boxes.jpg": {
+  "from": "d35170a16a043fd2",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/easy-system-problems/design-a-url-shortener/figures/tiger-tank.jpg": {
+  "from": "3708ada796e87402",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/requirements/access-patterns-read-write-ratio/figures/disk-head.jpg": {
+  "from": "7e65604eb0ef9230",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/requirements/access-patterns-read-write-ratio/figures/pharmacy-wall.jpg": {
+  "from": "6c944e39430e3afb",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/requirements/access-patterns-read-write-ratio/figures/robot.jpg": {
+  "from": "e385a92a4722f48f",
+  "w": 1200,
+  "h": 795,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/scaling-techniques/vertical-vs-horizontal-scaling/figures/system-360-model-30.jpg": {
+  "from": "65d26eb6d606906e",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "system-design/scaling-techniques/vertical-vs-horizontal-scaling/figures/towed-bus.jpg": {
+  "from": "56117defa1d1fa5e",
+  "w": 1200,
+  "h": 801,
+  "widths": [
+   720,
+   1152
+  ]
+ }
+}

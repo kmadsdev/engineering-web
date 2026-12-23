@@ -1,0 +1,27 @@
+A. one small row
+ bytes | header |                                          columns                                           
+-------+--------+--------------------------------------------------------------------------------------------
+    69 |     24 | 00005a7897662000ea05d90100000000c098f22c3d06030001002746697265776f726b73206174206e696e6521
+
+B. the order of the columns
+ mixed | sorted 
+-------+--------
+    72 |     54
+
+C. posts of three sizes, 10,000 each: bytes per post
+ bytes | on_this_page 
+-------+--------------
+  1996 |            4
+
+  name  | raw  | heap | other | pkey | author | search | without_search | with_search 
+--------+------+------+-------+------+--------+--------+----------------+-------------
+ small  |  126 |  158 |     3 |   24 |     40 |    236 |           1.79 |        3.67
+ 2 KB   | 1966 | 2048 |     3 |   24 |     40 |    919 |           1.08 |        1.54
+ 2.1 KB | 2126 |  134 |  2680 |   24 |     40 |    708 |           1.35 |        1.69
+
+              name              |     setting      
+--------------------------------+------------------
+ autovacuum_vacuum_scale_factor | 0.2
+ block_size                     | 8192
+ server_version                 | 17.10 (Homebrew)
+

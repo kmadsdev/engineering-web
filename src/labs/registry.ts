@@ -1,0 +1,72 @@
+import type { ComponentType } from 'react'
+
+export interface LabProps {
+  /** The reader has done what the task asks. The text says what it means. */
+  onSolved(meaning: string): void
+}
+export interface Lab {
+  id: string
+  area: string
+  title: string
+  /** One sentence on what to try. */
+  task: string
+  /** What the lab is about, for lists. */
+  about: string
+  /** Topics where it stands, the first one is where its numbers come from. */
+  topics: { path: string; id: string; title: string }[]
+  /** Room that is kept until the lab has loaded: [wide, phone] in px. */
+  height: [number, number]
+  load(): Promise<{ default: ComponentType<LabProps> }>
+}
+const CA = 'subjects/system-design/caching-strategies/cache-aside'
+const RZ = 'subjects/cloud/cloud-models/regions-availability-zones'
+const BE = 'subjects/system-design/capacity-estimation/back-of-the-envelope-math'
+const LN = 'subjects/system-design/capacity-estimation/latency-numbers'
+const SA = 'subjects/system-design/core-trade-offs/synchronous-vs-asynchronous-communication'
+
+export const LABS: Lab[] = [
+  {
+    id: 'request-path', area: 'system-design', title: 'Request path',
+    task: 'Find the hit ratio at which the database gives up.',
+    about: 'A web shop with 100,000 questions a second. Turn the cache down and see who is sent away.',
+    topics: [{ path: CA, id: 'dl-08', title: 'Load by Hit Ratio' }, { path: CA, id: 'rw-04', title: 'Hit & Miss Path' }],
+    height: [860, 1250], load: () => import('./request-path/Lab'),
+  },
+  {
+    id: 'race', area: 'system-design', title: 'Race in your hands',
+    task: 'Leave the wrong price in the cache, although everybody follows the rules.',
+    about: 'You decide who goes next: Ana, who looks a price up, or Clara, who changes it.',
+    topics: [{ path: CA, id: 'rr-10', title: 'Stale-Set Race' }, { path: CA, id: 'rr-11', title: 'Lease Tokens' }],
+    height: [760, 1100], load: () => import('./race/Lab'),
+  },
+  {
+    id: 'zones', area: 'cloud', title: 'Break a zone',
+    task: 'Place your servers and copies so that the shop goes on when a whole zone goes dark.',
+    about: 'Three zones, a ticket shop and a power cut. See what still works, what is lost and for how long.',
+    topics: [{ path: RZ, id: 'cp-07', title: 'Multi-Zone Placement' }, { path: RZ, id: 'mz-08', title: 'N+1 Zone Capacity' }, { path: RZ, id: 'zf-14', title: 'Failover After a Zone Loss' }, { path: RZ, id: 'zf-17', title: 'Losing Two of Three Zones' }],
+    height: [900, 1400], load: () => import('./zones/Lab'),
+  },
+  {
+    id: 'estimator', area: 'system-design', title: 'Estimator',
+    task: 'Find the one guess that can double the bill.',
+    about: 'From people a day to machines, disks and dollars, with every line of the calculation.',
+    topics: [{ path: BE, id: 'nu-05', title: 'Six Lines for Praça' }, { path: BE, id: 'sm-14', title: 'Dominant Input' }],
+    height: [900, 1500], load: () => import('./estimator/Lab'),
+  },
+  {
+    id: 'latency', area: 'system-design', title: 'Latency ladder',
+    task: 'Build a request that stays under the 100 ms at which a person feels no delay.',
+    about: 'Every wait from the nearest memory to another continent on one scale, and a request that you build from them.',
+    topics: [{ path: LN, id: 'nu-06', title: 'Latency Table' }, { path: LN, id: 'rt-09', title: 'Serial vs Parallel Calls' }],
+    height: [1000, 1500], load: () => import('./latency/Lab'),
+  },
+  {
+    id: 'slow-mail', area: 'system-design', title: 'Slow mail',
+    task: 'Make the mail server so slow that nobody can buy anything, then save the shop.',
+    about: 'A shop that waits for its mail server, and the same shop with an order book.',
+    topics: [{ path: SA, id: 'sm-13', title: 'Full Pool' }, { path: SA, id: 'fb-15', title: 'Full Buffer' }],
+    height: [860, 1300], load: () => import('./slow-mail/Lab'),
+  },
+]
+export const labById = (id: string) => LABS.find((l) => l.id === id)
+export const labsAt = (path: string, topic: string) => LABS.filter((l) => l.topics[0].path === path && l.topics[0].id === topic)

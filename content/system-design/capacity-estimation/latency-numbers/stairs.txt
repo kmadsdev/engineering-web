@@ -1,0 +1,33 @@
+size 16 KiB 1.63 ns
+size 32 KiB 1.64 ns
+size 64 KiB 1.64 ns
+size 128 KiB 1.64 ns
+size 256 KiB 7.07 ns
+size 512 KiB 7.34 ns
+size 1024 KiB 7.26 ns
+size 2048 KiB 7.37 ns
+size 4096 KiB 8.10 ns
+size 8192 KiB 10.17 ns
+size 16384 KiB 41.32 ns
+size 32768 KiB 56.54 ns
+size 65536 KiB 115.31 ns
+size 131072 KiB 128.86 ns
+size 262144 KiB 131.01 ns
+side 1 131.3 ns per line
+side 2 65.6 ns per line
+side 4 33.4 ns per line
+side 8 17.0 ns per line
+side 16 9.1 ns per line
+loop mean 19.5 us
+loop p0 14.2 us
+loop p10 15.8 us
+loop p25 17.8 us
+loop p50 18.5 us
+loop p75 21.0 us
+loop p90 22.6 us
+loop p95 25.3 us
+loop p99 32.9 us
+loop p99.5 38.1 us
+loop p99.9 55.6 us
+loop p99.99 103.5 us
+loop p100 112.0 us

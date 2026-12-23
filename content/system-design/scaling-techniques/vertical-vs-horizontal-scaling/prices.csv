@@ -1,0 +1,14 @@
+# Azure Retail Prices API, region eastus, Linux, consumption (pay as you go), read 2026-12-23. Memory from the size pages of the Azure documentation.
+size,vcpu,memory_gib,usd_per_hour
+E2s_v6,2,16,0.132
+E4s_v6,4,32,0.265
+E8s_v6,8,64,0.529
+E16s_v6,16,128,1.058
+E32s_v6,32,256,2.117
+E64s_v6,64,512,4.234
+E96s_v6,96,768,6.35
+E128s_v6,128,1024,8.467
+E192is_v6,192,1832,13.971
+M416s_6_v3,416,5696,55.3014
+M832is_16_v3,832,15200,163.856
+M896ixds_32_v3,896,30400,410.4
