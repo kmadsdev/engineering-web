@@ -55,7 +55,7 @@ export function Crumbs() {
       <nav aria-label="Where you are"><ol>
         {page.kind !== 'home' && <li><a href={url('')}>Subjects</a></li>}
         {items.filter((i) => i.path !== page.path).map((i) => <li key={i.path}><a href={url(i.path)}>{i.title}</a></li>)}
-        <li aria-current="page">{page.kind === 'home' ? 'Subjects' : page.title.replace(/ · .*/, '')}</li>
+        <li aria-current="page">{page.kind === 'home' ? 'Subjects' : page.title}</li>
       </ol></nav>
       <button type="button" className="round toggle panel-toggle" onClick={() => togglePanel('panel')} aria-label="Open or close the info panel"><Icon name="info" /></button>
     </div>

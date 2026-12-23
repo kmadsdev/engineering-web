@@ -1,0 +1,34 @@
+// Buttons that stand inside the archive's texts: copy a program, open a drawing in full size.
+export function enhance(e: MouseEvent) {
+  const el = e.target as Element
+  const copy = el.closest<HTMLButtonElement>('[data-copy]')
+  if (copy) {
+    const text = copy.closest('.code')!.querySelector('code')!.textContent!
+    navigator.clipboard.writeText(text).then(() => { copy.textContent = 'Copied' }, () => { copy.textContent = "Didn't work" })
+    setTimeout(() => { copy.textContent = 'Copy' }, 1600)
+    return
+  }
+  const frame = el.closest('.fig-frame')
+  if (!frame || !(el.closest('.fig-open') || el.tagName === 'IMG')) return
+  const button = frame.querySelector<HTMLButtonElement>('.fig-open')!
+  const img = [...frame.querySelectorAll('img')].find((i) => getComputedStyle(i).display !== 'none')!
+  const photo = button.dataset.kind === 'photo'
+  const box = document.createElement('dialog')
+  box.className = 'full'
+  box.setAttribute('aria-label', 'Picture in full size')
+  const close = document.createElement('button')
+  close.type = 'button'; close.className = 'button'; close.textContent = 'Close'
+  close.onclick = () => box.close()
+  const big = document.createElement('img')
+  big.src = photo ? button.dataset.full! : img.src
+  big.alt = img.alt
+  big.width = Number(img.getAttribute('width')); big.height = Number(img.getAttribute('height'))
+  const room = document.createElement('div')
+  room.className = 'full-room'; room.tabIndex = 0
+  room.append(big)
+  box.append(close, room)
+  box.onclick = (x) => { if (x.target === box) box.close() }
+  box.onclose = () => { box.remove(); button.focus() }
+  document.body.append(box)
+  box.showModal()
+}

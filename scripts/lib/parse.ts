@@ -78,7 +78,7 @@ const IMAGE = /^!\[((?:[^\]\\]|\\.)*)\]\(([^)\s]+)\)\s*$/
 const CAPTION = /^\*(Figure .*)\*\s*$/
 
 /** Markdown of one section -> pieces of HTML and slow motions, in order. */
-export function toBlocks(md: MarkdownIt, env: Env, text: string): Block[] {
+export function toBlocks(md: ReturnType<typeof makeMarkdown>, env: Env, text: string): Block[] {
   const blocks: Block[] = []
   let buf: string[] = []
   const html = (s: string) => {
@@ -157,7 +157,7 @@ export interface ParsedPage {
 }
 
 /** `**Needs**: [A](x), [B](y). **Leads to**: ...` as two lists. */
-function parseNeeds(md: MarkdownIt, env: Env, line: string) {
+function parseNeeds(md: ReturnType<typeof makeMarkdown>, env: Env, line: string) {
   const [needs, leads = ''] = line.split(/\*\*Leads to\*\*:?/)
   const refs = (s: string): LinkRef[] => [...s.matchAll(/\[((?:[^\]\\]|\\.)+)\]\(([^)]+)\)/g)].map((m) => ({ title: plain(md.renderInline(m[1])), href: env.link(m[2])?.href ?? null }))
   const text = needs.replace(/\*\*Needs\*\*:?/, '').trim()

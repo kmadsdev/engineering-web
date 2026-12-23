@@ -4,7 +4,7 @@ import { basename, extname, join, posix } from 'node:path'
 import type { AreaRef, GroupRef, OverviewPage, PageData, Program, SubjectPage, SubjectRef } from '../../src/types.ts'
 import { darkSvg, svgSize } from './figures.ts'
 import { makeHighlighter } from './highlight.ts'
-import { AREAS, esc, mermaidHash, motionSteps, parseIndex, parsePage, parseStart, plain, type Env } from './parse.ts'
+import { AREAS, esc, mermaidHash, motionSteps, parseIndex, parsePage, parseStart, type Env } from './parse.ts'
 
 const C = 'content'
 export const BASE = (process.env.SITE_BASE ?? '').replace(/\/+$/, '')
@@ -72,6 +72,7 @@ export async function loadContent() {
         if (known.has(folder) || AREAS.some((a) => a.slug === folder)) return { href: `${BASE}/subjects/${folder}${hash ? `#${hash}` : ''}`, kind: 'page' }
         const file = target.startsWith(dir + '/') ? target.slice(dir.length + 1) : ''
         if (programs.some((p) => p.file === file)) return { href: `#${programId(file)}`, kind: 'program' }
+        if (folder === `${dir}/build` && programs.length) return { href: '#programs', kind: 'program' }
         if (file.startsWith('figures/') && existsSync(join(C, target))) return { href: `${url}/${file}`, kind: 'web' }
         if (!/README\.md$/.test(target)) problems.push(`${dir}: nothing at ${href}`)
         return null

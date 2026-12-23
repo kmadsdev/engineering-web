@@ -22,5 +22,17 @@
     "typescript": "7.1.2",
     "vite": "8.4.5",
     "vitest": "5.1.2"
-  }
+  },
+  "scripts": {
+    "sync": "node scripts/sync.ts",
+    "generate": "node scripts/generate.ts",
+    "types": "tsc",
+    "build": "node scripts/build.ts",
+    "serve": "node scripts/serve.ts",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.22.0"
 }

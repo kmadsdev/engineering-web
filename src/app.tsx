@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { enhance } from './enhance'
 import { Crumbs, InfoPanel, Nav, SplitPanel, TopBar } from './frame'
 import { About } from './pages/About'
 import { Home } from './pages/Home'
@@ -60,7 +61,7 @@ export function App({ initial }: { initial: PageData }) {
         current.current = path
         scrollTo.current = hash ? null : (y ?? 0)
         setPage(next); setSource(null); setSplit(null); setTopic('')
-        document.title = next.title
+        document.title = path ? `${next.title} · Engineering Archive` : 'Engineering Archive: System Design and Cloud'
       } catch { location.assign(`${BASE}/${path}${hash}`); return } finally { setBusy(false) }
       closeOverlays()
     } else if (!hash) scrollY && window.scrollTo(0, y ?? 0)
@@ -86,6 +87,7 @@ export function App({ initial }: { initial: PageData }) {
   useEffect(() => {
     if (location.hash) setTarget({ id: decodeURIComponent(location.hash.slice(1)), n: 1 })
     const click = (e: MouseEvent) => {
+      enhance(e)
       const a = (e.target as Element).closest?.('a')
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return
       const cite = a.classList.contains('cite') && document.getElementById(a.hash.slice(1))?.closest('tr')
