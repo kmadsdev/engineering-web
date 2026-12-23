@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Icon, Status } from '../../ui'
 import { Pick } from '../kit'
 import type { LabProps } from '../registry'
@@ -11,6 +11,9 @@ export default function Race({ onSolved }: LabProps) {
   const [rules, setRules] = useState<Rules>({ token: false, early: false })
   const [order, setOrder] = useState<Who[]>([])
   const [all, setAll] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  // The button of a finished step disappears. Somebody who uses the keyboard goes on with the next one
+  useEffect(() => { if (order.length && document.activeElement === document.body) (box.current!.querySelector<HTMLElement>('.step.now') ?? box.current!.querySelector<HTMLElement>('.race-log button:enabled'))?.focus({ preventScroll: true }) }, [order])
   const w = order.reduce((x: World, who) => play(x, who, rules), START)
   const change = (r: Rules) => { setRules(r); setOrder([]) }
   const go = (who: Who) => {
@@ -33,7 +36,7 @@ export default function Race({ onSolved }: LabProps) {
     )
   }
   return (
-    <div className="race">
+    <div className="race" ref={box}>
       <div className="lab-row">
         <Pick label="Rule of the cache" value={rules.token ? 'token' : 'plain'} options={[['plain', 'Store everything'], ['token', 'Lease token']]} onChange={(v) => change({ ...rules, token: v === 'token' })} />
         <Pick label="Clara’s order" value={rules.early ? 'early' : 'right'} options={[['right', 'Change, then delete'], ['early', 'Delete, then change']]} onChange={(v) => change({ ...rules, early: v === 'early' })} />
