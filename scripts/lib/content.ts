@@ -84,7 +84,7 @@ export async function loadContent() {
           const name = basename(f).replace(/\.\w+$/, '')
           for (const w of p.widths) files.push({ path: `subjects/${dir}/figures/${name}.${w}.webp`, data: readFileSync(join(C, dir, 'figures', `${name}.${w}.webp`)) })
           const at = (w: number) => `${url}/figures/${name}.${w}.webp`
-          return figure(`<img src="${at(p.widths[0])}" srcset="${p.widths.map((w) => `${at(w)} ${w}w`).join(', ')}" sizes="(max-width: 760px) 92vw, 720px" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${esc(alt)}">`, caption, at(p.widths.at(-1)!), 'photo')
+          return figure(`<img src="${at(p.widths[0])}" srcset="${p.widths.map((w) => `${at(w)} ${w}w`).join(', ')}" sizes="(max-width: 760px) 92vw, 720px" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${esc(alt)}">`, caption, at(p.widths.at(-1)!), 'photo', ` style="--ar:${(p.w / p.h).toFixed(3)}"`)
         }
         if (!f.endsWith('.svg') || !existsSync(join(C, f))) { problems.push(`${dir}: no image ${src}`); return `<p class="lost">${esc(alt)}</p>` }
         const svg = read(f)
@@ -131,8 +131,8 @@ function aboutProgram(text: string): string {
 }
 const drawing = (src: string, w: number, h: number, alt: string) =>
   ['light', 'dark'].map((m) => `<img class="for-${m}" src="${src}${m === 'dark' ? '.dark' : ''}.svg" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(alt)}">`).join('')
-const figure = (inner: string, caption: string, full: string, kind: string) =>
-  `<figure class="fig ${kind}"><div class="fig-frame">${inner}<button type="button" class="fig-open" data-full="${full}" data-kind="${kind}" aria-label="Open this picture in full size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5"/></svg></button></div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>\n`
+const figure = (inner: string, caption: string, full: string, kind: string, style = '') =>
+  `<figure class="fig ${kind}"${style}><div class="fig-frame">${inner}<button type="button" class="fig-open" data-full="${full}" data-kind="${kind}" aria-label="Open this picture in full size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5"/></svg></button></div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>\n`
 const codeBlock = (html: string, lang: string) =>
   `<div class="code"><div class="code-head"><span>${!lang || lang === 'text' ? 'text' : esc(lang)}</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>${html}</code></pre></div>\n`
 

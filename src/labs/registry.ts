@@ -48,7 +48,7 @@ export const LABS: Lab[] = [
   },
   {
     id: 'estimator', area: 'system-design', title: 'Estimator',
-    task: 'Find the one guess that can double the bill.',
+    task: 'Six guesses make this bill. Find the one that moves it most.',
     about: 'From people a day to machines, disks and dollars, with every line of the calculation.',
     topics: [{ path: BE, id: 'nu-05', title: 'Six Lines for Praça' }, { path: BE, id: 'sm-14', title: 'Dominant Input' }],
     height: [900, 1500], load: () => import('./estimator/Lab'),

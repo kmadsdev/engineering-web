@@ -1,0 +1,156 @@
+// Every lab against the numbers in the page that it belongs to. The pages are read from content/, so a number that changes there fails here.
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { estimate, PRACA, RANGE, tornado, transfer } from '../src/labs/estimator/model'
+import { FIRST, human, LADDER, request, show, showHuman } from '../src/labs/latency/model'
+import { allOrders, play, START, wrong, type Who } from '../src/labs/race/model'
+import { lowestHit, queueChance, run as shop, TRIPS } from '../src/labs/request-path/model'
+import { border, catchUp, run as mail } from '../src/labs/slow-mail/model'
+import { evaluate, PRESETS, refusedInFailover, spareCost, survivesAny, type Plan } from '../src/labs/zones/model'
+
+const page = (p: string) => readFileSync(`content/${p}/README.md`, 'utf8')
+const n = (x: number, digits = 0) => x.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+
+describe('request path', () => {
+  const text = page('system-design/caching-strategies/cache-aside')
+  const at = (hit: number, more = {}) => shop({ reads: 100_000, hit, programs: 40, cache: true, ...more })
+  it('has the rows of the table in DL-08', () => {
+    for (const [hit, row] of [[0.99, '| 99 % | 1,000 | 2 | 8 % |'], [0.98, '| 98 % | 2,000 | 4 | 17 % |'], [0.88, '| 88 % | 12,000 | 24 | 100 %, the limit |'], [0.825, '| 82.5 % | 17,500 | 35 | 146 %'], [0, '| 0 % | 100,000 | 200 | 833 % |']] as const) {
+      const r = at(hit)
+      expect(row).toContain(`| ${n(r.misses)} | ${n(r.cores)} | ${n(r.busy * 100)} %`)
+      expect(text).toContain(row)
+    }
+  })
+  it('refuses 88 of 100 without the cache, and finds the limit of 88 %', () => {
+    expect(at(0.99, { cache: false }).refusedShare).toBeCloseTo(0.88)
+    expect(text).toContain('true for 12 readers of 100')
+    expect(lowestHit(100_000)).toBe(88)
+    expect(at(0.88).refused).toBe(0)
+    expect(at(0.87).refused).toBeCloseTo(1000)
+  })
+  it('takes 0.25 ms for a hit, 2.0 for a miss and 0.2675 on average', () => {
+    expect(TRIPS.miss.reduce((s, h) => s + h.ms, 0)).toBe(2)
+    expect(TRIPS.hit[0].ms).toBe(0.25)
+    expect(at(0.99).mean).toBeCloseTo(0.2675, 4)
+    expect(text).toContain('0.2675 ms')
+  })
+  it('knows the queue formula: one core at 50 % makes half of all wait', () => { expect(queueChance(1, 0.5)).toBeCloseTo(0.5); expect(queueChance(2, 1)).toBeCloseTo(1 / 3) })
+})
+
+describe('race', () => {
+  const go = (order: Who[], r = { token: false, early: false }) => order.reduce((w, who) => play(w, who, r), START)
+  const bad: Who[] = ['ana', 'ana', 'clara', 'clara', 'ana']
+  it('leaves 59 in the cache in the order of RR-10, and in no other', () => {
+    const w = go(bad)
+    expect([w.cache, w.database, wrong(w)]).toEqual([59, 49, true])
+    const all = allOrders({ token: false, early: false })
+    expect(all).toHaveLength(10)
+    expect(all.filter((o) => o.wrong).map((o) => o.order)).toEqual([bad])
+  })
+  it('refuses the late store with a token, in every order', () => {
+    expect(go(bad, { token: true, early: false })).toMatchObject({ cache: null, refused: true })
+    expect(allOrders({ token: true, early: false }).some((o) => o.wrong)).toBe(false)
+  })
+  it('stores 59 in spite of the token if the delete comes before the commit, as stale_set.py prints', () => {
+    expect(page('system-design/caching-strategies/cache-aside')).toContain('delete before commit  lease    reader: 59 stored')
+    expect(allOrders({ token: true, early: true }).some((o) => o.wrong)).toBe(true)
+  })
+})
+
+describe('zones', () => {
+  const text = page('cloud/cloud-models/regions-availability-zones')
+  const three: Plan = { parts: [3, 3, 3], copies: [1, 1, 1] }
+  it('needs 30,000 vCPU in three zones, for $350,400 a month', () => {
+    expect(survivesAny(three)).toBe(true)
+    expect(n(spareCost(three))).toBe('350,400')
+    expect(text).toContain('350,400')
+    expect(survivesAny({ parts: [3, 3, 2], copies: [1, 1, 1] })).toBe(false)
+  })
+  it('is at 150 % without a spare', () => {
+    const r = evaluate(PRESETS[1].plan, [true, false, false])
+    expect(n(r.vcpu)).toBe('13,333')
+    expect(r.load).toBeCloseTo(1.5)
+    expect(text).toContain('13,333 vCPU are left for a load of 20,000: 150 %')
+  })
+  it('stops if two of three copies are gone, and pauses for 3 s if only the leader is', () => {
+    expect(evaluate(three, [true, true, false]).orders).toBe('stop')
+    expect(evaluate(three, [true, false, false]).orders).toBe('pause')
+    expect(evaluate(three, [false, false, true]).orders).toBe('go')
+    expect(evaluate(PRESETS[2].plan, [true, false, false]).orders).toBe('stop')
+    expect(evaluate(three, [true, false, false]).safe).toBe(true)
+    expect(evaluate(three, [true, true, false]).safe).toBe(false)
+    expect(evaluate({ parts: [3, 3, 3], copies: [1, 1, 0] }, [true, false, false])).toMatchObject({ safe: true, orders: 'stop' })
+    expect(refusedInFailover).toBe(95)
+    expect(text).toContain('= 95 orders are refused')
+  })
+})
+
+describe('estimator', () => {
+  const text = page('system-design/capacity-estimation/back-of-the-envelope-math')
+  it('ends at $45,381 like the six lines of NU-05', () => {
+    const e = estimate(PRACA)
+    expect([n(e.avg), n(e.peak), n(e.busy), e.machines, n(e.gbit, 2), n(e.outGb / 1000), n(e.diskGb / 1000, 1)]).toEqual(['5,787', '17,000', '85', 54, '5.44', '608', '43.8'])
+    expect([n(e.compute), n(e.disks), n(e.out), n(e.total)]).toEqual(['7,569', '3,504', '34,308', '45,381'])
+    expect(text).toContain('7,569 + 3,504 + 34,308   = $45,381 a month')
+    expect(Math.round(transfer(900_000))).toBe(48_891)
+  })
+  it('has the bars of SM-14 in the same order', () => {
+    const rows = tornado(PRACA)
+    expect(rows.map((r) => r.key)).toEqual(['opens', 'kb', 'users', 'cpu', 'peak', 'kbIn'])
+    for (const r of rows) expect(text).toContain(`x or / ${RANGE[r.key]}`)
+    for (const r of rows) expect(text.replace(/ +/g, ' ')).toContain(`${n(r.low)} ${n(r.high)} moves the bill by`)
+  })
+})
+
+describe('latency', () => {
+  const text = page('system-design/capacity-estimation/latency-numbers')
+  it('adds up to the two sums of NU-07', () => {
+    expect(request(FIRST).total).toBe(153)
+    const sp = { ...FIRST, place: 'saopaulo' as const }
+    expect(request(sp).total).toBe(38)
+    expect(request({ ...sp, work: 'half' }).total).toBe(35.5)
+    expect(request({ ...sp, answer: 'packed' }).total).toBe(33.2)
+    for (const s of ['153.00 ms', '38.00 ms', '35.5 ms', '33.2 ms']) expect(text).toContain(s)
+  })
+  it('spends 23.35 ms in the server with 61 reads, and 6.5 or 3.0 ms for five calls', () => {
+    const server = (c: typeof FIRST) => request(c).total - 138 - 6.4
+    expect(server(FIRST)).toBeCloseTo(8.6)
+    expect(server({ ...FIRST, posts: 'single' })).toBeCloseTo(23.35)
+    expect(request({ ...FIRST, calls: 'row' }).total - 153).toBeCloseTo(6.5)
+    expect(request({ ...FIRST, calls: 'side' }).total - 153).toBeCloseTo(3)
+    expect(text).toContain('23.35 ms')
+  })
+  it('has the times and the human scale of the table in NU-06', () => {
+    for (const [ns, h] of [[100, '1.5 min'], [5000, '1.3 h'], [80_000, '21 h'], [250_000, '2.7 days'], [600_000, '6.4 days'], [90_000_000, '2.6 years'], [200_000_000, '5.9 years']] as const) {
+      const row = text.split('\n').find((l) => l.startsWith('|') && l.includes(`| ${h} |`))
+      expect(row, h).toBeTruthy()
+      expect(showHuman(human(ns))).toBe(h)
+    }
+    for (const r of LADDER) expect(text, r.name).toContain(show(r.ns))
+  })
+})
+
+describe('slow mail', () => {
+  const text = page('system-design/core-trade-offs/synchronous-vs-asynchronous-communication')
+  const old = { mailMs: 800, lines: 20, handover: false, room: 1e9, whenFull: 'wait' as const }
+  it('is full after 108 s at 800 ms, and then refuses 46 %', () => {
+    const r = mail(old)
+    expect(r.sends).toBe(25)
+    expect(Math.round(r.fullAt!)).toBe(108)
+    expect(Math.round(r.refusedShare * 100)).toBe(46)
+    expect(text).toContain('all 2,560 slots at 108 s')
+    expect(text).toContain('46 % of *all* requests are refused')
+  })
+  it('is full after 50 s if the mail server hangs for 30 s', () => { const r = mail({ ...old, mailMs: 30_000 }); expect(Math.round(r.fullAt!)).toBe(50); expect(Math.round(r.refusedShare * 100)).toBe(99) })
+  it('has its border at 435 ms, and at 870 with 40 lines', () => {
+    expect(Math.round(border(20))).toBe(435)
+    expect(Math.round(border(40))).toBe(870)
+    expect(mail({ ...old, mailMs: 430 }).fullAt).toBeNull()
+  })
+  it('piles up 12,600 receipts after a handover, gone 111 s later', () => {
+    const r = mail({ ...old, handover: true })
+    expect(r.fullAt).toBeNull()
+    expect(r.seconds.at(-1)!.book).toBe(12_600)
+    expect(Math.round(catchUp(12_600))).toBe(111)
+  })
+})
