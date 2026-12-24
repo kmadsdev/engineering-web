@@ -383,22 +383,27 @@ Sources: [[4]](#r4)[[7]](#r7)[[8]](#r8)
 A badge exists when three things are settled: who may wear it, what it opens, and how far it can ever go. Each is one line for `aws`, the program with which you control AWS from a terminal. The text files hold policies like those above.
 
 ```bash
+# who may wear it, its ceiling, 1 h at most
 aws iam create-role --role-name report \
     --assume-role-policy-document file://trust-checkout.json \
     --permissions-boundary arn:aws:iam::111122223333:policy/AppCeiling \
-    --max-session-duration 3600                                    # who may wear it, its ceiling, 1 h at most
+    --max-session-duration 3600
+# what it opens
 aws iam put-role-policy --role-name report \
-    --policy-name ReadProd --policy-document file://read-prod.json # what it opens
+    --policy-name ReadProd --policy-document file://read-prod.json
 
+# borrow it, then ask: who am I right now?
 aws sts assume-role --role-arn arn:aws:iam::111122223333:role/report \
-    --role-session-name i-0c4e --duration-seconds 3600             # borrow it
-aws sts get-caller-identity                                        # who am I right now?
+    --role-session-name i-0c4e --duration-seconds 3600
+aws sts get-caller-identity
 
+# spelling and risky patterns
 aws accessanalyzer validate-policy --policy-type IDENTITY_POLICY \
-    --policy-document file://read-prod.json                        # spelling and risky patterns
+    --policy-document file://read-prod.json
+# would it be allowed?
 aws iam simulate-principal-policy --action-names s3:GetObject \
     --policy-source-arn arn:aws:iam::111122223333:role/report \
-    --resource-arns arn:aws:s3:::marola-receipts/7001.pdf          # would it be allowed?
+    --resource-arns arn:aws:s3:::marola-receipts/7001.pdf
 ```
 
 - **`get-caller-identity` first.** Many refusals end there: the program runs as somebody else than you think.

@@ -329,9 +329,9 @@ Sources: [[8]](#r8)[[16]](#r16)[[38]](#r38)[[42]](#r42)[[43]](#r43)[[44]](#r44)[
 A company that moves into the tower fills in a form. In a cloud it's a few API calls, here with `aws`, the program that sends such calls from a command line. They make the network and its first subnet in zone A. The last call names the store for the logs, a folder called `marola-flow-logs` in AWS's file storage S3:
 
 ```bash
-aws ec2 create-vpc --cidr-block 10.40.0.0/16                                                  # answers with vpc-0mar
+aws ec2 create-vpc --cidr-block 10.40.0.0/16
 aws ec2 create-subnet --vpc-id vpc-0mar --cidr-block 10.40.0.0/19 --availability-zone us-east-1a
-aws ec2 create-route-table --vpc-id vpc-0mar                                                  # rtb-0a40, already with the local line
+aws ec2 create-route-table --vpc-id vpc-0mar
 aws ec2 associate-route-table --route-table-id rtb-0a40 --subnet-id subnet-0appsa
 aws ec2 create-route --route-table-id rtb-0a40 --destination-cidr-block 0.0.0.0/0 --nat-gateway-id nat-0a
 aws ec2 create-security-group --group-name sg-checkout --description "checkout" --vpc-id vpc-0mar
@@ -339,7 +339,7 @@ aws ec2 create-flow-logs --resource-type VPC --resource-ids vpc-0mar --traffic-t
     --log-destination-type s3 --log-destination arn:aws:s3:::marola-flow-logs
 ```
 
-These lines weren't run for this page. They show which calls exist and in which order they depend on each other.
+These lines weren't run for this page. They show which calls exist and in which order they depend on each other. The first answers with the new network's name, here `vpc-0mar`, and the third with `rtb-0a40`, a route table that already has the local line.
 
 - **Line 5 needs a NAT gateway**, a translator to the internet that lives in a public subnet and costs money ([NAT Gateways](../internet-nat-gateways/README.md)).
 - **Without a rule nothing comes in.** A new security group allows all outgoing traffic and no incoming one [[46]](#r46) ([Security Groups & Network ACLs](../security-groups-network-acls/README.md)).

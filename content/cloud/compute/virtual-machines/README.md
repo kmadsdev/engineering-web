@@ -589,7 +589,7 @@ Sources: [[2]](#r2)[[17]](#r17)
 <a id="sl-17"></a>
 ## `SL-17` Metadata Requests (IMDSv2)
 <!-- Launch in Detail |  | How a machine reads the sheet on its table, and why it has to ask twice -->
-The sheet on Irma's table lies at one address, the same in every machine of every large cloud: `169.254.169.254`. Packets to it never leave the host. The card answers them, and it knows from which slot they come.
+The sheet on Irma's table lies at one address, the same in every machine of every large cloud: `169.254.169.254`. Google and Microsoft write that neither the question nor the answer leaves the host [[53]](#r53)[[54]](#r54). Amazon says that the address is valid only from the machine itself [[21]](#r21). Each machine gets its own sheet there and no other.
 
 First the machine asks for a token, with the method PUT. Then it shows the token with each question [[18]](#r18):
 
@@ -1680,3 +1680,5 @@ Corrections, commands, terms and sources.
 | <a id="r50"></a>50 | AWS, EC2 User Guide, pricing and billing of capacity reservations [link](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html) | `read` |
 | <a id="r51"></a>51 | AWS, EC2 User Guide, security credentials from instance metadata [link](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html) | `read` |
 | <a id="r52"></a>52 | AWS, EC2 User Guide, ENA Express and its instance types [link](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ena-express.html) | `read` |
+| <a id="r53"></a>53 | Google Cloud, About VM metadata, read December 2026 [link](https://docs.cloud.google.com/compute/docs/metadata/overview) | `read` |
+| <a id="r54"></a>54 | Microsoft, Azure Instance Metadata Service, read December 2026 [link](https://learn.microsoft.com/en-us/azure/virtual-machines/instance-metadata-service) | `read` |

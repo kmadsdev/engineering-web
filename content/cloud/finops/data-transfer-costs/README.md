@@ -306,10 +306,10 @@ The side door is one command, and it puts one entry into the route table:
 
 ```bash
 aws ec2 create-vpc-endpoint --vpc-id vpc-0a17c3 --service-name com.amazonaws.us-east-1.s3 \
-    --route-table-ids rtb-0a41 rtb-0b41 rtb-0c41      # one for each zone
+    --route-table-ids rtb-0a41 rtb-0b41 rtb-0c41
 ```
 
-It says: give the private network `vpc-0a17c3` a direct way to the bucket service, called `s3` at AWS, and write it into these three route tables. The programs change nothing.
+It says: give the private network `vpc-0a17c3` a direct way to the bucket service, called `s3` at AWS, and write it into these three route tables, one for each zone. The programs change nothing.
 
 - **Connections that are open break off.** The routes switch at once. Transfers that are running aren't resumed. Do it when nothing important runs, and test that your programs connect again.
 - **Look at the bucket's rules first.** If one of them allows only the address of the NAT gateway, requests are refused after the change, because now they come from private addresses.
