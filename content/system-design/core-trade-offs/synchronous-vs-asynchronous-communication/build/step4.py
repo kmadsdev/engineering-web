@@ -14,7 +14,8 @@ class Shop(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):                                             # POST /orders
-        name = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["name"]
+        try: name = str(json.loads(self.rfile.read(max(0, int(self.headers["Content-Length"]))))["name"])
+        except (KeyError, TypeError, ValueError): return self.reply(400, {"error": "send a name, as JSON"})
         order = 7001 + book().execute("SELECT count(*) FROM orders").fetchone()[0]     # one caller at a time here
         stock_and_card()
         write_down(order, name)

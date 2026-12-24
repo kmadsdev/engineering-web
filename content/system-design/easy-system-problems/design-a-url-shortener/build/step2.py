@@ -1,5 +1,5 @@
 # Step 2: the window opens. POST /links makes a name, GET /name answers with a redirect.
-import socket, threading
+import re, socket, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from step1 import open_book, resolve, shorten
 
@@ -8,7 +8,10 @@ class Window(BaseHTTPRequestHandler):
     status = 302                             # 302: ask again next time. 301: for good
 
     def do_POST(self):
-        url = self.rfile.read(int(self.headers["Content-Length"])).decode()
+        size = self.headers["Content-Length"] or ""
+        url = self.rfile.read(int(size)).decode("latin-1") if re.fullmatch("[0-9]{1,4}", size) else ""
+        if not re.fullmatch("https?://[!-~]+", url):         # no space, and above all no line break
+            return self.answer(400, None)
         self.answer(201, "/" + shorten(self.server.db, url))
 
     def do_GET(self):

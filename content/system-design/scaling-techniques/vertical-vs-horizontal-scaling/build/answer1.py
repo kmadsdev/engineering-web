@@ -1,6 +1,6 @@
 # Exercise 1: each visitor always goes to the same server. Run: python3 answer1.py
 import zlib
-from step1 import Shop, click, ines, reply, serve
+from step1 import Shop, click, ines, reply, serve, who
 from step3 import Balancer, start
 
 def home(visitor, servers):                     # the same name always gives the same number
@@ -8,7 +8,7 @@ def home(visitor, servers):                     # the same name always gives the
 
 class StickyBalancer(Balancer):
     def do_GET(self):
-        visitor = self.headers["Cookie"].split("=")[1]
+        visitor = who(self)
         name, port, _ = self.fleet[home(visitor, len(self.fleet))]
         reply(self, *click(port, self.command, self.path, visitor))
     do_POST = do_GET

@@ -1,7 +1,7 @@
 # Step 3: three small servers and a balancer. Each server is a process with its own memory. Run: python3 step3.py
 import itertools, multiprocessing, time
 from http.server import BaseHTTPRequestHandler
-from step1 import Shop, click, ines, reply, serve
+from step1 import Shop, click, ines, reply, serve, who
 
 def server(shop, name, pipe):                   # runs in a process of its own
     shop.name = name
@@ -22,7 +22,7 @@ class Balancer(BaseHTTPRequestHandler):         # the person at the bus stop
 
     def do_GET(self):
         name, port, _ = self.fleet[next(self.turn) % len(self.fleet)]      # round robin: 1, 2, 3, 1, ...
-        visitor = self.headers["Cookie"].split("=")[1]
+        visitor = who(self)
         reply(self, *click(port, self.command, self.path, visitor))
     do_POST = do_GET
 

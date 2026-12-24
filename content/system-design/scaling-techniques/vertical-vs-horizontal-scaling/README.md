@@ -770,7 +770,7 @@ Put all files into one folder, open a terminal there, and start with `python3 st
 
 ```python
 # Step 1: one server, and the carts lie in its memory. Run: python3 step1.py
-import http.client, threading, time
+import http.client, re, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 WORK = 0.020                                    # seconds for which one click keeps a seat busy
@@ -786,7 +786,7 @@ class Shop(BaseHTTPRequestHandler):
         return mine
 
     def do_GET(self):                           # GET /cart shows the cart, POST /cart/towel adds a towel
-        visitor = self.headers["Cookie"].split("=")[1]
+        visitor = who(self)
         with self.seats:
             time.sleep(WORK)
             cart = self.cart(visitor, self.path[len("/cart/"):])
@@ -795,6 +795,10 @@ class Shop(BaseHTTPRequestHandler):
 
     def log_message(self, *words):              # no line in the terminal for each request
         pass
+
+def who(handler):                               # the browser sends the name with each request
+    found = re.search(r"visitor=(\w+)", handler.headers["Cookie"] or "")
+    return found[1] if found else "guest"
 
 def reply(handler, name, text):
     handler.send_response_only(200)
@@ -876,7 +880,7 @@ Twice the seats, twice the clicks, and not one line of the shop has changed. Tha
 # Step 3: three small servers and a balancer. Each server is a process with its own memory. Run: python3 step3.py
 import itertools, multiprocessing, time
 from http.server import BaseHTTPRequestHandler
-from step1 import Shop, click, ines, reply, serve
+from step1 import Shop, click, ines, reply, serve, who
 
 def server(shop, name, pipe):                   # runs in a process of its own
     shop.name = name
@@ -897,7 +901,7 @@ class Balancer(BaseHTTPRequestHandler):         # the person at the bus stop
 
     def do_GET(self):
         name, port, _ = self.fleet[next(self.turn) % len(self.fleet)]      # round robin: 1, 2, 3, 1, ...
-        visitor = self.headers["Cookie"].split("=")[1]
+        visitor = who(self)
         reply(self, *click(port, self.command, self.path, visitor))
     do_POST = do_GET
 
@@ -1077,7 +1081,7 @@ Now change the 15 ms in `cart` to 5 and keep the server's own work. The ceiling 
 ```python
 # Exercise 1: each visitor always goes to the same server. Run: python3 answer1.py
 import zlib
-from step1 import Shop, click, ines, reply, serve
+from step1 import Shop, click, ines, reply, serve, who
 from step3 import Balancer, start
 
 def home(visitor, servers):                     # the same name always gives the same number
@@ -1085,7 +1089,7 @@ def home(visitor, servers):                     # the same name always gives the
 
 class StickyBalancer(Balancer):
     def do_GET(self):
-        visitor = self.headers["Cookie"].split("=")[1]
+        visitor = who(self)
         name, port, _ = self.fleet[home(visitor, len(self.fleet))]
         reply(self, *click(port, self.command, self.path, visitor))
     do_POST = do_GET

@@ -1,5 +1,5 @@
 # Step 1: one server, and the carts lie in its memory. Run: python3 step1.py
-import http.client, threading, time
+import http.client, re, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 WORK = 0.020                                    # seconds for which one click keeps a seat busy
@@ -15,7 +15,7 @@ class Shop(BaseHTTPRequestHandler):
         return mine
 
     def do_GET(self):                           # GET /cart shows the cart, POST /cart/towel adds a towel
-        visitor = self.headers["Cookie"].split("=")[1]
+        visitor = who(self)
         with self.seats:
             time.sleep(WORK)
             cart = self.cart(visitor, self.path[len("/cart/"):])
@@ -24,6 +24,10 @@ class Shop(BaseHTTPRequestHandler):
 
     def log_message(self, *words):              # no line in the terminal for each request
         pass
+
+def who(handler):                               # the browser sends the name with each request
+    found = re.search(r"visitor=(\w+)", handler.headers["Cookie"] or "")
+    return found[1] if found else "guest"
 
 def reply(handler, name, text):
     handler.send_response_only(200)

@@ -792,7 +792,7 @@ largest name of 7 characters 3,521,614,606,207
 
 ```python
 # Step 2: the window opens. POST /links makes a name, GET /name answers with a redirect.
-import socket, threading
+import re, socket, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from step1 import open_book, resolve, shorten
 
@@ -801,7 +801,10 @@ class Window(BaseHTTPRequestHandler):
     status = 302                             # 302: ask again next time. 301: for good
 
     def do_POST(self):
-        url = self.rfile.read(int(self.headers["Content-Length"])).decode()
+        size = self.headers["Content-Length"] or ""
+        url = self.rfile.read(int(size)).decode("latin-1") if re.fullmatch("[0-9]{1,4}", size) else ""
+        if not re.fullmatch("https?://[!-~]+", url):         # no space, and above all no line break
+            return self.answer(400, None)
         self.answer(201, "/" + shorten(self.server.db, url))
 
     def do_GET(self):
@@ -872,6 +875,8 @@ $ python3 step2.py
 ```
 
 Lines with `>` go to the server, lines with `<` come back.
+
+**What a stranger hands in.** The window takes only an address that begins with `http://` or `https://` and has no space or line break. That second rule isn't tidiness. Without it, somebody hands in `https://a.example/`, a line break and `Set-Cookie: session=stranger`. The book keeps all of it, and everybody who opens the short link gets the second line as a header of your own server. This is called **response splitting**. Python's `http.server` doesn't stop it: the first version of this step had the hole, with Python 3.9 as well as 3.14.
 
 **Step 3: Tilda's address book.** A client that behaves like Tilda: after a 301 it writes the address down and never asks again. The family moves after the third letter.
 
