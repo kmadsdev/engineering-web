@@ -320,6 +320,10 @@ const tests: Record<string, () => Promise<void>> = {
       ok(await solved(p), `telegram ${w}: a new line doesn’t solve it`)
       await p.close()
       p = await at('cookie')
+      const domain = p.getByRole('switch', { name: /^Domain/ })
+      await domain.focus(); await p.keyboard.press('Space'); await p.keyboard.press('Space')
+      ok(await domain.isChecked(), `cookie ${w}: a switch loses the keyboard after one press`)
+      ok(/You haven’t solved it yet/.test(await p.locator('.lab').innerText()), `cookie ${w}: an unsolved lab doesn’t say that the visitor hasn’t solved it`)
       for (const s of [/^Domain/, /^Secure/, /^HttpOnly/]) await p.getByRole('switch', { name: s }).click()
       ok(/not in Firefox and Safari/.test(await p.locator('.verdict-box').innerText()), 'cookie: a missing SameSite is right everywhere')
       await p.waitForTimeout(900)
@@ -327,6 +331,12 @@ const tests: Record<string, () => Promise<void>> = {
       await press(p, 'Lax')
       ok(await solved(p), `cookie ${w}: a written Lax doesn’t solve it`)
       await p.close()
+      if (w === 1440) {
+        p = await open('/', { w })
+        const tops = await p.locator('.areas .kv').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)))
+        ok(tops.length > 1 && new Set(tops).size === 1, `start page: the numbers of the cards aren’t on one line (${tops})`)
+        await p.close()
+      }
       p = await at('policy')
       await p.getByRole('switch', { name: /AWSRevokeOlderSessions/ }).click()
       await p.waitForTimeout(900)
