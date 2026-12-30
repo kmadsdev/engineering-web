@@ -17,6 +17,8 @@
 .cards.areas{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.cards.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .cards .container{margin:0}
 .cards.areas{align-items:stretch}.areas .container{display:flex;flex-direction:column}.areas .container-body{flex:1}.areas .kv{display:grid;grid-template-columns:1.25fr 1.25fr .7fr}.areas .kv>div{padding:0 0 0 12px;min-width:0}.areas .kv>div:first-child{padding-left:0}
+/* Ten areas have to fit on a phone: the lists of finished pages are on the overviews */
+@media (max-width:719px){.areas .mini,.areas .plain-list{display:none}}
 .plain-list li{padding:4px 0}
 .depth-row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .chapter{background:var(--card);border:1px solid var(--line);border-radius:12px}
@@ -59,7 +61,7 @@ table{border-collapse:collapse;width:100%}
 /* A subject */
 .intro .container-body{padding-top:16px}.intro .prose{font-size:17px;line-height:28px}
 .refs-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 32px;margin-top:16px;padding-top:16px;border-top:1px solid var(--soft)}
-.refs h2{font-size:14px;line-height:20px;margin-bottom:4px}.refs li{display:flex;flex-wrap:wrap;gap:0 10px;padding:3px 0}.refs li>.status{font-size:12px}
+.refs h2{font-size:14px;line-height:20px;margin-bottom:4px}.refs li{display:flex;flex-wrap:wrap;gap:0 7px;padding:3px 0}.refs li>.status{font-size:12px}
 .tabs{position:sticky;top:var(--head);z-index:10;display:flex;gap:2px;margin:0 -4px 16px;padding:0 4px;overflow-x:auto;scrollbar-width:none;background:var(--page);border-bottom:1px solid var(--line)}
 .tabs button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:12px 11px 9px;font-size:15px;font-weight:700;white-space:nowrap;color:var(--text-interactive-default);border-bottom:4px solid transparent;border-radius:4px 4px 0 0}
 .tabs button:hover{color:var(--accent)}.tabs [aria-selected=true]{color:var(--accent);border-color:var(--accent)}.tabs :focus-visible{outline-offset:-3px}

@@ -44,6 +44,7 @@ The new page, its place in the lists, its slow motion and its questions appear w
 | `src/labs/<lab>/Lab.tsx` | how it looks |
 | `src/labs/registry.ts` | the list of labs and the topics where they stand |
 | `docs/DECISIONS.md` | why it's built this way |
+| `docs/ADD-AN-AREA.md` | the steps for the next area |
 
 ## Deploy
 

@@ -78,10 +78,10 @@ if (photos.length) {
   write('photos.json', JSON.stringify(Object.fromEntries(Object.entries(next).sort()), null, 1) + '\n')
 }
 
-// Mermaid diagrams become SVG, one light and one dark, with the archive's own copy of Mermaid.
+// Mermaid diagrams become SVG, one light and one dark, with the version of Mermaid that the archive uses.
 const missing = [...diagrams].filter(([h]) => !existsSync(join(out, `mermaid/${h}.dark.svg`)) || !existsSync(join(out, `mermaid/${h}.light.svg`)))
 if (missing.length) {
-  const lib = join(archive, '.claude/skills/visuals/vendor/mermaid.min.js')
+  const lib = resolve('node_modules/mermaid/dist/mermaid.min.js')
   const { chromium } = await import('playwright-core')
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN })
   const { mermaidTheme } = await import('./lib/figures.ts')
