@@ -16,6 +16,7 @@
 .cards{display:grid;gap:16px;margin-bottom:24px;align-items:start}
 .cards.areas{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.cards.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .cards .container{margin:0}
+.cards.areas{align-items:stretch}.areas .container{display:flex;flex-direction:column}.areas .container-body{flex:1}.areas .kv{display:grid;grid-template-columns:1.25fr 1.25fr .7fr}.areas .kv>div{padding:0 0 0 12px;min-width:0}.areas .kv>div:first-child{padding-left:0}
 .plain-list li{padding:4px 0}
 .depth-row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .chapter{background:var(--card);border:1px solid var(--line);border-radius:12px}
@@ -106,20 +107,27 @@ pre:focus-visible{outline-offset:-2px}
 
 /* Pictures */
 .fig{margin:22px 0;max-width:860px}
-.fig-frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.fig{container-type:inline-size}
+.fig-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
 .fig-frame img{display:block;width:100%;height:auto;cursor:zoom-in}
-.diagram .fig-frame{padding:16px}.diagram .fig-frame img{width:auto;max-width:100%;margin:0 auto}
+.diagram .fig-scroll{padding:16px}.diagram .fig-frame img{width:min(100%,var(--w));margin:0 auto}
+/* On a phone a drawing keeps the width at which its text can be read, and scrolls in its frame. The line below it is there only if something is hidden: its height is 0 if the drawing fits */
+.fig-hint{display:none}
+@container (max-width:700px){
+.fig-scroll{overflow-x:auto;overscroll-behavior-x:contain}.drawing .fig-frame img,.motion-stage{min-width:var(--need)}.diagram .fig-frame img{width:max(min(100%,var(--w)),var(--need))}
+.fig-hint{display:block;overflow:hidden;max-height:clamp(0px,calc((var(--need) - 100cqw)*999),27px);font-size:12.5px;line-height:26px;text-align:center;color:var(--text2);background:var(--shade);box-shadow:0 -1px var(--soft)}.diagram .fig-hint{max-height:clamp(0px,calc((var(--need) + 34px - 100cqw)*999),27px)}
+}
 .photo{max-width:min(720px,calc(58vh*var(--ar)))}
 [data-theme=light] .for-dark,[data-theme=dark] .for-light{display:none!important}
-.fig-open{position:absolute;right:8px;top:8px;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text-interactive-default);opacity:0}
+.fig-foot{display:flex;align-items:flex-start;gap:12px;margin-top:8px}
+.fig-open{flex:none;margin-left:auto;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text-interactive-default)}.fig-open:hover{background:var(--background-button-normal-hover)}
 .fig-open svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.fig-frame:hover .fig-open,.fig-open:focus-visible{opacity:1}@media (hover:none),(max-width:719px){.fig-open{opacity:1}}
-figcaption{margin-top:8px;font-size:14px;line-height:21px;color:var(--text2);max-width:72ch}
+figcaption{font-size:14px;line-height:21px;color:var(--text2);max-width:72ch}.motion figcaption{margin-top:8px}
+.motion .fig-frame{border-radius:12px 12px 0 0;border-bottom:0}
 .full{margin:auto;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);background:var(--card);border-radius:16px;overflow:hidden;padding:12px}
 .full[open]{display:flex;flex-direction:column;gap:10px}.full .button{align-self:flex-end;flex:none}
 .full-room{overflow:auto;touch-action:pan-x pan-y pinch-zoom}.full-room img{display:block;max-width:none;height:auto;min-width:860px}
 @media (min-width:1000px){.full-room img{width:min(1240px,calc(100vw - 60px))}}
-.motion-stage{border:1px solid var(--line);border-radius:12px 12px 0 0;border-bottom:0;background:var(--card);overflow:hidden}
 .motion-bar{display:flex;align-items:center;gap:8px 16px;padding:10px 14px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--shade);flex-wrap:wrap}
 .motion-buttons{display:flex;align-items:center;gap:4px}
 .motion-steps{display:flex;gap:4px;flex:1 1 300px}

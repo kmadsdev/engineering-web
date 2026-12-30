@@ -1,0 +1,42 @@
+Step 1. Version 1, no key
+   call, line dead after 0.1 s        no answer
+   same call again                    201 pay_199da675 paid
+   => the bank moved the money 2 time(s). One cake, paid twice.
+Step 2. Version 2, look in the book first
+   call, line dead after 0.1 s        no answer
+   same call again                    201 pay_aa3a457f paid (replayed)
+   => the bank moved the money 1 time(s). Repaired.
+   one of two calls at once           201 pay_b5c46c5f paid
+   one of two calls at once           201 pay_c29792d6 paid
+   same call later                    201 pay_b5c46c5f paid (replayed)
+   => the bank moved the money 2 time(s). Both looked before either had written.
+Step 3. Version 3, write first
+   one of two calls at once           201 pay_0f9d2d55 paid
+   one of two calls at once           409 still running, ask again
+   same call later                    201 pay_0f9d2d55 paid (replayed)
+   => the bank moved the money 1 time(s). The index let one through.
+   call, server killed after bank     no answer
+   same call at once                  409 still running, ask again
+   same call 0.7 s later              409 still running, ask again
+   => the bank moved the money 1 time(s). Right, but the shop never hears it.
+Step 4. Version 4, take over after 0.6 s
+   call, server killed before bank    no answer
+   same call at once                  409 still running, ask again
+   same call 0.7 s later              201 pay_cdb4f155 paid
+   => the bank moved the money 1 time(s). Right, and the shop knows.
+   call, server killed after bank     no answer
+   same call at once                  409 still running, ask again
+   same call 0.7 s later              201 pay_8a94efa4 paid
+   => the bank moved the money 1 time(s). Right, and the shop knows.
+Step 5. Break it: a bank without a memory
+   call, server killed after bank     no answer
+   same call at once                  409 still running, ask again
+   same call 0.7 s later              201 pay_5e00e4d5 paid
+   => the bank moved the money 2 time(s). Our book is perfect, and wrong.
+Step 6. Measure it: 100 payments, repeated until answered
+   answers lost   extra, version 1   extra, version 4   formula 100 x b / (1 - b)
+            0%                  0                  0                    0
+           10%                  8                  0                   11
+           20%                 18                  0                   25
+           30%                 50                  0                   43
+           40%                 70                  0                   67

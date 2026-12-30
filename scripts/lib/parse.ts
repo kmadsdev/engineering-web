@@ -197,7 +197,9 @@ export function parsePage(source: string, env: Env): ParsedPage {
     ;(section ? section.lines : level.intro).push(s)
   })
 
-  const quiz: { says: string; truth: string }[] = []
+  const everything = rawLevels.flatMap((l) => l.sections)
+  const named = everything.filter((s) => /People Get Wrong|Mistakes/i.test(s.head)).flatMap((s) => wrongIdeas(s.lines, true))
+  const quiz = (named.length ? named : everything.flatMap((s) => wrongIdeas(s.lines, false))).map(([says, truth]) => ({ says: md.renderInline(says), truth: md.renderInline(truth) }))
   const levels: Level[] = rawLevels.map((l, li) => {
     const info = topics.levels.find((t) => t.title === l.title)
     return {
@@ -211,10 +213,6 @@ export function parsePage(source: string, env: Env): ParsedPage {
         const body = s.lines.join('\n').replace(/^<!--[^\n]*-->\s*$/gm, (c) => (/^<!-- (no |deepen)/.test(c) || m ? '' : c)).trim()
         const row = m ? byCode.get(m[1]) : undefined
         const titleHtml = md.renderInline(m ? m[2] : s.head)
-        if (/People Get Wrong|Mistakes/i.test(s.head)) for (const r of s.lines) {
-          const cells = /^\|(.+)\|\s*$/.exec(r)?.[1].split(/(?<!\\)\|/).map((c) => c.trim())
-          if (cells?.length === 2 && !/^:?-+:?$/.test(cells[0]) && !/^What /.test(cells[0])) quiz.push({ says: md.renderInline(cells[0].replace(/\\\|/g, '|')), truth: md.renderInline(cells[1].replace(/\\\|/g, '|')) })
-        }
         return {
           id: m ? m[1].toLowerCase() : slugify(plain(titleHtml)), code: m?.[1] ?? null, title: plain(titleHtml), titleHtml,
           answers: row?.answers ?? '', group: row?.group ?? '', blocks: toBlocks(md, env, body), level: li,
@@ -228,6 +226,16 @@ export function parsePage(source: string, env: Env): ParsedPage {
     intro: md.render(introText), lead: firstSentences(plain(md.renderInline(introText.split('\n\n')[0].replace(/\[\[\d+\]\]\(#r\d+\)/g, '')))),
     ...parseNeeds(md, env, needsLine), levels, groups: topics.groups.map((g) => ({ ...g, topics: topics.rows.filter((r) => r.group === g.name) })), quiz: quiz.length >= 3 ? quiz : [],
   }
+}
+
+/** The table of wrong ideas and what's true instead: [idea, truth]. It has another heading on some pages, and sometimes a third column with a link. One page has a list instead. */
+function wrongIdeas(lines: string[], named: boolean): [string, string][] {
+  const rows = lines.map((l) => /^\|(.+)\|\s*$/.exec(l)?.[1].split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|')))
+  const head = rows.findIndex((r, i) => r && r.length <= 3 && (named || /^(What )?people (say|think|believe)/i.test(r[0])) && /^:?-+:?$/.test(rows[i + 1]?.[0] ?? ''))
+  if (head < 0) return named ? lines.flatMap((l): [string, string][] => { const m = /^- \*\*(.+?)\*\* (.+)$/.exec(l); return m ? [[m[1], m[2]]] : [] }) : []
+  const body = rows.slice(head + 2)
+  const end = body.findIndex((r) => !r)
+  return (end < 0 ? body : body.slice(0, end)).map((r) => [r![0], r![1]])
 }
 
 /** The start of a paragraph for the description of a page, cut at the end of a sentence. */

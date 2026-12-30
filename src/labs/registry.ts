@@ -27,6 +27,8 @@ const SA = 'subjects/system-design/core-trade-offs/synchronous-vs-asynchronous-c
 const IAM = 'subjects/cloud/accounts-access/cloud-iam-roles-policies'
 const DC = 'subjects/system-design/cache-operations/distributed-caches'
 const SG = 'subjects/cloud/cloud-networking/security-groups-network-acls'
+const ID = 'subjects/apis-backend/correctness-patterns/idempotency'
+const PO = 'subjects/apis-backend/http-methods/post'
 
 export const LABS: Lab[] = [
   {
@@ -77,6 +79,13 @@ export const LABS: Lab[] = [
     about: 'The same copies on few large nodes or on many small ones, and the database behind them.',
     topics: [{ path: DC, id: 'dl-28', title: 'Node Loss & Database Load' }, { path: DC, id: 'cl-08', title: 'Hash Slots' }],
     height: [540, 862], load: () => import('./node/Lab'),
+  },
+  {
+    id: 'lost-answer', area: 'apis-backend', title: 'Lose the answer',
+    task: 'Make Ben pay twice for one cake. Then make that impossible, whenever the line goes dead.',
+    about: 'One order by phone, seven moments at which it can break, and two books that don’t say the same.',
+    topics: [{ path: ID, id: 'cr-23', title: 'Crash Points' }, { path: ID, id: 'co-05', title: 'Ambiguous Timeouts' }, { path: PO, id: 'sm-12', title: 'Lost Answer Timeline' }],
+    height: [635, 1305], load: () => import('./lost-answer/Lab'),
   },
   {
     id: 'policy', area: 'cloud', title: 'Test a policy',

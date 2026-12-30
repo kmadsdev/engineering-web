@@ -66,3 +66,10 @@ export const svgSize = (svg: string): [number, number] => {
   const v = m ? m[1].trim().split(/[\s,]+/).map(Number) : [0, 0, 860, 480]
   return [Math.ceil(v[2]), Math.ceil(v[3])]
 }
+
+/** The smallest width at which every text of a drawing is still 10 px high. A phone doesn't show it smaller, it scrolls. */
+export function readableWidth(svg: string): number {
+  const sizes = [...svg.matchAll(/font-size[=:]\s*"?([\d.]+)/g)].map((m) => Number(m[1]))
+  const [w] = svgSize(svg)
+  return sizes.length ? Math.min(w, Math.ceil((w * 10) / Math.min(...sizes))) : 0
+}

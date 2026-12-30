@@ -22,6 +22,12 @@ export const AREAS: readonly AreaText[] = [
     description: 'System design from a scene in real life down to the bytes: estimates, trade-offs, caches and complete designs, with labs you can play with.',
   },
   {
+    slug: 'apis-backend', code: 'ENG-14', name: 'Backend & APIs', hero: 'lost-answer',
+    big: 'Build an API that charges once, says what went wrong, and still works for last year’s app.',
+    line: 'How programs talk to each other: requests, answers, errors, money, and changes that break nobody.',
+    description: 'Backend and APIs from a scene in real life down to the bytes: HTTP, contracts, payments that count once, limits and webhooks, with labs you can play with.',
+  },
+  {
     slug: 'cloud', code: 'NW-13', name: 'Cloud', hero: 'zones',
     big: 'Know what you rent, what it costs, and what still works when a building goes dark.',
     line: 'What is behind a rented server: buildings, private networks, permissions and the bill.',

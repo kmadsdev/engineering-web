@@ -71,3 +71,11 @@ Each one: what was decided, why, and what was rejected.
 ## More areas
 
 45. **All texts of an area stand in `src/areas.ts`**, in the order of the menus: name, first sentence, line, description and the lab at the top. The start page, the page titles, the About page and the browser test read the list. Before, a new area meant changes in seven files. The title of the start page names no area any more, because a title with ten names can't be read. Rejected: one file per area, because the order would need a place of its own.
+46. **"Lose the answer" is the lab at the top of Backend & APIs.** A phone call that breaks off needs no word of computer science, and one click shows the harm. In the lab Ben's bakery takes the money itself: the page's shop, payment company and bank are three, and two books are enough to show why both must know the word. The five breaks A to E are those of the page's `crash_lab.py`, and a test compares all ten rows.
+47. **"Check yourself" finds its table by the head row** ("People say", "People think"), with two or three columns, or a list of bold sentences. Before, four finished pages of Backend & APIs and Bounded Contexts had no questions, and on some pages the head row was one of them.
+
+## Drawings on a phone
+
+48. **Below 700 px a drawing keeps the width at which its smallest text is 10 px high, and scrolls inside its frame.** The build reads the smallest text of each file, so most drawings are 662 px wide instead of 860, and half of one is visible at once. A line below says "Swipe sideways to see the rest", and only if something is hidden. Rejected: turning the drawing by 90 degrees, because everybody has to turn the phone back for the text; and a second drawing for phones, because there are more than 800 of them.
+49. **The button for the full size stands below the picture, next to the caption, on every width.** On the picture it always covered something.
+50. **On a phone the slow motion scrolls to the part that the step shows.** The player looks at which groups appear in a step. With reduced motion it shows the end of each step. Before, it showed the last picture at every step, because the drawings turn their own animation off.

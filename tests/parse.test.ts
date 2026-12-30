@@ -92,6 +92,13 @@ describe('the dialect of the archive', () => {
   it('has no dead link to an area that is not on the site', () => { expect(html(p)).toContain('class="offsite" title="not on the site yet">Fire'); expect(html(p)).toContain('<a href="/x/mi-02">Milk</a>') })
   it('renders Markdown inside a box with an answer', () => expect(html(p)).toMatch(/<summary>Answer<\/summary>[\s\S]*<strong>Yes<\/strong>[\s\S]*\$ boil[\s\S]*<\/details>/))
   it('makes questions from the table of mistakes', () => expect(p.quiz).toEqual([{ says: '&quot;One&quot;', truth: 'first | second' }, { says: '&quot;Two&quot;', truth: 'two' }, { says: '&quot;Three&quot;', truth: 'three' }]))
+  it('reads the table with three columns, under another heading, and as a list', () => {
+    const quiz = (body: string) => parsePage(PAGE.slice(0, PAGE.indexOf('<!-- /topics -->') + 16) + '\n\n# Reference\n' + body, env).quiz.map((q) => [q.says, q.truth])
+    const three = [['A', 'a'], ['B', 'b'], ['C', 'c']]
+    expect(quiz('## `RF-01` Common Mistakes\n| People think | In truth | Where |\n|---|---|---|\n| A | a | x |\n| B | b | y |\n| C | c | z |\n\n| Other | table |\n|---|---|\n| D | d |')).toEqual(three)
+    expect(quiz('## `RF-01` Common Misconceptions\n| People say | In fact |\n|---|---|\n| A | a |\n| B | b |\n| C | c |')).toEqual(three)
+    expect(quiz('## `RF-01` What People Get Wrong\n- **A** a\n- **B** b\n- **C** c')).toEqual(three)
+  })
 })
 describe('small helpers', () => {
   it('reads the steps of a slow motion', () => {

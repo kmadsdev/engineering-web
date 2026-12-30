@@ -3,7 +3,7 @@ export interface LinkRef { title: string; href: string | null }
 export interface MotionStep { at: number; time: string; text: string }
 export interface TopicRow { code: string; title: string; answers: string; written: boolean }
 export interface Group { name: string; sub: string; topics?: TopicRow[] }
-export interface Motion { t: 'motion'; src: string; w: number; h: number; seconds: number; steps: MotionStep[]; title: string; caption: string }
+export interface Motion { t: 'motion'; src: string; w: number; h: number; need: number; seconds: number; steps: MotionStep[]; title: string; caption: string }
 export type Block = { t: 'html'; html: string } | Motion
 export interface Section { id: string; code: string | null; title: string; titleHtml: string; answers: string; group: string; level: number; blocks: Block[] }
 export interface Level { id: string; title: string; tab: string; number: number | null; audience: string; minutes: number | null; intro: Block[]; sections: Section[] }
@@ -32,3 +32,5 @@ export interface LabPage extends Base { kind: 'lab'; area: string; lab: string }
 export interface AboutPage extends Base { kind: 'about'; photos: { title: string; author: string; licence: string; licenceUrl: string; page: string; changes: string; subject: string; href: string }[] }
 export interface MissingPage extends Base { kind: 'missing' }
 export type PageData = SubjectPage | OverviewPage | HomePage | LabsPage | LabPage | AboutPage | MissingPage
+/** Below a drawing that's wider than its frame. */
+export const SWIPE = 'Swipe sideways to see the rest'

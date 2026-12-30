@@ -7,7 +7,7 @@ import { mermaidBlocks, mermaidHash } from './lib/parse.ts'
 
 const archive = resolve(process.env.ARCHIVE_DIR ?? '../../..')
 const out = resolve('content')
-const PROGRAMS = new Set(['.py', '.sql', '.sh', '.txt', '.c', '.csv', '.json', '.js', '.ts', '.html', '.conf', '.yaml', '.tsv', '.svg', '.lua', '.go', '.java', '.md'])
+const PROGRAMS = new Set(['.py', '.sql', '.sh', '.txt', '.c', '.csv', '.json', '.js', '.mjs', '.ts', '.html', '.conf', '.yaml', '.tsv', '.svg', '.lua', '.go', '.java', '.md'])
 const PHOTOS = new Set(['.jpg', '.jpeg', '.png'])
 const PHOTO_WIDTHS = [720, 1152]
 

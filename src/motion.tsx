@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Motion } from './types'
+import { SWIPE, type Motion } from './types'
 import { Icon } from './ui'
 
 const SPEEDS = [0.5, 1, 2]
@@ -9,6 +9,9 @@ const load = (src: string) => { if (!files.has(src)) files.set(src, fetch(src).t
 /** A slow motion of the archive with a player. The drawing moves with its own CSS, and the player sets its clock. */
 export function MotionPlayer({ motion }: { motion: Motion }) {
   const stage = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
+  /** Where in the drawing each step happens, from 0 at the left to 1 at the right. */
+  const places = useRef<(number | null)[]>([])
   const anims = useRef<Animation[]>([])
   const time = useRef(0)
   const holdAt = useRef<number | null>(null)
@@ -41,11 +44,14 @@ export function MotionPlayer({ motion }: { motion: Motion }) {
       const svg = await load(`${motion.src}${dark ? '.dark' : ''}.svg`).catch(() => '')
       if (!alive || !svg) return
       const root = stage.current!.shadowRoot ?? stage.current!.attachShadow({ mode: 'open' })
+      // For readers who want no motion the drawing turns its animations off and shows only its end. The player needs them: it stands still at the end of a step
+      const steady = svg.replace(/@media \(prefers-reduced-motion:reduce\)\{[^}]*\}\}/, '')
       // The names of the steps repeat in every file, so each drawing lives in its own root
-      root.innerHTML = '<style>svg{display:block;width:100%;height:auto}svg>rect:first-of-type{stroke:none;fill:none}</style>' + svg
+      root.innerHTML = '<style>svg{display:block;width:100%;height:auto}svg>rect:first-of-type{stroke:none;fill:none}</style>' + steady
       anims.current = root.getAnimations ? root.getAnimations() : []
       if (!anims.current.length) anims.current = stage.current!.getAnimations({ subtree: true })
       for (const a of anims.current) a.pause()
+        places.current = wherePerStep(root, steps, (t) => { for (const a of anims.current) a.currentTime = t * 1000 })
       seek(time.current || Math.min(0.9, endOf(0) - 0.1))
       setReady(true)
     }
@@ -55,6 +61,13 @@ export function MotionPlayer({ motion }: { motion: Motion }) {
     return () => { alive = false; watch.disconnect() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [near, motion.src])
+
+  // On a phone the drawing is wider than its frame. The frame goes to where the step happens.
+  useEffect(() => {
+    const box = scroller.current!, x = places.current[step]
+    if (x == null || box.scrollWidth <= box.clientWidth + 1) return
+    box.scrollTo({ left: x * box.scrollWidth - box.clientWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [step, ready])
 
   // One clock for all parts of the drawing: it's advanced by hand, so that every part shows the same moment
   useEffect(() => {
@@ -88,8 +101,8 @@ export function MotionPlayer({ motion }: { motion: Motion }) {
   }
   const s = steps[step]
   return (
-    <figure className="fig motion">
-      <div className="motion-stage" ref={stage} role="img" aria-label={motion.title} style={{ aspectRatio: `${motion.w} / ${motion.h}` }} />
+    <figure className="fig motion" style={{ '--need': `${motion.need}px` } as React.CSSProperties}>
+      <div className="fig-frame"><div className="fig-scroll" ref={scroller}><div className="motion-stage" ref={stage} role="img" aria-label={motion.title} style={{ aspectRatio: `${motion.w} / ${motion.h}` }} /></div><p className="fig-hint" aria-hidden="true">{SWIPE}</p></div>
       <div className="motion-bar">
         <div className="motion-buttons">
           <button type="button" className="round" aria-label="One step back" onClick={() => go(step - 1)} disabled={!ready || step === 0}><Icon name="prev" /></button>
@@ -105,4 +118,19 @@ export function MotionPlayer({ motion }: { motion: Motion }) {
       {motion.caption && <figcaption dangerouslySetInnerHTML={{ __html: motion.caption }} />}
     </figure>
   )
+}
+
+/** For each step the middle of the parts that appear in it. The parts of a drawing are groups that fade in and out. */
+function wherePerStep(root: ShadowRoot, steps: Motion['steps'], seek: (t: number) => void): (number | null)[] {
+  const all = root.querySelector('svg')!.getBoundingClientRect()
+  const parts = [...root.querySelectorAll<SVGGElement>('.an')].filter((g) => !/\d+ \/ \d+/.test(g.textContent!))
+  let before = new Set<SVGGElement>()
+  return steps.map((s) => {
+    seek(s.at + 1)
+    const now = new Set(parts.filter((g) => Number(getComputedStyle(g).opacity) > 0.5))
+    const fresh = [...now].filter((g) => !before.has(g)).map((g) => g.getBoundingClientRect()).filter((r) => r.width)
+    before = now
+    if (!fresh.length || !all.width) return null
+    return ((Math.min(...fresh.map((r) => r.left)) + Math.max(...fresh.map((r) => r.right))) / 2 - all.left) / all.width
+  })
 }

@@ -5,6 +5,7 @@ import { AREAS } from '../src/areas'
 import { LABS } from '../src/labs/registry'
 import { estimate, PRACA, RANGE, tornado, transfer } from '../src/labs/estimator/model'
 import { FIRST, human, LADDER, request, show, showHuman } from '../src/labs/latency/model'
+import { doubles, MOMENTS, outcome, PRICE } from '../src/labs/lost-answer/model'
 import { allOrders, play, START, wrong, type Who } from '../src/labs/race/model'
 import { lowestHit, queueChance, run as shop, TRIPS } from '../src/labs/request-path/model'
 import { border, catchUp, run as mail } from '../src/labs/slow-mail/model'
@@ -225,5 +226,31 @@ describe('packet', () => {
 describe('the areas', () => {
   it('each have a lab of their own at the top of their overview', () => {
     for (const a of AREAS) expect(LABS.find((l) => l.id === a.hero)?.area, a.name).toBe(a.slug)
+  })
+})
+
+describe('lose the answer', () => {
+  const text = page('apis-backend/correctness-patterns/idempotency')
+  const has = { nothing: 'none', started: 'started, attempt 1', done: 'done, attempt 1' }
+  it('has the ten rows of crash_lab.py', () => {
+    const [knows, not] = text.split('-- the bank does not recognize a repeated reference')
+    for (const [part, bank] of [[knows.slice(knows.lastIndexOf('-- the bank recognizes')), true], [not, false]] as const) for (const id of ['A', 'B', 'C', 'D', 'E'] as const) {
+      const row = new RegExp(`^${id} .*$`, 'm').exec(part)![0]
+      const o = outcome(id, { word: true, bank })
+      expect(row).toContain(has[o.book])
+      expect(row).toContain({ paid: '201 paid  ', repeated: '201 paid (replayed)  ', 'call later': '409 still running  ' }[o.atOnce])
+      expect(row).toMatch(o.later === 'paid' ? /201 paid +\d$/ : /201 paid \(replayed\) +\d$/)
+      expect(row.at(-1)).toBe(String(o.paid))
+    }
+  })
+  it('says like CO-05 where the money has moved, and pays the price of the page', () => {
+    expect(['way', 'B', 'D', 'back'].map((m) => outcome(m as 'B', { word: false, bank: false }).paidFirst)).toEqual([0, 0, 1, 1])
+    expect(text).toContain('| The request never arrived | no |')
+    expect(text).toContain('| The server died after the bank paid | yes |')
+    expect(text).toContain(`Pay ${PRICE.toFixed(2)}, word "mia-1"`)
+  })
+  it('is only safe at every moment when both books know the word', () => {
+    expect([{ word: false, bank: false }, { word: true, bank: false }, { word: true, bank: true }].map(doubles)).toEqual([4, 2, 0])
+    expect(MOMENTS).toHaveLength(7)
   })
 })

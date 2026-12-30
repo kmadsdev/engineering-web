@@ -8,8 +8,8 @@ export function enhance(e: MouseEvent) {
     setTimeout(() => { copy.textContent = 'Copy' }, 1600)
     return
   }
-  const frame = el.closest('.fig-frame')
-  if (!frame || !(el.closest('.fig-open') || el.tagName === 'IMG')) return
+  const frame = el.closest('.fig')
+  if (!frame || !(el.closest('.fig-open') || (el.tagName === 'IMG' && el.closest('.fig-frame')))) return
   const button = frame.querySelector<HTMLButtonElement>('.fig-open')!
   const img = [...frame.querySelectorAll('img')].find((i) => getComputedStyle(i).display !== 'none')!
   const photo = button.dataset.kind === 'photo'

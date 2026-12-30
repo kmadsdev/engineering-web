@@ -1,4 +1,328 @@
 {
+ "apis-backend/binary-contracts/field-numbers-the-wire-format/figures/numbered-form.jpg": {
+  "from": "658c0755608c885f",
+  "w": 1200,
+  "h": 747,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/binary-contracts/field-numbers-the-wire-format/figures/telegram.jpg": {
+  "from": "97df11300b8a29b4",
+  "w": 1186,
+  "h": 752,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/contract-design/backward-compatibility/figures/cheater-plug.jpg": {
+  "from": "82967af0c4475adf",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/contract-design/backward-compatibility/figures/menu-board.jpg": {
+  "from": "324f1aa411a69d5d",
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "apis-backend/contract-design/pagination/figures/bookmarks.jpg": {
+  "from": "6e27762b32c1eae0",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/contract-design/pagination/figures/village-board.jpg": {
+  "from": "f0d863db8750b4bc",
+  "w": 1000,
+  "h": 666,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "apis-backend/contract-design/resource-modeling-naming/figures/letterboxes.jpg": {
+  "from": "01446e6e4f459a2b",
+  "w": 1200,
+  "h": 616,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/contract-design/resource-modeling-naming/figures/panther.jpg": {
+  "from": "6cc3e75112042012",
+  "w": 1040,
+  "h": 687,
+  "widths": [
+   720,
+   1040
+  ]
+ },
+ "apis-backend/correctness-patterns/double-entry-ledgers/figures/cash-boxes.jpg": {
+  "from": "59c7567915fd1fff",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/correctness-patterns/double-entry-ledgers/figures/merchant-ledger.jpg": {
+  "from": "7657fd2b6dec3f44",
+  "w": 1000,
+  "h": 1500,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "apis-backend/correctness-patterns/idempotency/figures/birthday-cake.jpg": {
+  "from": "9e55915d2e9d43c5",
+  "w": 1200,
+  "h": 814,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/correctness-patterns/money-precision/figures/calculator.jpg": {
+  "from": "a9ccccb5f1a29cf9",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/correctness-patterns/money-precision/figures/cash-box.jpg": {
+  "from": "59c7567915fd1fff",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-messages/cookies/figures/fair-at-night.jpg": {
+  "from": "e913bdf191c95f1a",
+  "w": 1200,
+  "h": 600,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-messages/cookies/figures/wristband.jpg": {
+  "from": "c0b416fd44669702",
+  "w": 1200,
+  "h": 903,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-messages/headers/figures/bag-tag.jpg": {
+  "from": "a6103864e825610f",
+  "w": 1200,
+  "h": 158,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-messages/headers/figures/zeppelin-letter.jpg": {
+  "from": "f7b6019a716d0207",
+  "w": 1200,
+  "h": 969,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-messages/http-caching/figures/hut.jpg": {
+  "from": "ff5856121092a24a",
+  "w": 1200,
+  "h": 791,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-messages/http-caching/figures/servers.jpg": {
+  "from": "b3da3574606819dc",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-methods/get/figures/auction-room.jpg": {
+  "from": "75ba97b4a005b048",
+  "w": 1200,
+  "h": 963,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-methods/get/figures/guest-book.jpg": {
+  "from": "0b6fbd22dd821ef1",
+  "w": 1200,
+  "h": 828,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-methods/post/figures/envelope-1928.jpg": {
+  "from": "74af3196a177cc2d",
+  "w": 1200,
+  "h": 903,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-methods/post/figures/photo-lab.jpg": {
+  "from": "c69bc7f92ea1a26f",
+  "w": 1200,
+  "h": 835,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-status-codes/4xx-client-errors/figures/dead-letter-office.jpg": {
+  "from": "fa2a5dfac655b7e1",
+  "w": 1200,
+  "h": 963,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/http-status-codes/4xx-client-errors/figures/post-office-boxes.jpg": {
+  "from": "e53c4c0abd4fdfb5",
+  "w": 1000,
+  "h": 714,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "apis-backend/http-status-codes/5xx-server-errors/figures/switchboard.jpg": {
+  "from": "f65fc3a4c25bde47",
+  "w": 1024,
+  "h": 798,
+  "widths": [
+   720,
+   1024
+  ]
+ },
+ "apis-backend/http-status-codes/5xx-server-errors/figures/telephone-booth.jpg": {
+  "from": "60f04cdbac0511c1",
+  "w": 1000,
+  "h": 670,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "apis-backend/push-streaming-styles/webhooks/figures/harbor-office.jpg": {
+  "from": "0a147867f662904a",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/push-streaming-styles/webhooks/figures/switchboard.jpg": {
+  "from": "053a20a7442786ec",
+  "w": 1200,
+  "h": 675,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/rate-limiting/token-bucket/figures/carousel.jpg": {
+  "from": "5e0ecf2b60c0274e",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/rate-limiting/token-bucket/figures/crystal.jpg": {
+  "from": "b609662a56457c78",
+  "w": 1200,
+  "h": 907,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/request-handling/orms-query-builders-raw-sql/figures/keysort.jpg": {
+  "from": "9d78620173ae50c7",
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   720,
+   1024
+  ]
+ },
+ "apis-backend/request-handling/orms-query-builders-raw-sql/figures/vault.jpg": {
+  "from": "3313bbd92ed0567c",
+  "w": 1200,
+  "h": 903,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/request-response-styles/grpc/figures/prague-heads.jpg": {
+  "from": "39db406370da1b65",
+  "w": 1011,
+  "h": 752,
+  "widths": [
+   720,
+   1011
+  ]
+ },
+ "apis-backend/request-response-styles/grpc/figures/tube-station.jpg": {
+  "from": "80286b5c97ed75ab",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "apis-backend/request-response-styles/rest/figures/archive-shelves.jpg": {
+  "from": "27c49b03810661dc",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "cloud/accounts-access/cloud-iam-roles-policies/figures/nursing-badge.jpg": {
   "from": "fb8450bdda2de4c7",
   "w": 1200,

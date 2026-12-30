@@ -3,8 +3,9 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { basename, extname, join, posix } from 'node:path'
 import type { AreaRef, GroupRef, OverviewPage, PageData, Program, SubjectPage, SubjectRef } from '../../src/types.ts'
 import { AREAS } from '../../src/areas.ts'
-import { darkSvg, svgSize } from './figures.ts'
+import { darkSvg, readableWidth, svgSize } from './figures.ts'
 import { makeHighlighter } from './highlight.ts'
+import { SWIPE } from '../../src/types.ts'
 import { esc, mermaidHash, motionSteps, parseIndex, parsePage, parseStart, type Env } from './parse.ts'
 
 const C = 'content'
@@ -96,9 +97,9 @@ export async function loadContent() {
         if (starts) {
           const steps = motionSteps(svg, starts)
           if (steps.length !== starts.length) problems.push(`${dir}: ${name}.svg has ${starts.length} steps, but texts for ${steps.length}`)
-          return { t: 'motion', src: `${url}/figures/${name}`, w, h, seconds: Number(/data-seconds="([^"]+)"/.exec(svg)?.[1]), steps, title: alt, caption }
+          return { t: 'motion', src: `${url}/figures/${name}`, w, h, need: readableWidth(svg), seconds: Number(/data-seconds="([^"]+)"/.exec(svg)?.[1]), steps, title: alt, caption }
         }
-        return figure(drawing(`${url}/figures/${name}`, w, h, alt), caption, `${url}/figures/${name}`, 'drawing')
+        return figure(drawing(`${url}/figures/${name}`, w, h, alt), caption, `${url}/figures/${name}`, 'drawing', need(svg))
       },
       diagram(source, caption) {
         const h = mermaidHash(source)
@@ -106,7 +107,7 @@ export async function loadContent() {
         const light = read(`mermaid/${h}.light.svg`)
         files.push({ path: `diagrams/${h}.svg`, data: light }, { path: `diagrams/${h}.dark.svg`, data: read(`mermaid/${h}.dark.svg`) })
         const [w, hh] = svgSize(light)
-        return figure(drawing(`${BASE}/diagrams/${h}`, w, hh, diagramText(source)), caption, `${BASE}/diagrams/${h}`, 'diagram')
+        return figure(drawing(`${BASE}/diagrams/${h}`, w, hh, diagramText(source)), caption, `${BASE}/diagrams/${h}`, 'diagram', need(light))
       },
       code: (source, lang) => codeBlock(highlight(source, lang), lang),
     }
@@ -155,10 +156,12 @@ function aboutProgram(text: string): string {
   const s = (m?.[1] ?? '').replace(/\s+/g, ' ').trim()
   return s.split(/(?<=[.:]) Run:|(?<=\.)\s/)[0].slice(0, 160)
 }
+const HINT = `<p class="fig-hint" aria-hidden="true">${SWIPE}</p>`
 const drawing = (src: string, w: number, h: number, alt: string) =>
   ['light', 'dark'].map((m) => `<img class="for-${m}" src="${src}${m === 'dark' ? '.dark' : ''}.svg" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(alt)}">`).join('')
+const need = (svg: string) => ` style="--w:${svgSize(svg)[0]}px;--need:${readableWidth(svg)}px"`
 const figure = (inner: string, caption: string, full: string, kind: string, style = '') =>
-  `<figure class="fig ${kind}"${style}><div class="fig-frame">${inner}<button type="button" class="fig-open" data-full="${full}" data-kind="${kind}" aria-label="Open this picture in full size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5"/></svg></button></div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>\n`
+  `<figure class="fig ${kind}"${style}><div class="fig-frame"><div class="fig-scroll">${inner}</div>${kind === 'photo' ? '' : HINT}</div><div class="fig-foot">${caption ? `<figcaption>${caption}</figcaption>` : ''}<button type="button" class="fig-open" data-full="${full}" data-kind="${kind}" aria-label="Open this picture in full size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5"/></svg></button></div></figure>\n`
 const codeBlock = (html: string, lang: string) =>
   `<div class="code"><div class="code-head"><span>${!lang || lang === 'text' ? 'text' : esc(lang)}</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>${html}</code></pre></div>\n`
 

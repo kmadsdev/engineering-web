@@ -172,6 +172,7 @@ const tests: Record<string, () => Promise<void>> = {
     ok(Math.abs((await time()) - a) < 5, 'the drawing starts again when the colors change')
     const calm = await open(`${CA}#rr-10`, { calm: true })
     await calm.locator('#rr-10 .motion').getByRole('button', { name: 'Step 5' }).click()
+    ok(/^5 \/ 8/.test(await calm.locator('#rr-10 .motion-stage').evaluate((e) => [...e.shadowRoot!.querySelectorAll('.an')].filter((g) => Number(getComputedStyle(g).opacity) > 0.5).map((g) => g.textContent!).find((t) => /^\d+ \/ \d+/.test(t)) ?? '')), 'without motion the drawing doesn’t show the step')
     ok(await calm.locator('#rr-10 .motion').getByRole('button', { name: 'Play' }).count(), 'a step moves although the reader wants no motion')
     await calm.close(); await page.close()
   },
@@ -184,6 +185,32 @@ const tests: Record<string, () => Promise<void>> = {
     await page.locator('dialog.full').waitFor({ state: 'detached' })
     await page.locator('#id-01 .photo img').scrollIntoViewIfNeeded()
     await page.close()
+    // On a phone every text of a drawing is about 10 px high, what is hidden is announced, and no button lies on a picture
+    for (const path of [CA, '/subjects/apis-backend/rate-limiting/token-bucket']) for (const w of [390, 1024, 1440]) {
+      const p = await open(path, { w, calm: true })
+      for (const t of await p.locator('[role=tab]').all()) {
+        await t.click()
+        for (const x of await p.evaluate((phone) => [...document.querySelectorAll<HTMLElement>('.fig')].filter((f) => f.checkVisibility()).flatMap((f) => {
+          const out: string[] = [], box = f.querySelector<HTMLElement>('.fig-scroll')!, name = f.innerText.slice(0, 40)
+          const pic = [...f.querySelectorAll<HTMLElement>('img, .motion-stage')].find((i) => i.checkVisibility())!, need = parseFloat(f.style.getPropertyValue('--need'))
+          if (phone && need && pic.getBoundingClientRect().width < need - 1) out.push(`${name}: ${pic.getBoundingClientRect().width} px wide, its text needs ${need}`)
+          const hidden = box.scrollWidth > box.clientWidth + 1, hint = f.querySelector<HTMLElement>('.fig-hint')
+          if (hidden !== !!(hint?.checkVisibility() && hint.getBoundingClientRect().height > 20)) out.push(`${name}: the hint is wrong, hidden: ${hidden}`)
+          const a = f.querySelector('.fig-open')?.getBoundingClientRect(), b = f.querySelector('.fig-frame')!.getBoundingClientRect()
+          if (a && a.top < b.bottom) out.push(`${name}: the button lies on the picture`)
+          return out
+        }), w < 700)) problems.push(`${path} ${w}: ${x}`)
+        checks++
+      }
+      await p.close()
+    }
+    // The frame of a slow motion goes to where the step happens
+    const m = await open('/subjects/apis-backend/http-methods/post#sm-12', { w: 390, calm: true })
+    const left = () => m.locator('#sm-12 .fig-scroll').evaluate((e) => e.scrollLeft)
+    const seen = new Set<number>()
+    for (const b of await m.locator('#sm-12 .motion-steps button').all()) { await b.click(); await m.waitForTimeout(60); seen.add(Math.round(await left())) }
+    ok(seen.size > 1, 'a slow motion on a phone doesn’t follow its steps')
+    await m.close()
   },
   async quiz() {
     const page = await open(`${CA}#check`)
@@ -251,6 +278,14 @@ const tests: Record<string, () => Promise<void>> = {
       ok(/17,500\/s/.test(await p.locator('.lab-facts').innerText()), 'node: one of six is not 17,500 loads')
       await slide(p, 'Nodes', 9)
       ok(await solved(p), `node ${w}: nine nodes are not the answer`)
+      await p.close()
+      p = await at('lost-answer')
+      await press(p, 'The bank has paid', 'He calls again')
+      ok(/Paid twice: 259\.80/.test(await p.locator('.two-books').innerText()), 'lose the answer: a repeat without a word is not paid twice')
+      await press(p, 'His order and the word “mia-1”', 'Break all seven moments')
+      ok(/2 of 7/.test(await p.locator('.every').innerText()) && !(await p.locator('.lab-result').count()), 'lose the answer: solved although the bank doesn’t know the word')
+      await press(p, 'The bakery and the bank', 'Break all seven moments')
+      ok(await solved(p), `lose the answer ${w}: two books don’t solve it`)
       await p.close()
       p = await at('policy')
       await p.getByRole('switch', { name: /AWSRevokeOlderSessions/ }).click()
