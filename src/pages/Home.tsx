@@ -16,7 +16,7 @@ export function Home() {
         {AREAS.map((a) => {
           const all = subjectsOf(a), ready = all.filter((s) => s.depth === 'deep')
           return (
-            <Container key={a.slug} title={<a href={url(`subjects/${a.slug}`)}>{a.name}</a>} note={areaText(a.slug).line} footer={<a className="button" href={url(`subjects/${a.slug}`)}>Open {a.name}</a>}>
+            <Container key={a.slug} title={<><a href={url(`subjects/${a.slug}`)}>{a.name}</a>{areaText(a.slug).fresh && <> <span className="badge">New</span></>}</>} note={areaText(a.slug).line} footer={<a className="button" href={url(`subjects/${a.slug}`)}>Open {a.name}</a>}>
               <dl className="kv"><div><dt>Learning paths</dt><dd className="big">{ready.length}</dd></div><div><dt>Subjects in all</dt><dd className="big">{all.length}</dd></div><div><dt>Labs</dt><dd className="big">{LABS.filter((l) => l.area === a.slug).length}</dd></div></dl>
               <h3 className="mini">Finished pages</h3>
               <ul className="plain-list">{ready.slice(0, 6).map((s) => <li key={s.path}><a href={url(`subjects/${a.slug}/${s.path}`)}>{s.title}</a> <span className="note">{s.minutes} min</span></li>)}</ul>

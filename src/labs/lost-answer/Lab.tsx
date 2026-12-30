@@ -63,7 +63,7 @@ export default function LostAnswer({ onSolved }: LabProps) {
       <div className="every">
         <button type="button" className="button primary" onClick={tryAll}>Break all seven moments</button>
         {all ? <><ul>{MOMENTS.map((m) => { const k = outcome(m.id, r).paid; return <li key={m.id} className={k > 1 ? 'bad' : 'ok'}><Icon name={k > 1 ? 'cross' : 'check'} /><span>{m.short}</span><b>{times(k)}</b></li> })}</ul>
-          <p className="note" role="status">{doubles(r) ? `Ben calls again each time. ${doubles(r)} of 7 moments make him pay twice.` : 'Ben calls again each time, and no moment makes him pay twice.'}{!doubles(r) && !twice && ' Now take the word away and see what happens.'}</p></>
+          <p className="note" role="status">{doubles(r) ? `Ben calls again each time. ${doubles(r)} of 7 moments make him pay twice. ${r.word ? 'Choose one of them above and let Ben call again, to see why.' : 'Now change what Ben says.'}` : 'Ben calls again each time, and no moment makes him pay twice.'}{!doubles(r) && !twice && ' Now take the word away and see what happens.'}</p></>
           : <span className="note">Ben calls again after each of them, with the rules above.</span>}
       </div>
     </div>

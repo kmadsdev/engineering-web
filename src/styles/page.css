@@ -16,7 +16,8 @@
 .cards{display:grid;gap:16px;margin-bottom:24px;align-items:start}
 .cards.areas{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.cards.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .cards .container{margin:0}
-.cards.areas{align-items:stretch}.areas .container{display:flex;flex-direction:column}.areas .container-body{flex:1}.areas .kv{display:grid;grid-template-columns:1.25fr 1.25fr .7fr}.areas .kv>div{padding:0 0 0 12px;min-width:0}.areas .kv>div:first-child{padding-left:0}
+/* The three parts of every card share their rows, so the numbers stand on one line whatever the length of a description */
+.cards.areas{align-items:stretch}.areas .container{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.areas .kv{display:grid;grid-template-columns:1.25fr 1.25fr .7fr}.areas .kv>div{padding:0 0 0 12px;min-width:0}.areas .kv>div:first-child{padding-left:0}
 /* Ten areas have to fit on a phone: the lists of finished pages are on the overviews */
 @media (max-width:719px){.areas .mini,.areas .plain-list{display:none}}
 .plain-list li{padding:4px 0}

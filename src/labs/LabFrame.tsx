@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { url } from '../site'
 import { finishLab, useSaved } from '../store'
-import { Guard, Icon, Status } from '../ui'
+import { Guard, Icon, Solved } from '../ui'
 import type { Lab, LabProps } from './registry'
 
 /** A heading inside a lab. It looks the same everywhere, and tells a screen reader that it's one level below the lab's title. */
@@ -36,7 +36,7 @@ export function LabFrame({ lab, level = 2, here, bare }: { lab: Lab; level?: 1 |
           <p className="task">{lab.task}</p>
           {bare && <p className="note">{lab.about}</p>}
         </div>
-        <div className="actions">{done ? <Status kind="ok">Done</Status> : <Status kind="off">Not done yet</Status>}{!bare && <a className="button" href={url(`subjects/${lab.area}/labs/${lab.id}`)}>Open on its own page</a>}</div>
+        <div className="actions"><Solved done={done} />{!bare && <a className="button" href={url(`subjects/${lab.area}/labs/${lab.id}`)}>Open on its own page</a>}</div>
       </header>
       <div className="container-body lab-body" ref={box} style={{ '--lab-wide': `${lab.height[0]}px`, '--lab-phone': `${lab.height[1]}px` } as React.CSSProperties} data-ready={Body ? '' : undefined}>
         {Body ? <Guard part="lab" name="This lab"><LabLevel.Provider value={level + 1}><Body onSolved={onSolved} /></LabLevel.Provider></Guard> : <p className="lab-wait">{failed ? "The lab didn't load. Check your connection and reload the page." : 'The lab is loading.'}<noscript> It needs JavaScript.</noscript></p>}

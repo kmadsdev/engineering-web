@@ -10,7 +10,7 @@ const PATHS: Record<string, string> = {
   link: 'M6.5 9.5 9.5 6.5M7 4l1.5-1.5a3.2 3.2 0 0 1 5 5L12 9M9 12l-1.5 1.500a3.2 3.2 0 0 1-5-5L4 7',
   moon: 'M13.5 9.500A6 6 0 0 1 6.5 2.500a6 6 0 1 0 7 7', sun: 'M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M8 1v1.500M8 13.500V15M1 8h1.500M13.5 8H15M3 3l1 1M12 12l1 1M13 3l-1 1M4 12l-1 1',
   play: 'M4 2.500v11l9-5.500z', pause: 'M5 3v10M11 3v10', prev: 'M12 3v10L5.5 8zM3.5 3v10', next: 'M4 3v10l6.5-5zM12.5 3v10', again: 'M13 8a5 5 0 1 1-1.5-3.600M13 2v3h-3',
-  download: 'M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.500h11', panel: 'M2 2.500h12v11H2zM2 9.500h12',
+  download: 'M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.500h11', box: 'M2.5 2.5h11v11h-11z', ticked: 'M2.5 2.5h11v11h-11zM5 8l2.2 2.2L11 6', panel: 'M2 2.500h12v11H2zM2 9.500h12',
 }
 export function Icon({ name, size = 16 }: { name: string; size?: number }) {
   return name === 'plan'
@@ -24,6 +24,10 @@ export const DepthMark = ({ depth, word = true }: { depth: Depth; word?: boolean
 
 export const Status = ({ kind, children }: { kind: 'ok' | 'bad' | 'warn' | 'info' | 'off'; children: ReactNode }) =>
   <span className={`status s-${kind}`}><Icon name={{ ok: 'check', bad: 'cross', warn: 'warn', info: 'info', off: 'plan' }[kind]} />{children}</span>
+
+/** Whether this visitor has solved a lab. A box to tick, because the circles say how far a page is. */
+export const Solved = ({ done }: { done: boolean }) =>
+  <span className={`status ${done ? 's-ok' : 's-off'}`}><Icon name={done ? 'ticked' : 'box'} />{done ? 'You solved it' : 'You haven’t solved it yet'}</span>
 
 export function Container({ id, title, count, note, actions, children, footer, className = '', level = 2, flush }: {
   id?: string; title: ReactNode; count?: number; note?: ReactNode; actions?: ReactNode; children: ReactNode; footer?: ReactNode; className?: string; level?: 2 | 3; flush?: boolean

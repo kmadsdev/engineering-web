@@ -12,6 +12,8 @@ export interface AreaText {
   description: string
   /** The lab at the top of the overview. */
   hero: string
+  /** The area that came last. The start page writes “New” next to its name. */
+  fresh?: boolean
 }
 
 export const AREAS: readonly AreaText[] = [
@@ -22,7 +24,7 @@ export const AREAS: readonly AreaText[] = [
     description: 'System design from a scene in real life down to the bytes: estimates, trade-offs, caches and complete designs, with labs you can play with.',
   },
   {
-    slug: 'apis-backend', code: 'ENG-14', name: 'Backend & APIs', hero: 'lost-answer',
+    slug: 'apis-backend', code: 'ENG-14', name: 'Backend & APIs', hero: 'lost-answer', fresh: true,
     big: 'Build an API that charges once, says what went wrong, and still works for last year’s app.',
     line: 'How programs talk to each other: requests, answers, errors, money, and changes that break nobody.',
     description: 'Backend and APIs from a scene in real life down to the bytes: HTTP, contracts, payments that count once, limits and webhooks, with labs you can play with.',

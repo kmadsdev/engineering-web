@@ -1618,9 +1618,9 @@ Seven questions when you read code that uses an ORM:
 | <a id="r28"></a>28 | GitHub, "Public Key Security Vulnerability and Mitigation", March 4, 2012 [link](https://github.blog/news-insights/the-library/public-key-security-vulnerability-and-mitigation/) | `read` |
 | <a id="r29"></a>29 | Egor Homakov, "Hacking rails/rails repo", March 4, 2012 [link](https://homakov.blogspot.com/2012/03/how-to.html) | `read` |
 | <a id="r30"></a>30 | Ruby on Rails 8.1 Guides, Action Controller Overview, strong parameters [link](https://guides.rubyonrails.org/v8.1/action_controller_overview.html) | `read` |
+| <a id="r31"></a>31 | PostgreSQL 17 documentation, Query Planning, `random_page_cost` [link](https://www.postgresql.org/docs/17/runtime-config-query.html) | `read` |
 | <a id="r32"></a>32 | Django 6.1 documentation, Query Expressions, `F()` and `Window` [link](https://docs.djangoproject.com/en/6.1/ref/models/expressions/) | `read` |
 | <a id="r33"></a>33 | Django 6.1 documentation, Database transactions [link](https://docs.djangoproject.com/en/6.1/topics/db/transactions/) | `read` |
-| <a id="r31"></a>31 | PostgreSQL 17 documentation, Query Planning, `random_page_cost` [link](https://www.postgresql.org/docs/17/runtime-config-query.html) | `read` |
 | <a id="r34"></a>34 | Ruby on Rails 3.1 Release Notes, "Identity Map" [link](https://guides.rubyonrails.org/3_1_release_notes.html) | `read` |
 | <a id="r35"></a>35 | Ruby on Rails 4.0 Release Notes, "Remove IdentityMap" [link](https://guides.rubyonrails.org/4_0_release_notes.html) | `read` |
 | <a id="r36"></a>36 | Microsoft, EF Core documentation, Tracking vs. No-Tracking Queries, opened December 2026 [link](https://learn.microsoft.com/en-us/ef/core/querying/tracking) | `read` |

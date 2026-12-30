@@ -4,13 +4,16 @@ import { Pick, useSettled } from '../kit'
 import type { LabProps } from '../registry'
 import { BROWSERS, carries, FIRST, header, REQUESTS, wrongIn, type Browser, type SameSite } from './model'
 
+const SHORT: Record<string, string> = { own: 'Sami', link: 'the link', form: 'the form', picture: 'the picture', wifi: 'the café', shop: 'the shop', script: 'the script' }
+const list = (x: string[]) => new Intl.ListFormat('en-US').format(x)
+const Switch = ({ on, name, says, flip }: { on: boolean; name: string; says: string; flip(): void }) =>
+  <label className={`rule${on ? ' on' : ''}`}><input type="checkbox" role="switch" checked={on} onChange={flip} /><span><b><code>{name}</code></b><small>{says}</small></span></label>
+
 export default function Cookie({ onSolved }: LabProps) {
   const [t, set] = useState(FIRST)
   const [b, setB] = useState<Browser>('Chrome')
   const wrong = wrongIn(t, b), elsewhere = BROWSERS.filter((x) => x !== b && wrongIn(t, x).length)
   useSettled(!wrong.length && !elsewhere.length, () => onSolved('Four words on the back of the tag, and one that you leave out. Leaving out Domain keeps the number at one host. Secure and HttpOnly guard against copying. A written Lax stops errands for strangers and still lets a link open. It doesn’t stop a neighbor: a shop below orchard.example counts as the same site, so an application that moves money needs a second check.'))
-  const Switch = ({ on, name, says, flip }: { on: boolean; name: string; says: string; flip(): void }) =>
-    <label className={`rule${on ? ' on' : ''}`}><input type="checkbox" role="switch" checked={on} onChange={flip} /><span><b><code>{name}</code></b><small>{says}</small></span></label>
   return (
     <div className="cookie">
       <p className="note">Sami logs in to his dashboard, and the server gives his browser the number 8131. The browser shows it by itself. The rules on the back decide when. The blue lines should carry it, and nothing else.</p>
@@ -32,8 +35,8 @@ export default function Cookie({ onSolved }: LabProps) {
           <span className={`mini-tag${a.carries ? '' : ' none'}`}>{a.carries ? '8131' : 'no tag'}</span>
           <p><Status kind={good ? 'ok' : 'bad'}>{r.wanted ? (a.carries ? 'He’s logged in' : 'He has to log in again') : a.carries ? 'Gets the number' : 'Gets nothing'}</Status><br /><span className="note">{a.why}</span></p>
         </li>) })}</ul>
-      <p className="verdict-box info" role="status">{wrong.length ? `${wrong.length} of ${REQUESTS.length} ${wrong.length === 1 ? 'is' : 'are'} not as they should be in ${b}.` : elsewhere.length ? `All seven are right in ${b}. But not in ${elsewhere.join(' and ')}. Change the browser and see why.` : 'All seven are right, in all three browsers.'}</p>
       {b === 'Chrome' && t.sameSite === 'missing' && <p className="note">In its first two minutes, Chrome still sends such a cookie with a strange form. The lab shows it after that.</p>}
+      <p className="verdict-box info" role="status">{wrong.length ? `Not right in ${b}: ${list(wrong.map((r) => SHORT[r.id]))}.` : elsewhere.length ? `All seven are right in ${b}. But not in ${elsewhere.join(' and ')}. Change the browser and see why.` : 'All seven are right, in all three browsers.'}</p>
     </div>
   )
 }

@@ -8,7 +8,7 @@ import { area, DEPTHS, plural, subjectsOf, url } from '../site'
 import { loadIndex } from '../search'
 import { useSaved } from '../store'
 import type { Depth, OverviewPage, SubjectRef } from '../types'
-import { Container, DepthMark, Icon, Progress } from '../ui'
+import { Container, DepthMark, Icon, Progress, Solved } from '../ui'
 
 const RANK: Record<Depth, number> = { deep: 0, base: 1, plan: 2 }
 
@@ -109,7 +109,7 @@ export function LabCards({ slug, skip }: { slug: string; skip?: string }) {
   return (
     <section aria-labelledby="labs-title"><h2 className="section-title" id="labs-title">{skip ? 'More labs' : 'All labs'}</h2>
       <div className="cards three">{LABS.filter((l) => l.area === slug && l.id !== skip).map((l) => (
-        <a key={l.id} className="lab-card" href={url(`subjects/${slug}/labs/${l.id}`)}><b>{l.title}</b><span>{l.task}</span><span className="note">{l.about}</span><span className={`status ${done.includes(l.id) ? 's-ok' : 's-off'}`}><Icon name={done.includes(l.id) ? 'check' : 'plan'} />{done.includes(l.id) ? 'Done' : 'Not done yet'}</span></a>
+        <a key={l.id} className="lab-card" href={url(`subjects/${slug}/labs/${l.id}`)}><b>{l.title}</b><span>{l.task}</span><span className="note">{l.about}</span><Solved done={done.includes(l.id)} /></a>
       ))}</div></section>
   )
 }
@@ -131,7 +131,7 @@ function SubjectTable({ page, all }: { page: OverviewPage; all: SubjectRef[] }) 
   }
   rows.sort((x, y) => by[sort.by](x, y) * (sort.down ? -1 : 1))
   const Head = ({ k, children }: { k: Sort; children: string }) => (
-    <th aria-sort={sort.by === k ? (sort.down ? 'descending' : 'ascending') : undefined}><button type="button" onClick={() => setSort({ by: k, down: sort.by === k && !sort.down })}>{children}<svg width="9" height="9" viewBox="0 0 8 8" aria-hidden="true"><path d={sort.by === k && !sort.down ? 'M4 1 7.5 7H.500z' : 'M.5 1h7L4 7z'} /></svg></button></th>
+    <th key={k} aria-sort={sort.by === k ? (sort.down ? 'descending' : 'ascending') : undefined}><button type="button" onClick={() => setSort({ by: k, down: sort.by === k && !sort.down })}>{children}<svg width="9" height="9" viewBox="0 0 8 8" aria-hidden="true"><path d={sort.by === k && !sort.down ? 'M4 1 7.5 7H.500z' : 'M.5 1h7L4 7z'} /></svg></button></th>
   )
   const details = (s: SubjectRef) => void loadIndex().then((index) => {
     const path = `subjects/${a.slug}/${s.path}`
@@ -143,7 +143,7 @@ function SubjectTable({ page, all }: { page: OverviewPage; all: SubjectRef[] }) 
     <Container id="subjects" title="All subjects" count={rows.length} flush actions={<div className="segments" role="group" aria-label="Show only">{(['', 'deep', 'base', 'plan'] as const).map((d) => <button key={d} type="button" aria-pressed={depth === d} onClick={() => setDepth(d)}>{d ? DEPTHS[d].word : 'All'}</button>)}</div>}>
       <div className="filter"><Icon name="search" /><input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Find subjects" aria-label="Find subjects" /></div>
       <div className="table-frame" role="region" tabIndex={0} aria-label="All subjects"><table className="grid">
-        <thead><tr><Head k="code">Code</Head><Head k="title">Subject</Head><th className="q">What it answers</th><Head k="chapter">Chapter</Head><Head k="depth">Depth</Head><th><span className="vh">Details</span></th></tr></thead>
+        <thead><tr>{Head({ k: 'code', children: 'Code' })}{Head({ k: 'title', children: 'Subject' })}<th className="q">What it answers</th>{Head({ k: 'chapter', children: 'Chapter' })}{Head({ k: 'depth', children: 'Depth' })}<th><span className="vh">Details</span></th></tr></thead>
         <tbody>{rows.slice(0, size).map((s) => <tr key={s.path} data-selected={split?.title === s.title ? '' : undefined}><td><code>{s.code}</code></td><td><a href={url(`subjects/${a.slug}/${s.path}`)}>{s.title}</a></td><td className="q">{page.questions[s.path]}</td><td>{chapter.get(s.path)}</td><td><DepthMark depth={s.depth} /></td><td><button type="button" className="button small" onClick={() => details(s)} aria-label={`Topics of ${s.title}`}>Topics</button></td></tr>)}</tbody>
       </table></div>
       {rows.length === 0 && <p className="empty">Nothing found. <button type="button" className="button" onClick={() => { setText(''); setDepth('') }}>Clear the filter</button></p>}

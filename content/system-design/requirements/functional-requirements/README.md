@@ -1372,7 +1372,7 @@ To look things up: common mistakes, the words, and the sources.
 | <a id="r10"></a>10 | "Ariane 5, Flight 501 Failure", report by the Inquiry Board, chairman J. L. Lions, 1996, copy at the University of Minnesota [link](https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html) | `read` |
 | <a id="r11"></a>11 | "Mars Climate Orbiter Mishap Investigation Board, Phase I Report", November 1999 [link](https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf) | `read` |
 | <a id="r12"></a>12 | U.S. Department of Justice, Office of the Inspector General, Audit Report 05-07 on the FBI's Trilogy project, February 2005, Findings [link](https://oig.justice.gov/archives/reports/FBI/a0507/findings.htm) | `read` |
-| <a id="r14"></a>14 | PostgreSQL 17 documentation, section 13.2 "Transaction Isolation", Read Committed [link](https://www.postgresql.org/docs/17/transaction-iso.html) | `read` |
 | <a id="r13"></a>13 | The same office, Audit Report 06-14 on the Sentinel project, March 2006, Executive Summary [link](https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm) | `read` |
+| <a id="r14"></a>14 | PostgreSQL 17 documentation, section 13.2 "Transaction Isolation", Read Committed [link](https://www.postgresql.org/docs/17/transaction-iso.html) | `read` |
 | <a id="r15"></a>15 | Shopify, GraphQL Admin API, `Fulfillment`, opened 23 December 2026 [link](https://shopify.dev/docs/api/admin-graphql/latest/objects/Fulfillment) | `read` |
 | <a id="r16"></a>16 | Directive (EU) 2023/2673 of 22 November 2023, the new Article 11a of Directive 2011/83/EU, and Article 2 with the date. Read in the copy of the Wayback Machine [link](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202302673) | `read` |

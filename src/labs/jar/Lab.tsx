@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Status } from '../../ui'
 import { Fact, fmt, Pick, Range } from '../kit'
 import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
-import { ask, full, LID, most, move, nextIn, over, rides, wait, waits, type Rules, type Window } from './model'
+import { ask, full, LID, most, move, nextIn, other, over, rides, wait, waits, type Rules, type Window } from './model'
 
 const min = (m: number) => m * 60
 const WORLDS = {
@@ -41,7 +41,7 @@ export default function JarLab({ onSolved }: LabProps) {
         </div>
       </div>
       <div className="jar-log" role="region" aria-label="What happened" aria-live="polite">{last ? <ol>{jar.log.slice(-4).map((x, i) => <li key={jar.log.length - i}><code>{clock(x.t, world)}</code><span>{web ? `${fmt(x.asked)} ${x.asked === 1 ? 'request' : 'requests'}` : x.asked === 1 ? 'one child' : `${x.asked} children`}</span>
-        <span>{x.passed > 0 && <Status kind="ok">{web ? `${fmt(x.passed)} × 200` : `${x.passed} ${x.passed === 1 ? 'rides' : 'ride'}`}</Status>} {x.asked > x.passed && <Status kind="bad">{web ? `${fmt(x.asked - x.passed)} × 429, Retry-After: ${fmt(x.retry)}` : `${x.asked - x.passed} refused: “the next token comes at ${clock(x.t + x.retry, world)}”`}</Status>}</span></li>)}</ol>
+        <span>{x.passed > 0 && <Status kind="ok">{web ? `${fmt(x.passed)} pass: 200` : `${x.passed} ${x.passed === 1 ? 'rides' : 'ride'}`}</Status>} {x.asked > x.passed && <Status kind="bad">{web ? `${fmt(x.asked - x.passed)} refused: 429, Retry-After: ${fmt(x.retry)}` : `${x.asked - x.passed} refused: “the next token comes at ${clock(x.t + x.retry, world)}”`}</Status>}</span></li>)}</ol>
         : <p className="note">Nobody has asked yet. Empty the jar, then let time pass.</p>}</div>
       <dl className="lab-facts">
         <Fact name={`At once`} note="the size of the jar">{rules.size} {what}s</Fact>
@@ -57,9 +57,12 @@ function Windows({ onSolved }: LabProps) {
   const [takes, setTakes] = useState(false)
   const [x, set] = useState(LID)
   const [twice, setTwice] = useState(false)
+  const box = useRef<HTMLElement>(null)
   const go = (w: Window) => {
     const n = move(x, w, takes)
     set(n)
+    // A window that's done has no button any more: the focus goes to the other window, or to “Start again”
+    if (n.done[w]) requestAnimationFrame(() => box.current?.querySelector<HTMLButtonElement>(`.desk.${other(w)} button, .race-log button`)?.focus())
     if (!over(n)) return
     if (rides(n) === 2) setTwice(true)
     else if (takes && twice) onSolved('Pia and Oskar both counted right. The number was old when they wrote it. Reading, counting and writing have to be one thing that nobody can step into. Two computers that share a limit need the same rule.')
@@ -70,12 +73,12 @@ function Windows({ onSolved }: LabProps) {
       {step(w) && <button type="button" className="button" aria-label={`${name}: ${step(w)}`} disabled={waits(x, w, takes)} onClick={() => go(w)}>{step(w)}</button>}</div>
   )
   return (
-    <section className="windows">
+    <section className="windows" ref={box}>
       <LabHeading>Two windows, one lid</LabHeading>
       <p className="note">The number of tokens stands on the lid of the jar. Now two people work at the booth, and one token is left. You decide who does the next step.</p>
       <div className="lab-row"><Pick label="Rule for the lid" value={takes ? 'take' : 'stay'} options={[['stay', 'It stays on the shelf'], ['take', 'Whoever reads it takes it']]} onChange={(v) => { setTakes(v === 'take'); set(LID) }} /></div>
-      <div className="desks"><Desk w="pia" name="Pia" /><div className={`lid${rides(x) > 1 ? ' bad' : ''}`}><span>On the lid</span><b>{x.lid} left</b></div><Desk w="oskar" name="Oskar" /></div>
-      <div className="race-log"><ol aria-live="polite">{x.log.map((l, i) => <li key={i}><span className="num">{i + 1}</span>{l}</li>)}{!x.log.length && <li className="note">Your steps appear here.</li>}</ol><div className="actions"><button type="button" className="button small" disabled={!x.log.length} onClick={() => set(LID)}>Start again</button></div></div>
+      <div className="desks">{Desk({ w: 'pia', name: 'Pia' })}<div className={`lid${rides(x) > 1 ? ' bad' : ''}`}><span>On the lid</span><b>{x.lid} left</b></div>{Desk({ w: 'oskar', name: 'Oskar' })}</div>
+      <div className="race-log"><ol aria-live="polite">{x.log.map((l, i) => <li key={i}><span className="num">{i + 1}</span>{l}</li>)}{!x.log.length && <li className="note">Your steps appear here.</li>}</ol><div className="actions"><button type="button" className="button small" disabled={!x.log.length} onClick={() => { set(LID); requestAnimationFrame(() => box.current?.querySelector<HTMLButtonElement>('.desk button')?.focus()) }}>Start again</button></div></div>
       {over(x) && <div className={`verdict-box ${rides(x) > 1 ? 'bad' : 'ok'}`} role="status">{rides(x) > 1 ? <><Status kind="bad">Two rides, one token</Status><p>Both read “1 left” before one of them wrote. Now change the rule and try it again.</p></> : <><Status kind="ok">One ride, one token</Status><p>{takes ? 'The second window reads what the first one wrote.' : 'The second window read the lid after the first one wrote. Try another order.'}</p></>}</div>}
     </section>
   )

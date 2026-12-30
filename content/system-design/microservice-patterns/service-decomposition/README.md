@@ -1337,7 +1337,7 @@ In the last line, 1,980 is 0.95 × 30² + 0.05 × 150², in square minutes, and 
 | <a id="r15"></a>15 | GitLab documentation, "Loose foreign keys", opened in December 2026 [link](https://docs.gitlab.com/development/database/loose_foreign_keys/) | `read` |
 | <a id="r16"></a>16 | GitLab, "We are splitting our database into Main and CI", 2 June 2022 [link](https://about.gitlab.com/blog/splitting-database-into-main-and-ci/) | `read` |
 | <a id="r17"></a>17 | Dylan Griffith, "Decomposing the GitLab backend database, Part 2: Final migration and results", 4 August 2022 [link](https://about.gitlab.com/blog/path-to-decomposing-gitlab-database-part2/) | `read` |
+| <a id="r18"></a>18 | Harald Gall, Karin Hajek, Mehdi Jazayeri, "Detection of Logical Coupling Based on Product Release History", International Conference on Software Maintenance, 1998 | `lit` |
 | <a id="r19"></a>19 | GitLab documentation, "CI mirrored tables", opened in December 2026 [link](https://docs.gitlab.com/development/database/ci_mirrored_tables/) | `read` |
 | <a id="r20"></a>20 | PostgreSQL 17 documentation, "Explicit Locking", section "Row-Level Locks" [link](https://www.postgresql.org/docs/17/explicit-locking.html) | `read` |
 | <a id="r21"></a>21 | Wikipedia, "Magnetic-core memory" [link](https://en.wikipedia.org/wiki/Magnetic-core_memory) | `read` |
-| <a id="r18"></a>18 | Harald Gall, Karin Hajek, Mehdi Jazayeri, "Detection of Logical Coupling Based on Product Release History", International Conference on Software Maintenance, 1998 | `lit` |

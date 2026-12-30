@@ -291,7 +291,7 @@ const tests: Record<string, () => Promise<void>> = {
       await press(p, 'Six children', '5 minutes', 'One child')
       ok(/next token comes at 2:10/.test(await p.locator('.jar-log').innerText()), 'jar: Nell isn’t told to come back at 2:10')
       await press(p, 'A program’s, at a web shop', '350 at once')
-      ok(/200 × 200[^]*150 × 429, Retry-After: 1/.test(await p.locator('.jar-log').innerText()), 'jar: a burst of 350 isn’t 200 and 150')
+      ok(/200 pass: 200[^]*150 refused: 429, Retry-After: 1/.test(await p.locator('.jar-log').innerText()), 'jar: a burst of 350 isn’t 200 and 150')
       await press(p, 'Pia: Read the lid', 'Oskar: Read the lid', 'Pia: Write 0, let the friend ride', 'Oskar: Write 0, let the friend ride')
       ok(/Two rides, one token/.test(await p.locator('.windows').innerText()) && !(await p.locator('.lab-result').count()), 'jar: the race gives no second ride')
       await press(p, 'Whoever reads it takes it', 'Pia: Read the lid')

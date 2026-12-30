@@ -1375,6 +1375,6 @@ Q = in requests, R = in answers. "Writer" is who may be believed.
 | <a id="r28"></a>28 | R. Allam (zhero), "Next.js and the corrupt middleware", March 2025 [link](https://zhero-web-sec.github.io/research-and-things/nextjs-and-the-corrupt-middleware) | `read` |
 | <a id="r29"></a>29 | J. Kettle, "HTTP Desync Attacks: Request Smuggling Reborn", PortSwigger, 7 August 2019 [link](https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn) | `read` |
 | <a id="r30"></a>30 | A. Ferrara, "Anatomy of an Attack: How I Hacked StackOverflow", November 2012 [link](https://blog.ircmaxell.com/2012/11/anatomy-of-attack-how-i-hacked.html) | `read` |
+| <a id="r31"></a>31 | Go 1.27.0, `net/http/client.go`, `shouldCopyHeaderOnRedirect` [link](https://raw.githubusercontent.com/golang/go/go1.27.0/src/net/http/client.go) | `read` |
 | <a id="r32"></a>32 | Cloudflare documentation, "Connection limits", request limits, opened in December 2026 [link](https://developers.cloudflare.com/fundamentals/reference/connection-limits/) | `read` |
 | <a id="r33"></a>33 | Next.js, advisory GHSA-f82v-jwr5-mffw, "Authorization Bypass in Next.js Middleware", 21 March 2025 [link](https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw) | `read` |
-| <a id="r31"></a>31 | Go 1.27.0, `net/http/client.go`, `shouldCopyHeaderOnRedirect` [link](https://raw.githubusercontent.com/golang/go/go1.27.0/src/net/http/client.go) | `read` |

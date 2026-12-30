@@ -1088,8 +1088,8 @@ Sources: [[1]](#r1)[[10]](#r10)[[12]](#r12)[[13]](#r13)[[28]](#r28)[[29]](#r29)[
 | <a id="r36"></a>36 | AWS, "Line item columns", Cost and Usage Report 2.0, read December 23, 2026 [link](https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-cur2-line-item.html) | `read` |
 | <a id="r37"></a>37 | AWS, "Flow log record examples", VPC user guide, read December 23, 2026 [link](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html) | `read` |
 | <a id="r38"></a>38 | AWS, "Gateway endpoints for Amazon S3", read December 23, 2026 [link](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) | `read` |
-| <a id="r40"></a>40 | AWS, "Amazon ECR interface VPC endpoints", read December 23, 2026 [link](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) | `read` |
 | <a id="r39"></a>39 | AWS re:Post, "How to figure out whether NAT Gateway processing charge is due to internet bound traffic or within AWS?" [link](https://www.repost.aws/articles/ARVW_A6TwLT12XTXWdjdlgJQ/how-to-figure-out-whether-nat-gateway-processing-charge-is-due-to-internet-bound-traffic-or-within-aws) | `read` |
+| <a id="r40"></a>40 | AWS, "Amazon ECR interface VPC endpoints", read December 23, 2026 [link](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) | `read` |
 | <a id="r41"></a>41 | AWS, "Amazon EC2 FAQs", questions about free data transfer when leaving AWS, read December 23, 2026 [link](https://aws.amazon.com/ec2/faqs/) | `read` |
 | <a id="r42"></a>42 | AWS, "Amazon CloudFront pay-as-you-go pricing", free tier, read December 23, 2026 [link](https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/) | `read` |
 | <a id="r43"></a>43 | AWS, "Amazon CloudFront CDN pricing", flat-rate plans, read December 23, 2026 [link](https://aws.amazon.com/cloudfront/pricing/) | `read` |

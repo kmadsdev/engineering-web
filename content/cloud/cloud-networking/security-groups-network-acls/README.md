@@ -1211,5 +1211,5 @@ Sources: [[1]](#r1)[[2]](#r2)[[4]](#r4)[[12]](#r12)
 | <a id="r35"></a>35 | AWS, "Control traffic to your AWS resources using security groups", *VPC User Guide* [link](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html) | `read` |
 | <a id="r36"></a>36 | Linux 6.12, `nf_conntrack_standalone.c`, function `ct_seq_show` [link](https://raw.githubusercontent.com/torvalds/linux/v6.12/net/netfilter/nf_conntrack_standalone.c) | `read` |
 | <a id="r37"></a>37 | RFC 791, "Internet Protocol", 1981 [link](https://www.rfc-editor.org/rfc/rfc791.txt) | `read` |
-| <a id="r39"></a>39 | AWS, "Update your security groups to reference peer security groups", *VPC Peering Guide*, read December 23, 2026 [link](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-security-groups.html) | `read` |
 | <a id="r38"></a>38 | RFC 9293, "Transmission Control Protocol (TCP)", 2022 [link](https://www.rfc-editor.org/rfc/rfc9293.txt) | `read` |
+| <a id="r39"></a>39 | AWS, "Update your security groups to reference peer security groups", *VPC Peering Guide*, read December 23, 2026 [link](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-security-groups.html) | `read` |
