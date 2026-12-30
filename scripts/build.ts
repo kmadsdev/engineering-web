@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
+import { areaText, SITE_TITLE } from '../src/areas.ts'
 import type { PageData } from '../src/types.ts'
 import { BASE, loadContent, writeGenerated } from './lib/content.ts'
 import { esc } from './lib/parse.ts'
@@ -20,13 +21,9 @@ await build({ logLevel: 'warn', build: { ssr: 'src/entry-server.tsx', outDir: '.
 const { render, rawBlocks, LABS } = (await import(pathToFileURL(resolve('.ssr/entry-server.js')).href)) as typeof import('../src/entry-server.tsx')
 
 const NAME = 'Engineering Archive'
-const DESCRIBE: Record<string, string> = {
-  'system-design': 'System design from a scene in real life down to the bytes: estimates, trade-offs, caches and complete designs, with labs you can play with.',
-  cloud: 'Cloud from a scene in real life down to the bytes: zones, private networks, permissions and the bill, with labs you can play with.',
-}
-for (const p of pages) if (p.kind === 'overview') p.description = DESCRIBE[p.area]
+for (const p of pages) if (p.kind === 'overview') p.description = areaText(p.area).description
 const all: PageData[] = [
-  { kind: 'home', path: '', title: NAME, description: 'A public study guide to system design and cloud. It starts with a scene from real life and goes down to the bytes.' },
+  { kind: 'home', path: '', title: NAME, description: 'A public study guide to how big systems work. It starts with a scene from real life and goes down to the bytes.' },
   ...pages,
   ...areas.map((a): PageData => ({ kind: 'labs', area: a.slug, path: `subjects/${a.slug}/labs`, title: `${a.name} labs`, description: LABS.filter((l) => l.area === a.slug).map((l) => l.title).join(', ') + ': small models that you can play with.' })),
   ...LABS.map((l): PageData => ({ kind: 'lab', area: l.area, lab: l.id, path: `subjects/${l.area}/labs/${l.id}`, title: l.title, description: `${l.task} ${l.about}` })),
@@ -38,7 +35,7 @@ const out = (path: string, data: string | Buffer) => { const to = join('dist', p
 const template = readFileSync('dist/index.html', 'utf8')
 
 function html(p: PageData): string {
-  const title = p.kind === 'home' ? `${NAME}: System Design and Cloud` : `${p.title} · ${NAME}`
+  const title = p.kind === 'home' ? SITE_TITLE : `${p.title} · ${NAME}`
   const body = render(p)
   // The texts are in the HTML already. In the data they would double the page.
   const slim = structuredClone(p)

@@ -67,3 +67,7 @@ Each one: what was decided, why, and what was rejected.
 42. **A link "All chapters" stands next to the start button.** On a phone the chapters are about 4,000 px down. The order of the overview stays.
 43. **Without JavaScript, buttons that do nothing are hidden**: the tabs, "Next", "Mark as read", "Copy", the full-size button, the search, the theme, the two toggles of the frame, the player's bar, "Check yourself", and the filter of the subject table. The table's column heads stay, because they hold the names of the columns.
 44. **Request path shows the time that one request spends at the cache and at the database**, on the boxes themselves. Consignado Cloud does the same with its orders. So the reader sees where the time goes, and not only the sum below the drawing.
+
+## More areas
+
+45. **All texts of an area stand in `src/areas.ts`**, in the order of the menus: name, first sentence, line, description and the lab at the top. The start page, the page titles, the About page and the browser test read the list. Before, a new area meant changes in seven files. The title of the start page names no area any more, because a title with ten names can't be read. Rejected: one file per area, because the order would need a place of its own.

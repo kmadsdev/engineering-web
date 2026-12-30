@@ -1,6 +1,6 @@
 # Engineering Archive, the website
 
-A study guide to System Design and Cloud. It takes a reader from a scene in real life down to the bytes, with labs to play with. The texts come from the Engineering Archive. This repository turns them into a website of finished HTML files, which React takes over in the browser.
+A study guide to how big systems work. It takes a reader from a scene in real life down to the bytes, with labs to play with. The texts come from the Engineering Archive. This repository turns them into a website of finished HTML files, which React takes over in the browser.
 
 ## Run it
 
@@ -16,7 +16,7 @@ There is no development server: `pnpm build` is fast enough to run after every c
 
 | Command | What it does |
 |---|---|
-| `pnpm sync` | copies the two areas from the archive into `content/`, turns Mermaid diagrams into SVG and photos into WebP. `ARCHIVE_DIR` says where the archive is (default `../../..`). `CHROME_BIN` is the Chrome that draws the diagrams |
+| `pnpm sync` | copies the areas of `src/areas.ts` from the archive into `content/`, turns Mermaid diagrams into SVG and photos into WebP. `ARCHIVE_DIR` says where the archive is (default `../../..`). `CHROME_BIN` is the Chrome that draws the diagrams |
 | `pnpm build` | writes `dist/`. `SITE_BASE=/folder` puts the site under a folder |
 | `pnpm check` | types, unit tests, a build under a folder, the build, dead links in both, and the browser test |
 | `pnpm browser labs` | one part of the browser test: `pages`, `reading`, `moving`, `search`, `table`, `motion`, `figures`, `quiz` or `labs` |
@@ -39,6 +39,7 @@ The new page, its place in the lists, its slow motion and its questions appear w
 | `scripts/lib/figures.ts` | makes the dark version of a drawing |
 | `scripts/build.ts` | writes one HTML file per address |
 | `src/` | the application. `frame.tsx` is the frame, `pages/` the pages, `motion.tsx` the player |
+| `src/areas.ts` | the areas and all of their texts |
 | `src/labs/<lab>/model.ts` | what a lab calculates, without any drawing |
 | `src/labs/<lab>/Lab.tsx` | how it looks |
 | `src/labs/registry.ts` | the list of labs and the topics where they stand |

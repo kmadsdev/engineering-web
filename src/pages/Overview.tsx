@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useFrame } from '../app'
+import { areaText } from '../areas'
 import { chapterId } from '../frame'
 import { LabFrame } from '../labs/LabFrame'
 import { LABS } from '../labs/registry'
@@ -9,10 +10,6 @@ import { useSaved } from '../store'
 import type { Depth, OverviewPage, SubjectRef } from '../types'
 import { Container, DepthMark, Icon, Progress } from '../ui'
 
-export const SAY: Record<string, { big: string; line: string; hero: string }> = {
-  'system-design': { big: 'Say how many machines an app needs, where it breaks first, and what to do about it.', line: 'How to plan a system before you build it: numbers, trade-offs, caches, and complete designs.', hero: 'request-path' },
-  cloud: { big: 'Know what you rent, what it costs, and what still works when a building goes dark.', line: 'What is behind a rented server: buildings, private networks, permissions and the bill.', hero: 'zones' },
-}
 const RANK: Record<Depth, number> = { deep: 0, base: 1, plan: 2 }
 
 export function Overview({ page }: { page: OverviewPage }) {
@@ -25,7 +22,7 @@ export function Overview({ page }: { page: OverviewPage }) {
   const last = saved.last?.path.startsWith(`subjects/${a.slug}/`) ? saved.last : null
   const first = page.start.map((s) => all.find((x) => x.path === s.path)).find((s) => s?.depth === 'deep')!
   const labs = LABS.filter((l) => l.area === a.slug)
-  const say = SAY[a.slug]
+  const say = areaText(a.slug)
   const { target } = useFrame()
   useEffect(() => { if (target.id) document.getElementById(target.id)?.scrollIntoView() }, [target])
   const count = (d: Depth) => all.filter((s) => s.depth === d).length

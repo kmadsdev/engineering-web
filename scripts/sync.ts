@@ -1,8 +1,9 @@
-// Copies the two areas from the archive into content/. The archive is the only source of what a reader sees.
+// Copies the areas of src/areas.ts from the archive into content/. The archive is the only source of what a reader sees.
 // Run: pnpm sync   (ARCHIVE_DIR says where the archive is, default ../../..)
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
-import { AREAS, mermaidBlocks, mermaidHash } from './lib/parse.ts'
+import { AREAS } from '../src/areas.ts'
+import { mermaidBlocks, mermaidHash } from './lib/parse.ts'
 
 const archive = resolve(process.env.ARCHIVE_DIR ?? '../../..')
 const out = resolve('content')

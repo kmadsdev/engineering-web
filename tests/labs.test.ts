@@ -1,6 +1,8 @@
 // Every lab against the numbers in the page that it belongs to. The pages are read from content/, so a number that changes there fails here.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { AREAS } from '../src/areas'
+import { LABS } from '../src/labs/registry'
 import { estimate, PRACA, RANGE, tornado, transfer } from '../src/labs/estimator/model'
 import { FIRST, human, LADDER, request, show, showHuman } from '../src/labs/latency/model'
 import { allOrders, play, START, wrong, type Who } from '../src/labs/race/model'
@@ -217,5 +219,11 @@ describe('packet', () => {
   it('refuses at once only if the program is missing', () => {
     expect(walk(linux, { ...RULES, gateOut: 'all', program: false }).result).toBe('refused')
     expect(walk(linux, { ...RULES, door: false, gateOut: 'all' })).toMatchObject({ result: 'silence', question: 'REJECT', answer: null })
+  })
+})
+
+describe('the areas', () => {
+  it('each have a lab of their own at the top of their overview', () => {
+    for (const a of AREAS) expect(LABS.find((l) => l.id === a.hero)?.area, a.name).toBe(a.slug)
   })
 })

@@ -1,6 +1,7 @@
 // Opens the built site in a real browser: every kind of page, light and dark, on a laptop and a phone, and then uses it.
 // Run: pnpm browser   (CHROME_BIN says where Chrome is)
 import { chromium, type Page } from 'playwright-core'
+import { AREAS } from '../src/areas.ts'
 import { LABS } from '../src/labs/registry.ts'
 import { serve } from './serve.ts'
 
@@ -71,7 +72,7 @@ async function room() {
 const tests: Record<string, () => Promise<void>> = {
   room,
   async pages() {
-    const paths = ['/', '/subjects/system-design', '/subjects/cloud', CA, `${CA}#rr-10`, `${CA}#check`, '/subjects/system-design/caching-strategies/read-through', '/subjects/system-design/core-trade-offs/latency-vs-throughput',
+    const paths = ['/', ...AREAS.map((a) => `/subjects/${a.slug}`), CA, `${CA}#rr-10`, `${CA}#check`, '/subjects/system-design/caching-strategies/read-through', '/subjects/system-design/core-trade-offs/latency-vs-throughput',
       '/subjects/cloud/cloud-models/regions-availability-zones', '/subjects/system-design/labs', ...LABS.map((l) => `/subjects/${l.area}/labs/${l.id}`), '/about', '/nothing-here']
     const jobs = paths.flatMap((p) => [1440, 390].flatMap((w) => [false, true].map((dark) => ({ p, w, dark }))))
     await Promise.all(Array.from({ length: 4 }, async () => {
@@ -196,7 +197,7 @@ const tests: Record<string, () => Promise<void>> = {
     const slide = (page: Page, name: string, v: number) => page.getByLabel(name, { exact: true }).evaluate((e, x) => { const i = e as HTMLInputElement; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(i, String(x)); i.dispatchEvent(new Event('input', { bubbles: true })) }, v)
     const press = async (page: Page, ...names: string[]) => { for (const n of names) await page.getByRole('button', { name: n, exact: true }).click() }
     for (const w of [1440, 390]) {
-      const at = (l: string, a = 'system-design') => open(`/subjects/${a}/labs/${l}`, { w })
+      const at = (l: string) => open(`/subjects/${LABS.find((x) => x.id === l)!.area}/labs/${l}`, { w })
       let p = await at('request-path')
       await press(p, 'Switch the cache off')
       ok(/88 of 100/.test(await p.locator('.lab-facts').innerText()), 'request path: without a cache 88 of 100 are not refused')
@@ -217,7 +218,7 @@ const tests: Record<string, () => Promise<void>> = {
       for (const n of ['Look into the cache', 'Read the price in the database', 'Change the price to 49', 'Delete the copy', 'Store the price in the cache']) await p.getByRole('button', { name: n }).click()
       ok(/The cache is right/.test(await p.locator('.verdict-box').innerText()), 'race: the token doesn’t help')
       await p.close()
-      p = await at('zones', 'cloud')
+      p = await at('zones')
       await press(p, 'Three zones, no spare', 'Flood zone A')
       ok(/150 % load/.test(await p.locator('.lab-facts').innerText()), 'zones: no overload without a spare')
       for (const z of 'ABC') await press(p, `Servers in zone ${z}: one more`)
@@ -251,7 +252,7 @@ const tests: Record<string, () => Promise<void>> = {
       await slide(p, 'Nodes', 9)
       ok(await solved(p), `node ${w}: nine nodes are not the answer`)
       await p.close()
-      p = await at('policy', 'cloud')
+      p = await at('policy')
       await p.getByRole('switch', { name: /AWSRevokeOlderSessions/ }).click()
       await p.waitForTimeout(900)
       ok(!(await p.locator('.lab-result').count()), 'policy: stopping both counts as solved')
@@ -259,7 +260,7 @@ const tests: Record<string, () => Promise<void>> = {
       await p.getByRole('switch', { name: /OnlyOurEndpoint/ }).click()
       ok(await solved(p), `policy ${w}: the private door doesn’t solve it`)
       await p.close()
-      p = await at('packet', 'cloud')
+      p = await at('packet')
       for (let i = 0; i < 5; i++) await press(p, 'One step')
       ok(/Both are right/.test(await p.locator('.verdict-box').innerText()), 'packet: the answer isn’t lost')
       await press(p, '32768 to 60999')

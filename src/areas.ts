@@ -1,0 +1,33 @@
+// Every area of the site with all of its texts, in the order of the menus. Nothing else in the code knows how many there are, or which.
+export interface AreaText {
+  /** Folder in the archive and in the address. */
+  slug: string
+  code: string
+  name: string
+  /** The first sentence of the overview: what the reader will be able to do. */
+  big: string
+  /** What the area is about, for the start page. */
+  line: string
+  /** For search engines and shared links. */
+  description: string
+  /** The lab at the top of the overview. */
+  hero: string
+}
+
+export const AREAS: readonly AreaText[] = [
+  {
+    slug: 'system-design', code: 'AD-07', name: 'System Design', hero: 'request-path',
+    big: 'Say how many machines an app needs, where it breaks first, and what to do about it.',
+    line: 'How to plan a system before you build it: numbers, trade-offs, caches, and complete designs.',
+    description: 'System design from a scene in real life down to the bytes: estimates, trade-offs, caches and complete designs, with labs you can play with.',
+  },
+  {
+    slug: 'cloud', code: 'NW-13', name: 'Cloud', hero: 'zones',
+    big: 'Know what you rent, what it costs, and what still works when a building goes dark.',
+    line: 'What is behind a rented server: buildings, private networks, permissions and the bill.',
+    description: 'Cloud from a scene in real life down to the bytes: zones, private networks, permissions and the bill, with labs you can play with.',
+  },
+]
+export const areaText = (slug: string) => AREAS.find((a) => a.slug === slug)!
+/** The title of the start page. */
+export const SITE_TITLE = 'Engineering Archive: learn how big systems work'

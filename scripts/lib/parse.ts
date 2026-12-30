@@ -3,11 +3,6 @@ import { createHash } from 'node:crypto'
 import MarkdownIt from 'markdown-it'
 import type { Block, Depth, Group, Level, LinkRef, MotionStep, Section, TopicRow } from '../../src/types.ts'
 
-export const AREAS = [
-  { slug: 'system-design', code: 'AD-07', name: 'System Design' },
-  { slug: 'cloud', code: 'NW-13', name: 'Cloud' },
-] as const
-
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 export const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 export const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&\w+;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')

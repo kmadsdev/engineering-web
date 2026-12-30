@@ -2,9 +2,10 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, copyFileSync } from 'node:fs'
 import { basename, extname, join, posix } from 'node:path'
 import type { AreaRef, GroupRef, OverviewPage, PageData, Program, SubjectPage, SubjectRef } from '../../src/types.ts'
+import { AREAS } from '../../src/areas.ts'
 import { darkSvg, svgSize } from './figures.ts'
 import { makeHighlighter } from './highlight.ts'
-import { AREAS, esc, mermaidHash, motionSteps, parseIndex, parsePage, parseStart, type Env } from './parse.ts'
+import { esc, mermaidHash, motionSteps, parseIndex, parsePage, parseStart, type Env } from './parse.ts'
 
 const C = 'content'
 export const BASE = (process.env.SITE_BASE ?? '').replace(/\/+$/, '')

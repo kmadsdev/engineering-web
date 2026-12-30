@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { SITE_TITLE } from './areas'
 import { Guard } from './ui'
 import { enhance } from './enhance'
 import { Crumbs, InfoPanel, Nav, SplitPanel, TopBar } from './frame'
@@ -62,7 +63,7 @@ export function App({ initial }: { initial: PageData }) {
         current.current = path
         scrollTo.current = hash ? null : (y ?? 0)
         setPage(next); setSource(null); setSplit(null); setTopic('')
-        document.title = path ? `${next.title} · Engineering Archive` : 'Engineering Archive: System Design and Cloud'
+        document.title = path ? `${next.title} · Engineering Archive` : SITE_TITLE
       } catch { location.assign(`${BASE}/${path}${hash}`); return } finally { setBusy(false) }
       closeOverlays()
     } else if (!hash) scrollY && window.scrollTo(0, y ?? 0)

@@ -1,12 +1,15 @@
+import { AREAS } from '../areas'
 import { DepthHelp } from '../frame'
 import type { AboutPage } from '../types'
 import { Container } from '../ui'
+
+const AREAS_LIST = new Intl.ListFormat('en-US').format(AREAS.map((a) => a.name))
 
 export const About = ({ page }: { page: AboutPage }) => (
   <>
     <header className="page-head"><h1 tabIndex={-1}>About the archive</h1></header>
     <Container title="What it is"><div className="prose">
-      <p>The Engineering Archive is a public study guide. It takes somebody who knows nothing about a subject to what very experienced engineers know. This site shows two of its areas: System Design and Cloud.</p>
+      <p>The Engineering Archive is a public study guide. It takes somebody who knows nothing about a subject to what very experienced engineers know. This site shows these areas of it: {AREAS_LIST}.</p>
       <p>A finished page has five parts. The first is a scene from real life, for everybody. The second shows how the thing works. The third goes down to the bytes, with real outages. In the fourth you build a small version yourself. The fifth is there to look things up.</p>
       <p>The numbers on finished pages come from sources that the page names, or from a program that stands next to the page. Mistakes are still possible, so open the source before you rely on a number.</p>
     </div></Container>

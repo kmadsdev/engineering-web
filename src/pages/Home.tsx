@@ -1,8 +1,8 @@
+import { areaText } from '../areas'
 import { LABS } from '../labs/registry'
 import { AREAS, subjectsOf, url } from '../site'
 import { useSaved } from '../store'
 import { Container, DepthMark, Icon } from '../ui'
-import { SAY } from './Overview'
 
 export function Home() {
   const last = useSaved().last
@@ -12,11 +12,11 @@ export function Home() {
         <p>A public study guide. You need no knowledge to begin. Each finished page starts with people and an everyday problem, shows the same problem in a computer, and ends with a small version that you build yourself.</p>
         {last && <p><a className="button primary" href={url(last.path) + (last.topic ? `#${last.topic}` : '')}>Continue with {last.title} <Icon name="right" /></a></p>}
       </header>
-      <div className="cards two">
+      <div className="cards areas">
         {AREAS.map((a) => {
           const all = subjectsOf(a), ready = all.filter((s) => s.depth === 'deep')
           return (
-            <Container key={a.slug} title={<a href={url(`subjects/${a.slug}`)}>{a.name}</a>} note={SAY[a.slug].line} footer={<a className="button" href={url(`subjects/${a.slug}`)}>Open {a.name}</a>}>
+            <Container key={a.slug} title={<a href={url(`subjects/${a.slug}`)}>{a.name}</a>} note={areaText(a.slug).line} footer={<a className="button" href={url(`subjects/${a.slug}`)}>Open {a.name}</a>}>
               <dl className="kv"><div><dt>Learning paths</dt><dd className="big">{ready.length}</dd></div><div><dt>Subjects in all</dt><dd className="big">{all.length}</dd></div><div><dt>Labs</dt><dd className="big">{LABS.filter((l) => l.area === a.slug).length}</dd></div></dl>
               <h3 className="mini">Finished pages</h3>
               <ul className="plain-list">{ready.slice(0, 6).map((s) => <li key={s.path}><a href={url(`subjects/${a.slug}/${s.path}`)}>{s.title}</a> <span className="note">{s.minutes} min</span></li>)}</ul>
