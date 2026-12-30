@@ -29,6 +29,10 @@ const DC = 'subjects/system-design/cache-operations/distributed-caches'
 const SG = 'subjects/cloud/cloud-networking/security-groups-network-acls'
 const ID = 'subjects/apis-backend/correctness-patterns/idempotency'
 const PO = 'subjects/apis-backend/http-methods/post'
+const TB = 'subjects/apis-backend/rate-limiting/token-bucket'
+const PG = 'subjects/apis-backend/contract-design/pagination'
+const WF = 'subjects/apis-backend/binary-contracts/field-numbers-the-wire-format'
+const CK = 'subjects/apis-backend/http-messages/cookies'
 
 export const LABS: Lab[] = [
   {
@@ -86,6 +90,34 @@ export const LABS: Lab[] = [
     about: 'One order by phone, seven moments at which it can break, and two books that don’t say the same.',
     topics: [{ path: ID, id: 'cr-23', title: 'Crash Points' }, { path: ID, id: 'co-05', title: 'Ambiguous Timeouts' }, { path: PO, id: 'sm-12', title: 'Lost Answer Timeline' }],
     height: [635, 1305], load: () => import('./lost-answer/Lab'),
+  },
+  {
+    id: 'jar', area: 'apis-backend', title: 'Fill the jar',
+    task: 'Empty the jar and wait for a token. Then let two friends ride with a single one, and find the rule that ends it.',
+    about: 'A jar of tokens decides who may ride and who may ask a server. Then two people share its lid.',
+    topics: [{ path: TB, id: 'al-05', title: 'Rate & Burst' }, { path: TB, id: 'sm-16', title: 'Burst of 350 in Slow Motion' }, { path: TB, id: 'al-07', title: '429 & Retry-After' }, { path: TB, id: 'ra-17', title: 'Check-Then-Act Race' }],
+    height: [1045, 1790], load: () => import('./jar/Lab'),
+  },
+  {
+    id: 'pages', area: 'apis-backend', title: 'Turn the page',
+    task: 'Get one card into two pictures, and miss one that hung there all the time. Then repair Ida’s rule.',
+    about: 'A long list is copied ten at a time, while somebody adds to it and takes away from it.',
+    topics: [{ path: PG, id: 'sm-13', title: 'Four Pages in Slow Motion' }, { path: PG, id: 'ps-05', title: 'Offset Pagination' }, { path: PG, id: 'ps-06', title: 'Keyset Pagination' }],
+    height: [552, 750], load: () => import('./pages/Lab'),
+  },
+  {
+    id: 'telegram', area: 'apis-backend', title: 'Take a message apart',
+    task: 'Make the warehouse read a wrong value without any error. Then order the fertilizer so that nothing breaks.',
+    about: 'An order in a dozen bytes, and two programs that don’t have the same card.',
+    topics: [{ path: WF, id: 'bd-14', title: 'Annotated Message Dump' }, { path: WF, id: 'ev-10', title: 'Schema Changes' }, { path: WF, id: 'ev-11', title: 'Reserved Numbers' }],
+    height: [889, 1023], load: () => import('./telegram/Lab'),
+  },
+  {
+    id: 'cookie', area: 'apis-backend', title: 'Who gets the cookie?',
+    task: 'Let Sami and his colleague’s link through, and give the number to nobody else. In every browser.',
+    about: 'Five rules on the back of a login number, six requests and one script that want to see it.',
+    topics: [{ path: CK, id: 'tr-11', title: 'SameSite' }, { path: CK, id: 'tr-09', title: 'Domain & Path' }, { path: CK, id: 'tr-10', title: 'Secure & HttpOnly' }, { path: CK, id: 'df-21', title: 'Lax by Default' }, { path: CK, id: 'df-23', title: 'Third-Party Cookies' }],
+    height: [1168, 2091], load: () => import('./cookie/Lab'),
   },
   {
     id: 'policy', area: 'cloud', title: 'Test a policy',

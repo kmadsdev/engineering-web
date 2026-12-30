@@ -6,6 +6,10 @@ import { LABS } from '../src/labs/registry'
 import { estimate, PRACA, RANGE, tornado, transfer } from '../src/labs/estimator/model'
 import { FIRST, human, LADDER, request, show, showHuman } from '../src/labs/latency/model'
 import { doubles, MOMENTS, outcome, PRICE } from '../src/labs/lost-answer/model'
+import { BROWSERS, carries, FIRST as TAG, header, pathFits, REQUESTS, wrongIn, type SameSite } from '../src/labs/cookie/model'
+import { ask, full, LID, most, move, nextIn, rides, wait } from '../src/labs/jar/model'
+import { missed, nextTen, picture, pin, start, take, twice, type Walk } from '../src/labs/pages/model'
+import { believes, FIRST as ORDER, hex, toBytes, varint, write } from '../src/labs/telegram/model'
 import { allOrders, play, START, wrong, type Who } from '../src/labs/race/model'
 import { lowestHit, queueChance, run as shop, TRIPS } from '../src/labs/request-path/model'
 import { border, catchUp, run as mail } from '../src/labs/slow-mail/model'
@@ -252,5 +256,122 @@ describe('lose the answer', () => {
   it('is only safe at every moment when both books know the word', () => {
     expect([{ word: false, bank: false }, { word: true, bank: false }, { word: true, bank: true }].map(doubles)).toEqual([4, 2, 0])
     expect(MOMENTS).toHaveLength(7)
+  })
+})
+
+describe('fill the jar', () => {
+  const text = page('apis-backend/rate-limiting/token-bucket')
+  const web = { size: 200, perToken: 0.01 }, park = { size: 6, perToken: 600 }
+  it('has every row of slowmotion.py', () => {
+    // [milliseconds to wait before, requests]
+    let j = full(web)
+    const rows: [number, number][] = [[0, 1], [0, 199], [0, 150], [10, 0], [490, 0], [500, 150], [500, 50], [2000, 0]]
+    for (const [ms, asked] of rows) {
+      j = wait(j, web, ms / 1000)
+      if (asked) j = ask(j, web, asked)
+      const passed = asked ? j.log.at(-1)!.passed : 0
+      expect(text).toMatch(new RegExp(`^ +${n(j.t * 1000)}   .* ${passed} +${asked - passed} +${Math.floor(j.left)} +${n(nextIn(j, web) * 1000)} ms$`, 'm'))
+    }
+  })
+  it('tells the 150 refused ones to come back in one second', () => {
+    const r = ask(full(web), web, 350).log[0]
+    expect([r.passed, r.asked - r.passed, r.retry]).toEqual([200, 150, 1])
+    expect(text).toContain('Retry-After: 1')
+  })
+  it('lets at most size + rate × T pass', () => {
+    for (const [t, row] of [[1, '200 + 100 × 1 = 300'], [10, '200 + 100 × 10 = 1,200'], [60, '200 + 100 × 60 = 6,200'], [3600, '200 + 100 × 3,600 = 360,200']] as const) { expect(row).toMatch(new RegExp(`= ${n(most(web, t))}$`)); expect(text).toContain(row) }
+  })
+  it('tells Nell’s afternoon', () => {
+    let j = ask(full(park), park, 6)
+    j = ask(wait(j, park, 300), park, 1)
+    expect(j.log[1]).toMatchObject({ passed: 0, retry: 300 })
+    j = ask(wait(j, park, 65 * 60), park, 4)
+    expect(j.left).toBe(2)
+    expect(wait(j, park, 30 * 60).left).toBe(5)
+    expect(text).toContain('writes "2 left at 3:10"')
+    expect(text).toContain('2 left, and 30 minutes have passed, so 3 more. That makes 5.')
+  })
+  it('gives two rides for one token only if the lid stays on the shelf', () => {
+    const run = (o: string, takes: boolean) => [...o].reduce((x, c) => move(x, c === 'p' ? 'pia' : 'oskar', takes), LID)
+    expect(rides(run('popo', false))).toBe(2)
+    expect(text).toContain('2 requests passed with 1 token')
+    for (const o of ['popopo', 'ppoo', 'oopp', 'opopop', 'poopop']) expect(rides(run(o, true)), o).toBe(1)
+  })
+})
+
+describe('turn the page', () => {
+  const text = page('apis-backend/contract-design/pagination')
+  /** SM-13: two pictures, three new cards, a picture, three cards down, a picture. */
+  const afternoon = (rule: 'skip' | 'note') => {
+    let w: Walk = picture(picture(start(rule)))
+    w = pin(pin(pin(w)))
+    w = picture(w)
+    for (const c of [4728, 4725, 4719]) w = take(w, c)
+    return picture(w)
+  }
+  const range = (p: number[]) => `${p[0]} to ${p.at(-1)}`
+  it('reads the same cards as the two clients of SM-13', () => {
+    const [skip, note] = [afternoon('skip'), afternoon('note')]
+    expect(text).toContain('4731, 4732 and 4733 are committed')
+    expect(text).toContain('4728, 4725 and 4719 are deleted')
+    const rows = ['page 1', 'page 2', 'page 3', 'page 4'].map((p) => text.split('\n').find((l) => l.includes(`| ${p} is read |`))!)
+    rows.forEach((row, i) => { const cells = row.split('|'); expect(cells[4]).toContain(range(skip.pictures[i])); expect(cells[5]).toContain(range(note.pictures[i])) })
+    expect(twice(skip)).toEqual([4713, 4712, 4711])
+    expect(missed(skip)).toEqual([4703, 4702, 4701])
+    expect(new Set(skip.pictures.flat()).size).toBe(37)
+    expect(text).toContain('40 read, 37 different')
+    expect([twice(note), missed(note)]).toEqual([[], []])
+  })
+  it('goes on behind a card that is gone', () => {
+    let w = picture(picture(start('note')))
+    w = take(w, 4711)
+    expect(nextTen(w)[0]).toBe(4710)
+  })
+})
+
+describe('take a message apart', () => {
+  const text = page('apis-backend/binary-contracts/field-numbers-the-wire-format')
+  it('writes the 12 bytes of step2.py', () => {
+    const b = toBytes(write(ORDER, 'reuse', 'number'))
+    expect(text).toContain(`Wilma's telegram, 12 bytes: ${hex(b)}`)
+    expect(toBytes(write(ORDER, 'none', 'number'))).toEqual(b)
+    expect(hex(varint(12990))).toBe('be 65')
+  })
+  it('is read by an old card as EV-10 says', () => {
+    const five = (c: 'reuse' | 'new', k: 'number' | 'text') => believes(write(ORDER, c, k))
+    expect(five('reuse', 'number')[4]).toMatchObject({ state: 'wrong', value: 48, name: 'station' })
+    expect(five('reuse', 'text')[4].state).toBe('missing')
+    expect(text).toContain('If the new field were a text, its wire type would differ, and the reader would find the field missing')
+    for (const k of ['number', 'text'] as const) expect(five('new', k).map((r) => r.state)).toEqual(['right', 'right', 'right', 'right', 'right', 'kept'])
+  })
+  it('reads every price that the slider can send', () => {
+    for (let price = 10; price <= 20000; price += 10) expect(believes(write({ ...ORDER, price }, 'none', 'number'))[3].value).toBe(price)
+  })
+})
+
+describe('who gets the cookie', () => {
+  const text = page('apis-backend/http-messages/cookies')
+  const good = { ...TAG, domain: false, secure: true, httpOnly: true }
+  it('has the table of TR-11', () => {
+    const says = (id: string, s: SameSite) => carries(REQUESTS.find((r) => r.id === id)!, { ...good, sameSite: s }, 'Chrome').carries
+    const all = ['Strict', 'Lax', 'None'] as const
+    expect(all.map((s) => says('link', s))).toEqual([false, true, true])
+    expect(all.map((s) => says('form', s))).toEqual([false, false, true])
+    expect(all.map((s) => says('picture', s))).toEqual([false, false, true])
+    expect(text).toContain('| Click on a link on another site (GET, opens a page) | no | **yes** | yes |')
+    expect(text).toContain('| Form on another site (POST, opens a page) | no | no | **yes** |')
+    expect(text).toContain('| Picture, script or frame on another site | no | no | yes, if the browser allows third-party cookies |')
+  })
+  it('takes a missing SameSite as DF-21 says', () => {
+    const form = REQUESTS.find((r) => r.id === 'form')!
+    expect(BROWSERS.map((b) => carries(form, { ...good, sameSite: 'missing' }, b).carries)).toEqual([false, true, true])
+    expect(text).toContain('| Missing `SameSite` is treated like `Lax` | since 80 | only behind a setting (since 69) | no |')
+    expect(text).toContain('| `None` is refused without `Secure` | since 80 | since 131 | no |')
+  })
+  it('compares paths up to a slash', () => expect(['/orders', '/orders/7', '/ordersheet'].map((p) => pathFits('/orders', p))).toEqual([true, true, false]))
+  it('is right in all browsers only with a written Lax', () => {
+    const ok = (s: SameSite) => BROWSERS.every((b) => !wrongIn({ ...good, sameSite: s }, b).length)
+    expect((['missing', 'Strict', 'Lax', 'None'] as const).filter(ok)).toEqual(['Lax'])
+    expect(header({ ...good, sameSite: 'Lax' })).toBe('Set-Cookie: session=8131; Path=/; Secure; HttpOnly; SameSite=Lax')
   })
 })
