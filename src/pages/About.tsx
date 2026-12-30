@@ -8,7 +8,7 @@ export const About = ({ page }: { page: AboutPage }) => (
     <Container title="What it is"><div className="prose">
       <p>The Engineering Archive is a public study guide. It takes somebody who knows nothing about a subject to what very experienced engineers know. This site shows two of its areas: System Design and Cloud.</p>
       <p>A finished page has five parts. The first is a scene from real life, for everybody. The second shows how the thing works. The third goes down to the bytes, with real outages. In the fourth you build a small version yourself. The fifth is there to look things up.</p>
-      <p>Claude, an AI model by Anthropic, wrote most of the texts, the drawings, the programs and this site. The numbers on finished pages come from sources that the page names, or from a program that stands next to the page. Mistakes are still possible, so open the source before you rely on a number.</p>
+      <p>The numbers on finished pages come from sources that the page names, or from a program that stands next to the page. Mistakes are still possible, so open the source before you rely on a number.</p>
     </div></Container>
     <Container title="What the depths mean"><DepthHelp /></Container>
     <Container title="How the site is built"><div className="prose">
@@ -17,6 +17,7 @@ export const About = ({ page }: { page: AboutPage }) => (
       <p>The labs are small models. They use the numbers of the page that they belong to, and tests compare the two. A lab shows how something behaves. It doesn't replace a measurement of your own system.</p>
     </div></Container>
     <Container title="Licenses"><div className="prose">
+      <p>The texts, the drawings, the programs on the pages and the code of this site are under the <a className="web" href="https://github.com/kmadsdev/engineering-web/blob/main/LICENSE">MIT License</a>. You may use, change and share them, as long as the license text stays with them. This doesn't cover the photos, which keep the licenses in the table below, and what others made:</p>
       <ul>
         <li><strong>Design values.</strong> Colors, sizes and distances come from the design tokens of <a className="web" href="https://cloudscape.design/">Cloudscape</a>, an open-source design system by Amazon Web Services, under the Apache License 2.0. The components are the site's own. This site has nothing to do with Amazon Web Services: they neither made it nor checked it.</li>
         <li><strong>Open Sans</strong>, the font, is under the SIL Open Font License 1.1.</li>

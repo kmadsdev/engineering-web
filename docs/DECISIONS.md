@@ -44,9 +44,9 @@ Each one: what was decided, why, and what was rejected.
 25. **The page's background is a shade off white** (`#fbfbfc`, and `#0f141a` in the dark), so that the white containers stand out.
 26. **Colors of code are the site's own**, because the tokens have none. They were checked for contrast in both themes.
 27. **Outlines have dashed borders and no white containers**, and in lists they're gray. That a page isn't finished should be seen before it's read.
-28. **The About page says that an AI model wrote most of the texts and this site.** A reader should know that before relying on a number. The owner can change the sentence in `src/pages/About.tsx`.
+28. **Texts, drawings, programs and code are under one license, MIT.** A reader who wants to reuse a page has to understand only one set of terms. Photos keep their own licenses, which stand below each photo and in the table of the About page. Rejected: a Creative Commons license for the texts, because then a page and the program in it would have different rules.
 
-## Review (second agent, round 1)
+## Review, round 1
 
 29. **The search compares words without a regular expression.** The words "stale-set race" made an invalid expression, and the error emptied the whole window. A test now searches for words with signs in them. Rejected: escaping the signs, which is what failed.
 30. **A first visit shows no "0 of 549".** The progress line says how many topics the finished pages have and how one is counted. The bar appears with the first topic that's marked as read. A zero is a discouraging first sentence.

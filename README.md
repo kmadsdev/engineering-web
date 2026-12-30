@@ -47,3 +47,7 @@ The new page, its place in the lists, its slow motion and its questions appear w
 ## Deploy
 
 A push to `main` runs `.github/workflows/deploy.yml`: `pnpm check`, then the upload to GitHub Pages.
+
+## License
+
+[MIT](LICENSE) for the code, the texts, the drawings and the programs on the pages. The photos aren't covered: each has its own license, with its author and source in `content/photos.json` and below the photo on the site.
