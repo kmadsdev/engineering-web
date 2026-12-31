@@ -8,7 +8,7 @@ export function groups<T>(of: readonly T[], k: number): T[][] {
 export interface Setting { n: number; w: number; r: number; off: readonly number[] }
 export interface Result {
   up: number[]
-  /** The machines with the new note: the first W that answer, the worst case for a reader. Without W answers the write stops. */
+  /** The machines with the new note: the first W that answer, the worst case for a reader. With fewer than W answers the writer gets an error, but every machine that's on has stored the note (LI-16: the error means "unknown", not "no"). */
   fresh: number[]
   writes: boolean; reads: boolean
   sets: { who: number[]; old: boolean }[]
@@ -16,8 +16,8 @@ export interface Result {
 }
 export function ask({ n, w, r, off }: Setting): Result {
   const up = Array.from({ length: n }, (_, i) => i).filter((i) => !off.includes(i))
-  const writes = up.length >= w, reads = up.length >= r, fresh = writes ? up.slice(0, w) : []
-  const sets = writes && reads ? groups(up, r).map((who) => ({ who, old: !who.some((i) => fresh.includes(i)) })) : []
+  const writes = up.length >= w, reads = up.length >= r, fresh = writes ? up.slice(0, w) : up
+  const sets = reads ? groups(up, r).map((who) => ({ who, old: !who.some((i) => fresh.includes(i)) })) : []
   return { up, fresh, writes, reads, sets, misses: sets.filter((s) => s.old).length }
 }
 /** Share of the time in which fewer than k of n machines are up, if each one is down 1 % of the time. */

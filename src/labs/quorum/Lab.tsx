@@ -34,7 +34,7 @@ export default function Quorum({ onSolved }: LabProps) {
       <div className="nodes">{Array.from({ length: n }, (_, i) => { const dead = off.includes(i), fresh = a.fresh.includes(i); return (
         <button key={i} type="button" className={`node-box${dead ? ' dead' : fresh ? ' note-new' : ' note-old'}`} aria-pressed={dead} onClick={() => flip(i)} aria-label={`Machine ${NAMES[i]}, ${dead ? 'off, switch it on' : `says ${fresh ? '18:00' : '17:00'}, switch it off`}`}><b>{NAMES[i]}</b><span>{dead ? '–' : fresh ? '18:00' : '17:00'}</span><small>{dead ? 'off' : fresh ? 'note 8' : 'note 7, old'}</small></button>) })}</div>
       <p className={`verdict-box ${a.misses || stopped ? 'bad' : 'ok'}`} role="status"><b>{w} + {r} = {sum}, {sum > n ? `more than ${n}` : sum === n ? `exactly ${n}` : `less than ${n}`}.</b> {
-        !a.writes ? `Ferran needs ${w} ${w === 1 ? 'machine' : 'machines'}, and only ${a.up.length} ${a.up.length === 1 ? 'is' : 'are'} on. Nobody can change the note.${a.reads ? ` Reading still works: everybody gets 17:00, which is right.` : ` Reading doesn’t work either, because Ulla needs ${r}.`}`
+        !a.writes ? `Ferran needs ${w} ${w === 1 ? 'machine' : 'machines'}, and ${a.up.length ? `only ${a.up.length} ${a.up.length === 1 ? 'is' : 'are'}` : 'none is'} on. His app shows an error.${a.up.length ? ` But ${a.up.length === 1 ? 'that machine has' : `those ${a.up.length} have`} stored 18:00, and nobody takes it back${a.reads ? ', so Ulla reads a note that was reported as failed' : ''}. The error means “unknown”, not “no”.` : ''}${a.reads ? '' : ` Ulla needs ${r} ${r === 1 ? 'machine' : 'machines'} and gets no answer.`}`
           : !a.reads ? `Ulla needs ${r} machines, and only ${a.up.length} ${a.up.length === 1 ? 'is' : 'are'} on. She gets no answer.`
             : a.misses ? `${a.misses} of ${a.sets.length} ways to ask ${r === 1 ? 'one machine' : `${r} machines`} ${a.misses === 1 ? 'misses' : 'miss'} the new note, and nothing tells Ulla.`
               : sum > n ? `Whichever machines Ulla asks, at least ${sum - n} ${sum - n === 1 ? 'has' : 'have'} the new note.` : 'Nobody misses it at the moment, but only because the machines with the old note are off.'}{
@@ -45,7 +45,7 @@ export default function Quorum({ onSolved }: LabProps) {
         <Fact name="Writing" state={a.writes ? 'ok' : 'bad'} note={`stops for ${year(stops(n, w))} a year`}>{a.writes ? 'works' : 'stops'}</Fact>
         <Fact name="Reading" state={a.reads ? 'ok' : 'bad'} note={`stops for ${year(stops(n, r))} a year`}>{a.reads ? 'works' : 'stops'}</Fact>
       </dl>
-      <p className="note after">The times are for machines that are each down 1 % of the time, as on the page. The new note lies on exactly the {w === 1 ? 'one machine' : `${w} machines`} that Ferran waited for. Often the others get it a moment later, and that’s why nobody notices the mistake in a test.</p>
+      <p className="note after">The times are for machines that are each down 1 % of the time, as on the page.{a.writes && <> The new note lies on exactly the {w === 1 ? 'one machine' : `${w} machines`} that Ferran waited for. Often the others get it a moment later, and that’s why nobody notices the mistake in a test.</>}</p>
     </div>
   )
 }

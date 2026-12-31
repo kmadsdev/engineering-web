@@ -444,6 +444,12 @@ describe('how many have to answer', () => {
   it('stops for the minutes of SZ-10', () => {
     for (const [, k, n, minutes] of text.matchAll(/^(\d) of (\d) +\d +\S+ +([\d.]+)$/gm)) expect((stops(+n, +k) * MINUTES).toFixed(2)).toBe(minutes)
   })
+  it('keeps a write that was reported as failed on the machines that are on', () => {
+    const a = askR({ n: 3, w: 2, r: 1, off: [1, 2] })
+    expect([a.writes, a.reads, a.fresh, a.sets]).toEqual([false, true, [0], [{ who: [0], old: false }]])
+    expect(askR({ n: 3, w: 2, r: 1, off: [0, 1, 2] })).toMatchObject({ writes: false, reads: false, fresh: [], sets: [] })
+    expect(text).toContain('But A has stored the value, and nobody takes it back. **The error means "unknown", not "no".**')
+  })
   it('misses nothing whenever W + R > N, whatever is down', () => {
     for (let n = 3; n <= 6; n++) for (let w = 1; w <= n; w++) for (let r = 1; r <= n; r++) for (let mask = 0; mask < 2 ** n; mask++) {
       const a = askR({ n, w, r, off: Array.from({ length: n }, (_, i) => i).filter((i) => mask >> i & 1) })

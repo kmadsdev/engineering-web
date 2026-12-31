@@ -149,7 +149,7 @@ export const LABS: Lab[] = [
     id: 'quorum', area: 'distributed-systems', title: 'How many have to answer?',
     task: 'Read an old note although it was changed. Make that impossible, then see what it costs.',
     about: 'Copies on three to six machines, and every group of them that a reader can ask.',
-    topics: [{ path: QU, id: 'ov-06', title: 'R + W > N' }, { path: QU, id: 'sz-09', title: 'Choosing R and W' }, { path: QU, id: 'sz-10', title: 'Availability & Odd Groups' }],
+    topics: [{ path: QU, id: 'ov-06', title: 'R + W > N' }, { path: QU, id: 'sz-09', title: 'Choosing R and W' }, { path: QU, id: 'sz-10', title: 'Availability & Odd Groups' }, { path: QU, id: 'li-16', title: 'Half-Done Writes' }],
     height: [650, 1040], load: () => import('./quorum/Lab'),
   },
   {

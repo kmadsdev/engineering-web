@@ -182,7 +182,7 @@ main{padding:16px 12px 64px}
 .search li{display:block}.hit-side{display:flex;gap:10px;max-width:none;text-align:left}
 }
 /* A small phone: the longest name of an area still fits at 360 px, and below that it ends in three dots */
-@media (max-width:379px){.topbar{padding:0 8px;gap:2px}.menu summary{padding:6px 4px;gap:5px}.top-button{padding:0 6px}}
+@media (max-width:389px){.topbar{padding:0 8px;gap:2px}.menu summary{padding:6px 4px;gap:5px}.top-button{padding:0 6px}}
 @media (max-width:400px){.brand span{max-width:104px;white-space:normal;line-height:17px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.topbar,.crumbs,.nav,.panel,.tabs,.topic-foot,.motion-bar{display:none!important}}
