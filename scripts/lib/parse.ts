@@ -59,10 +59,12 @@ export function makeMarkdown(env: Env) {
     if (words > 70) tokens[i].attrJoin('class', 'long')
     return self.renderToken(tokens, i, o)
   }
-  // An address never breaks in the middle. The longest one, IPv6 written in full, fits on a phone. A short name breaks only in a table
+  // An address never breaks in the middle. The longest one, IPv6 written in full, fits on a phone. A short name with signs in it doesn't break either, and a command only at its spaces
   inlineLink.code_inline = (tokens, i) => {
-    const s = tokens[i].content, kind = /^(?=.*[.:].*[.:])[0-9a-f.:/]{7,43}$/i.test(s) ? ' class="whole"' : /^\S*[^\w\s]\S*$/.test(s) && s.length <= 32 ? ' class="name"' : ''
-    return `<code${kind}>${esc(oneFormula(s))}</code>`
+    const s = tokens[i].content, name = (w: string) => /[^\w\s]/.test(w) && w.length > 1 && w.length <= 32
+    if (/^(?=.*[.:].*[.:])[0-9a-f.:/]{7,43}$/i.test(s)) return `<code class="whole">${esc(s)}</code>`
+    if (!/\s/.test(s)) return `<code${name(s) ? ' class="name"' : ''}>${esc(s)}</code>`
+    return `<code>${oneFormula(s).split(/([ ]+)/).map((w) => (name(w) ? `<span class="name">${esc(w)}</span>` : esc(w))).join('')}</code>`
   }
   inlineLink.text = (tokens, i) => esc(oneFormula(tokens[i].content))
   inlineLink.fence = (tokens, i) => {

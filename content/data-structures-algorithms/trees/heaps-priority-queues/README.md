@@ -313,13 +313,13 @@ How much does the half order save? Here a program has n timers and does the same
 $ python3 bench_python.py
 Apple M1 Max, Python 3.15.3, µs for one pop and one push, fastest of 15 rounds
 entries            heap   sorted list     sort anew        search
-       10          0.22          0.18          0.23          0.42
-      100          0.36          0.34          0.88          2.86
-    1,000          0.40          0.92          5.15         22.17
-   10,000          0.48          5.18         43.18        193.48
-  100,000          0.52         43.04        467.42       1887.53
-1,000,000          0.66        336.22      10730.73      13459.53
-middle round of a cell at most 1.3 times its fastest
+       10          0.13          0.11          0.14          0.26
+      100          0.19          0.18          0.46          1.50
+    1,000          0.25          0.51          3.20         13.75
+   10,000          0.30          3.41         30.71        131.58
+  100,000          0.36         30.83        331.73       1271.06
+1,000,000          0.67        305.23      11523.45      11862.99
+middle round of a cell at most 1.2 times its fastest
 ```
 
 ![Four curves over the number of entries, on steps of ten in both directions. The heap stays nearly flat, the other three rise with the number of entries](./figures/time-by-size.svg)
@@ -668,14 +668,14 @@ What are they worth? One pop and one push with two children per entry, in ns. `s
 $ python3 arity.py
 ...
 two children  swap     hole    jumps   bottom
-      4096       46       40       73       40
-   4194304      482      314      276      325
-middle round of a cell at most 1.2 times its fastest
+      4096       45       40       73       40
+   4194304      483      324      275      338
+middle round of a cell at most 1.3 times its fastest
 ```
 
 A gap of less than a third can come from the state of the computer and not from the heap, so only larger ones count here.
 
-- **The hole** saves writes. With 4 million entries that's 314 ns against 482. **To the bottom first** gains nothing that counts: comparing two whole numbers costs almost nothing, so there's nothing to save.
+- **The hole** saves writes. With 4 million entries that's 324 ns against 483. **To the bottom first** gains nothing that counts: comparing two whole numbers costs almost nothing, so there's nothing to save.
 - **4,096 entries**, everything in the L1 cache: the real branch (`jumps`) costs 73 ns against 40 ns without it. That's the price of the wrong guesses.
 - **4 million entries**, 64 MB: here the version with the branch isn't slower any more. A likely reason, not proven here: a processor that guesses doesn't wait for the memory. It already loads the children of the child that it bet on, and is right half of the time. A calculated index has to wait for both children first.
 
@@ -747,7 +747,7 @@ So four children cost almost the same number of compares and half the trips. If 
 
 *Figure 15: While the heap fits into the L2 cache, more children don't help, and eight are the slowest. At 16 million entries, both four and eight beat two. Fastest of 21 short rounds in turns, measured by arity.py.*
 
-With 16,777,216 entries, a pop and a push took 518 ns with two children, 339 with four and 348 with eight. With 4,096 entries it was 56, 69 and 86. Between two and four, no gap in the small heaps is large enough to count.
+With 16,777,216 entries, a pop and a push took 512 ns with two children, 340 with four and 343 with eight. With 4,096 entries it was 40, 49 and 62. Between two and four, no gap in the small heaps is large enough to count.
 
 The program gives its own arrays the shift of the last topic: they start 7 entries into a line of 128 bytes, so that place 1 begins a new one. An array without it may be slower. `priority_queue` has no shift.
 

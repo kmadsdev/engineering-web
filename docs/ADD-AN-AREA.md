@@ -1,6 +1,6 @@
 # Add an area
 
-For the next area of the archive. Backend & APIs, Distributed Systems and Networking were added this way.
+For the next area of the archive. Every area since Backend & APIs was added this way.
 
 ## By hand
 
@@ -19,9 +19,10 @@ pnpm build && pnpm browser room          # prints the real height of each new la
 pnpm check                               # needs CHROME_BIN
 ```
 
-- A file of an unknown kind: add its ending to `PROGRAMS` in `scripts/sync.ts`.
+- A file of an unknown kind: add its ending to `PROGRAMS` in `scripts/sync.ts`. A language without colors: add it to `LANGS` in `scripts/lib/highlight.ts`.
 - Something that the parser can't read: repair `scripts/lib/parse.ts` and add a test. Never change `content/`.
 - A lab with more than two steps shows them with `Goals` from `src/labs/kit.tsx`.
+- A lab whose parts can be done in any order uses `usePart` and `useParts` from the kit: tabs, ticks, and the keyboard's place when a button disappears.
 - A lab with rules of its own (an election, a protocol) also gets random runs, as in `tests/leader.test.ts`.
 - A lab that runs a program of the page is written again line by line, and a test compares it with the output that the page prints.
 - Class names in `labs.css` must not repeat those of `frame.css` and `page.css`.

@@ -594,23 +594,23 @@ $ python3 bench.py
     1023    0.02 MiB        2.9          2.9        2.9       2.9
     4095    0.09 MiB        2.9          3.0        2.9       3.0
    16383    0.37 MiB        2.9          3.0        2.9       3.2
-   65535    1.50 MiB        2.9          3.0        2.9       3.3
-  262143    6.00 MiB        3.3          3.4        3.3       6.0
- 1048575   24.00 MiB        3.3          3.5        3.3      13.9
- 4194303   96.00 MiB        3.7          4.0        3.7      23.3
+   65535    1.50 MiB        3.0          3.0        2.9       3.3
+  262143    6.00 MiB        3.0          3.0        3.0       5.3
+ 1048575   24.00 MiB        3.0          3.2        3.0      13.2
+ 4194303   96.00 MiB        3.0          3.2        3.0      19.6
 1048575 nodes     pre-order   shuffled   ns per node
-calls                 4.8       15.4
-own rope              3.9       31.8
-threads               6.2       27.9
-corridor              1.7      135.9   (4194303 nodes, one way ahead)
+calls                 3.0       12.5
+own rope              2.7       25.4
+threads               4.4       21.1
+corridor              1.7      128.7   (4194303 nodes, one way ahead)
 ```
 
 - **What was compared.** The same in-order walk through a perfect tree with 24 bytes per node. The columns say how its nodes lie in memory: in pre-order, in in-order, level by level, or shuffled. Every walk had to give the same check number.
 - **Any orderly layout does.** The three orderly columns differ very little. The in-order layout, which matches the walk exactly, gains nothing. In each of them the next nodes are mostly neighbors: a line of 128 bytes brings five, and the processor can fetch the following lines ahead.
-- **Shuffled, the fetching ahead ends.** At 96 MiB a node costs 23.3 ns instead of 3.7 ns. The gap opens slowly: up to 1.5 MiB it's small, and at 6 MiB, half of the L2 cache, it's 6.0 against 3.3 ns.
-- **Why isn't it 100 ns and more?** The control run is the last line: a shuffled **corridor** costs 135.9 ns per node. There each address stands in the node before, so the processor has to wait for every single one. A tree that forks has other nodes whose addresses are already known, and the processor can fetch them while it waits.
+- **Shuffled, the fetching ahead ends.** At 96 MiB a node costs 19.6 ns instead of 3.0 ns. The gap opens slowly: up to 1.5 MiB it's small, and at 6 MiB, half of the L2 cache, it's 5.3 against 3.0 ns.
+- **Why isn't it 100 ns and more?** The control run is the last line: a shuffled **corridor** costs 128.7 ns per node. There each address stands in the node before, so the processor has to wait for every single one. A tree that forks has other nodes whose addresses are already known, and the processor can fetch them while it waits.
 - **Calls, own rope or threads?** In the pre-order layout, calls and own rope lie close together, with our own rope level or a little ahead. The threads take longer because of their extra steps. Shuffled, the walk with calls was the fastest in every one of our runs, and our own rope took about twice as long. Why it's slower there isn't explained by this measurement.
-- **How exact is it?** The shuffled tree of 24 MiB stands in both tables, once with 13.9 and once with 15.4 ns. These are two shufflings, on a computer on which other programs were at work. The clock of the fast cores stood at 2.45 GHz before this run and at 2.21 after it, and the values move from run to run. So read the shuffled column as an order of magnitude, and don't build on differences of a nanosecond between the orderly ones.
+- **How exact is it?** The shuffled tree of 24 MiB stands in both tables, once with 13.2 and once with 12.5 ns. These are two shufflings. The clock of the fast cores stood at 2.45 GHz before and after this run, but other programs were at work. In an earlier run, on a busier computer, single values were up to 1.6 times as high. So read the shuffled column as an order of magnitude, and don't build on differences of a nanosecond between the orderly ones.
 
 **What follows.** If a tree is built once and read often, build it in one go, node after node, or copy it once in any of the orders. If it changes all the time, larger nodes with many keys side by side help more: that's the idea of [B-Tree Indexes](../../../data-storage/index-types/b-tree-indexes/README.md).
 
@@ -665,7 +665,7 @@ def west_to_east(node, visit):
 ```
 
 - **Each chamber with a left side gets one thread**, and it's found again on the second visit: that's how the program knows that the left side is done. In the cave that's 15 threads, one for each inner node.
-- **It costs extra steps, not extra memory.** The way to the last chamber of a left side leads over right links only. Each right link belongs to at most one such way and is walked at most twice for it, so the total stays proportional to n. With the nodes laid out in pre-order, the measured price was 6.2 ns instead of 4.8 ns per node.
+- **It costs extra steps, not extra memory.** The way to the last chamber of a left side leads over right links only. Each right link belongs to at most one such way and is walked at most twice for it, so the total stays proportional to n. With the nodes laid out in pre-order, the measured price was 4.4 ns instead of 3.0 ns per node.
 - **It changes the tree while it reads.** Nobody else may read at the same time. And whoever stops in the middle, because they've found what they were looking for or because `visit` raised an error, leaves threads behind: circles in which the next walk may run forever. So lead every walk to its end.
 - **Threads that stay** are older. Perlis and Thornton described them for lists in 1960 [[18]](#r18). Then each link needs a mark that says whether it's a passage or a thread.
 
