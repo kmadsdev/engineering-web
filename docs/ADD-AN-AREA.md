@@ -40,4 +40,4 @@ Each finished page at 1,440 and 390 px, light and dark, every level. Compare the
 
 ## The search
 
-`search/pages.json` holds the names of all pages, 32 KB compressed with six areas. `search/<area>.json` holds the topics of one area, 31 to 83 KB. The search loads the names first, then the topics of the open area, then all others (decision 111). A new area adds about 5 KB to the first file and only makes the last step longer.
+`search/pages.json` holds the names of all pages, 41 KB compressed with seven areas. `search/<area>.json` holds the topics of one area, 31 to 91 KB. The search loads the names first, then the topics of the open area, then all others (decision 111). A new area adds about 5 to 9 KB to the first file and only makes the last step longer.
