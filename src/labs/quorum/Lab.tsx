@@ -45,7 +45,7 @@ export default function Quorum({ onSolved }: LabProps) {
         <Fact name="Writing" state={a.writes ? 'ok' : 'bad'} note={`stops for ${year(stops(n, w))} a year`}>{a.writes ? 'works' : 'stops'}</Fact>
         <Fact name="Reading" state={a.reads ? 'ok' : 'bad'} note={`stops for ${year(stops(n, r))} a year`}>{a.reads ? 'works' : 'stops'}</Fact>
       </dl>
-      <p className="note after">The times are for machines that are each down 1 % of the time, as on the page. The new note lies on exactly the {w === 1 ? 'one machine' : `${w} machines`} that Ferran waited for. Often the others get it a moment later, and that’s why nobody notices the mistake in a test.</p>
+      <p className="note after">The times are for machines that are each down 1 % of the time, as on the page. The new note lies on exactly the {w === 1 ? 'one machine' : `${w} machines`} that Ferran waited for. Often the others get it a moment later, and that’s why nobody notices the mistake in a test.</p>
     </div>
   )
 }

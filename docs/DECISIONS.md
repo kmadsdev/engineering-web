@@ -116,6 +116,6 @@ Each one: what was decided, why, and what was rejected.
 
 ## Small things after the third area
 
-73. **A wide table says "Swipe sideways to see the rest" in a line below it.** A script measures the table, because its width depends on the text. It measures before the page goes to the topic of a link, so the line doesn't push the topic away. Rejected: a shadow at the edge, which many people don't read as a hint.
+73. **A wide table says "Swipe sideways to see the rest" in a line above it.** On a drawing the line stands below. But a table on a phone can be higher than the screen, and there the reader would see it too late. A script measures the table, because its width depends on the text. It measures before the page goes to the topic of a link, so the line doesn't push the topic away. Rejected: a shadow at the edge, which many people don't read as a hint.
 74. **In "Who gets the cookie?" the sum stands between the switches and the requests** (it was below them, decision 61). It still stays at the lower edge while the switches are in sight, and it never covers a request.
 75. **On a phone "Lose the answer" scrolls to its question.** Below the first lightning bolts "What does he do?" stood outside of the screen, and only the color of the bolt changed. It scrolls just as far as needed, and not at all on a laptop.

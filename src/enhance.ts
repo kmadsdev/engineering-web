@@ -1,6 +1,6 @@
 import { SWIPE } from './types'
 
-/** A table that is wider than its frame says so in a line below it, like a drawing. All widths are read before anything is written. */
+/** A table that is wider than its frame says so in a line above it. Below, a reader of a long table would see it too late. All widths are read before anything is written. */
 export function markWide(root: HTMLElement) {
   const word = innerWidth < 720 ? SWIPE : SWIPE.replace('Swipe', 'Scroll')
   const wide = [...root.querySelectorAll<HTMLElement>('.table-frame')].filter((t) => t.clientWidth).map((t) => [t, t.scrollWidth > t.clientWidth + 1] as const)

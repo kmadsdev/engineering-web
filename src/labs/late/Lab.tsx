@@ -9,7 +9,7 @@ export default function LateWriter({ onSolved }: LabProps) {
   const [x, set] = useState<Setting>({ lock: 10, pause: 3, compares: false })
   const [at, setAt] = useState(0)
   const [mark, setMark] = useState({ lock: 0, pause: 0 })
-  const s = play(x), bad = s.file === ORDERS, end = Math.max(s.b + 3, s.wakes + 2, 14)
+  const s = play(x), bad = s.file === ORDERS, end = Math.max((s.b + JOB) * 1.18, s.wakes * 1.18, 14)
   const on = [!x.compares && bad, !x.compares && !s.late && x.lock > mark.lock && x.pause >= mark.pause, !x.compares && bad && x.lock >= mark.lock, x.compares && s.refused][at]
   useSettled(!!on, () => {
     setMark({ lock: x.lock, pause: x.pause })

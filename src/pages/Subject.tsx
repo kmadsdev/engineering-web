@@ -77,7 +77,7 @@ export function Subject({ page }: { page: SubjectPage }) {
     panels.current?.querySelectorAll<HTMLElement>('[data-level]').forEach((p) => {
       if (Number(p.dataset.level) === active) p.removeAttribute('hidden'); else p.setAttribute('hidden', 'until-found')
     })
-    // Before the page goes to a topic, because each line below a wide table moves what follows
+    // Before the page goes to a topic, because the line above a wide table moves what follows
     markWide(panels.current!)
     // On a phone the row of levels is wider than the window
     const tab = tablist.current?.children[active] as HTMLElement | undefined
