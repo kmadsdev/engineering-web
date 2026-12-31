@@ -33,6 +33,7 @@ const TB = 'subjects/apis-backend/rate-limiting/token-bucket'
 const PG = 'subjects/apis-backend/contract-design/pagination'
 const WF = 'subjects/apis-backend/binary-contracts/field-numbers-the-wire-format'
 const CK = 'subjects/apis-backend/http-messages/cookies'
+const CP = 'subjects/distributed-systems/fundamental-limits/cap-theorem'
 
 export const LABS: Lab[] = [
   {
@@ -118,6 +119,13 @@ export const LABS: Lab[] = [
     about: 'Five rules on the back of a login number, six requests and one script that want to see it.',
     topics: [{ path: CK, id: 'tr-11', title: 'SameSite' }, { path: CK, id: 'tr-09', title: 'Domain & Path' }, { path: CK, id: 'tr-10', title: 'Secure & HttpOnly' }, { path: CK, id: 'df-21', title: 'Lax by Default' }, { path: CK, id: 'df-23', title: 'Third-Party Cookies' }],
     height: [1168, 2091], load: () => import('./cookie/Lab'),
+  },
+  {
+    id: 'cut', area: 'distributed-systems', title: 'Cut the line',
+    task: 'Promise one seat to two people. Then prevent it, and see who is sent away.',
+    about: 'Two offices sell the seats of one ferry, and a storm tears the line between them.',
+    topics: [{ path: CP, id: 'id-02', title: 'Forty-Two Tickets' }, { path: CP, id: 'cu-13', title: '43 Seconds, Copy by Copy' }, { path: CP, id: 'pr-11', title: 'Gilbert-Lynch Proof' }],
+    height: [600, 1000], load: () => import('./cut/Lab'),
   },
   {
     id: 'policy', area: 'cloud', title: 'Test a policy',

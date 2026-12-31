@@ -521,6 +521,573 @@
    800
   ]
  },
+ "distributed-systems/base/eventual-consistency/figures/cookbook.jpg": {
+  "from": "cce62112ffe2de09",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/base/eventual-consistency/figures/racks.jpg": {
+  "from": "a5147b740d36ab47",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/brokers/apache-kafka/figures/gulls.jpg": {
+  "from": "a720e9f6e3c8dcfa",
+  "w": 1200,
+  "h": 783,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/brokers/apache-kafka/figures/switches.jpg": {
+  "from": "3b0eb3296dd0ab35",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/consensus/paxos-multi-paxos/figures/gaios.jpg": {
+  "from": "3e2b737565b68295",
+  "w": 1200,
+  "h": 600,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/consensus/paxos-multi-paxos/figures/telephone.jpg": {
+  "from": "5dc52b94f0b53aed",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/consensus/raft/figures/ledger.jpg": {
+  "from": "6293478efaa70936",
+  "w": 1200,
+  "h": 630,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/consistency-models/linearizability/figures/atomic-clock.jpg": {
+  "from": "349d8c43aa8317dc",
+  "w": 1200,
+  "h": 936,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/consistency-models/linearizability/figures/ski-lift.jpg": {
+  "from": "b8d50bfd955b95f9",
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/coordination-services/distributed-locks-fencing-tokens/figures/laundry-room.jpg": {
+  "from": "3742966b780b6c6f",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/coordination-services/distributed-locks-fencing-tokens/figures/railway-token.jpg": {
+  "from": "6c5b14478e813cdd",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/coordination-services/leases/figures/oven-crystal.jpg": {
+  "from": "8e4146d674ac5d7c",
+  "w": 1200,
+  "h": 931,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/coordination-services/leases/figures/parking-meter.jpg": {
+  "from": "e3fdb6e8491fda7a",
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "distributed-systems/coordination-services/leases/figures/rehearsal-room.jpg": {
+  "from": "b70d98beacb82bfb",
+  "w": 1200,
+  "h": 1000,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/delivery-guarantees/at-least-once-delivery/figures/greenhouse.jpg": {
+  "from": "a8af0ed099d8cb9b",
+  "w": 1200,
+  "h": 754,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/delivery-guarantees/exactly-once-processing/figures/fountain.jpg": {
+  "from": "04f182f95621fc23",
+  "w": 1200,
+  "h": 728,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/delivery-guarantees/exactly-once-processing/figures/mint.jpg": {
+  "from": "c7c12741022b9648",
+  "w": 1200,
+  "h": 833,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/delivery-guarantees/message-ordering/figures/blue-paint.jpg": {
+  "from": "cdf922916f5f6c28",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/delivery-guarantees/message-ordering/figures/card-deck.jpg": {
+  "from": "4b883f76a217d745",
+  "w": 1200,
+  "h": 914,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/failure-models/crash-stop-crash-recovery/figures/apple-press.jpg": {
+  "from": "5796c73b4db33713",
+  "w": 900,
+  "h": 1350,
+  "widths": [
+   720,
+   900
+  ]
+ },
+ "distributed-systems/failure-models/crash-stop-crash-recovery/figures/core-memory.jpg": {
+  "from": "93f6479ea437a3a8",
+  "w": 1000,
+  "h": 900,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "distributed-systems/failure-models/partial-failure/figures/blade.jpg": {
+  "from": "ff6c3ae2bde8d463",
+  "w": 1152,
+  "h": 768,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/failure-models/partial-failure/figures/sweeps.jpg": {
+  "from": "09506099ef26792d",
+  "w": 1200,
+  "h": 854,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/fundamental-limits/cap-theorem/figures/cash-machine.jpg": {
+  "from": "2a2143158599da51",
+  "w": 1000,
+  "h": 1380,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "distributed-systems/fundamental-limits/cap-theorem/figures/ticket-office.jpg": {
+  "from": "4d884c1cdafb6c6d",
+  "w": 800,
+  "h": 1067,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "distributed-systems/fundamental-limits/two-generals-problem/figures/signal-lamp.jpg": {
+  "from": "e4ced796c0e9e283",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/log-internals/in-sync-replicas-the-high-watermark/figures/fish-crates.jpg": {
+  "from": "04888971d7a01a5a",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/log-internals/in-sync-replicas-the-high-watermark/figures/gauge.jpg": {
+  "from": "a36b2bb3529e3720",
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/messaging-models/consumer-groups/figures/delivery-bicycle.jpg": {
+  "from": "2bc5d117448d74b3",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/messaging-models/consumer-groups/figures/roll-call.jpg": {
+  "from": "b78217cb7b7c9f2a",
+  "w": 1200,
+  "h": 589,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/messaging-models/log-based-streaming/figures/medea-logbook.jpg": {
+  "from": "ba474841e21c6fb5",
+  "w": 1200,
+  "h": 890,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/messaging-models/log-based-streaming/figures/telemetry-tape.jpg": {
+  "from": "40f48d9cb2dfc431",
+  "w": 1200,
+  "h": 1018,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/messaging-models/message-queues/figures/bikes-waiting.jpg": {
+  "from": "b92b30c798c3dfa5",
+  "w": 800,
+  "h": 1199,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "distributed-systems/messaging-models/publish-subscribe/figures/trading-floor.jpg": {
+  "from": "06ec5111ded34ded",
+  "w": 1200,
+  "h": 480,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/replication-mechanics/failover-promotion/figures/curtain.jpg": {
+  "from": "e54fe3993aaa16f6",
+  "w": 1200,
+  "h": 650,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/replication-mechanics/failover-promotion/figures/power-switch.jpg": {
+  "from": "5e6966568b6c44d5",
+  "w": 1200,
+  "h": 801,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/replication-mechanics/quorums/figures/ashburn.jpg": {
+  "from": "d2b79d698c0e2aca",
+  "w": 1200,
+  "h": 766,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/replication-mechanics/quorums/figures/notice-board.jpg": {
+  "from": "08c4079bc63ea566",
+  "w": 1000,
+  "h": 1329,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "distributed-systems/replication-mechanics/synchronous-vs-asynchronous-replication/figures/cable-ship.jpg": {
+  "from": "29a5d69b96eeefdc",
+  "w": 1200,
+  "h": 898,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/replication-mechanics/synchronous-vs-asynchronous-replication/figures/regatta.jpg": {
+  "from": "c551596a6dc53c73",
+  "w": 1200,
+  "h": 764,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/replication-topologies/single-leader-replication/figures/chess-game.jpg": {
+  "from": "79dc03dc43766ec8",
+  "w": 1200,
+  "h": 787,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/replication-topologies/single-leader-replication/figures/tape-library.jpg": {
+  "from": "fd0c51701b5694f8",
+  "w": 1000,
+  "h": 600,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "distributed-systems/shard-operations/choosing-a-shard-key/figures/card-catalog.jpg": {
+  "from": "bfa174166c453965",
+  "w": 1200,
+  "h": 798,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/shard-operations/choosing-a-shard-key/figures/luggage.jpg": {
+  "from": "a55b97a7b89d7261",
+  "w": 800,
+  "h": 1200,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "distributed-systems/shard-operations/rebalancing-resharding/figures/corridor.jpg": {
+  "from": "25d5a7a2d5230a3b",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/shard-operations/rebalancing-resharding/figures/indiana-bell.jpg": {
+  "from": "5c50b36fa3c69ded",
+  "w": 1091,
+  "h": 870,
+  "widths": [
+   720,
+   1091
+  ]
+ },
+ "distributed-systems/sharding-strategies/consistent-hashing/figures/cache-servers.jpg": {
+  "from": "6ae09c835d2bc53e",
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "distributed-systems/sharding-strategies/consistent-hashing/figures/milk-cans.jpg": {
+  "from": "bf329d66d9016ab4",
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "distributed-systems/sharding-strategies/hash-partitioning/figures/booths.jpg": {
+  "from": "27bc9ebe814c3a05",
+  "w": 1200,
+  "h": 898,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/sharding-strategies/hash-partitioning/figures/drawer.jpg": {
+  "from": "8e3de4fdd4cdeb14",
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/time-order/clock-skew-ntp/figures/cesium.jpg": {
+  "from": "f7164fad94797dc7",
+  "w": 900,
+  "h": 716,
+  "widths": [
+   720,
+   900
+  ]
+ },
+ "distributed-systems/time-order/clock-skew-ntp/figures/clockwork.jpg": {
+  "from": "800162510f878dce",
+  "w": 900,
+  "h": 900,
+  "widths": [
+   720,
+   900
+  ]
+ },
+ "distributed-systems/time-order/clock-skew-ntp/figures/tower-clock.jpg": {
+  "from": "33e17bf647d4655c",
+  "w": 900,
+  "h": 1166,
+  "widths": [
+   720,
+   900
+  ]
+ },
+ "distributed-systems/time-order/monotonic-vs-wall-clocks/figures/crystal.jpg": {
+  "from": "b609662a56457c78",
+  "w": 1200,
+  "h": 907,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/time-order/monotonic-vs-wall-clocks/figures/hourglass.jpg": {
+  "from": "71018204ed57191e",
+  "w": 967,
+  "h": 1959,
+  "widths": [
+   720,
+   967
+  ]
+ },
+ "distributed-systems/transaction-protocols/sagas/figures/bathroom.jpg": {
+  "from": "887b00885fe6936f",
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/transaction-protocols/sagas/figures/reservisor.jpg": {
+  "from": "7d1a125f59d8cd0a",
+  "w": 1200,
+  "h": 1329,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/transaction-protocols/transactional-outbox/figures/carbon.jpg": {
+  "from": "c823d2cf7bfb3a4b",
+  "w": 1200,
+  "h": 898,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/transaction-protocols/transactional-outbox/figures/imprinter.jpg": {
+  "from": "d261e0be869a1696",
+  "w": 1200,
+  "h": 902,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/transaction-protocols/transactional-outbox/figures/register.jpg": {
+  "from": "6866ac24437a6ed4",
+  "w": 899,
+  "h": 1200,
+  "widths": [
+   720,
+   899
+  ]
+ },
+ "distributed-systems/transaction-protocols/two-phase-commit/figures/disk.jpg": {
+  "from": "5a6b0db8ac8b0d98",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/transaction-protocols/two-phase-commit/figures/key-safe.jpg": {
+  "from": "b5cc23e28100f8de",
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "distributed-systems/transaction-protocols/two-phase-commit/figures/notary.jpg": {
+  "from": "740f81f4ea5f3e15",
+  "w": 750,
+  "h": 951,
+  "widths": [
+   720,
+   750
+  ]
+ },
  "system-design/architecture-records/architecture-decision-records/figures/jetty.jpg": {
   "from": "ef1cf5d1110cf946",
   "w": 1200,
