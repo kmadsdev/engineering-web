@@ -46,6 +46,11 @@ const RT = 'subjects/networking/routing/routing-tables'
 const BG = 'subjects/networking/routing/bgp-autonomous-systems'
 const SU = 'subjects/networking/ip-addressing/subnetting-cidr'
 const BS = 'subjects/data-structures-algorithms/algorithm-paradigms/binary-search'
+const BF = 'subjects/data-structures-algorithms/graph-algorithms/breadth-first-search'
+const DF = 'subjects/data-structures-algorithms/graph-algorithms/depth-first-search'
+const HM = 'subjects/data-structures-algorithms/hash-based-structures/hash-maps-sets'
+const QS = 'subjects/data-structures-algorithms/sorting-selection/quicksort-quickselect'
+const DP = 'subjects/data-structures-algorithms/algorithm-paradigms/dynamic-programming'
 
 export const LABS: Lab[] = [
   {
@@ -207,7 +212,35 @@ export const LABS: Lab[] = [
     task: 'Find one picture among 480 with nine looks. Then repair a rule that never ends, and see when the search lies.',
     about: 'A shop window, a camera that takes a picture every minute, and a cake that’s gone in the morning.',
     topics: [{ path: BS, id: 'id-01', title: 'Who Took the Cake?' }, { path: BS, id: 'id-02', title: 'Two Fingers & a Promise' }, { path: BS, id: 'id-03', title: 'The Repaired Rose' }, { path: BS, id: 'lo-14', title: 'Endless Loops & Loop Forms' }, { path: BS, id: 'lo-16', title: 'More Than One Change' }],
-    height: [600, 900], load: () => import('./cake/Lab'),
+    height: [640, 1067], load: () => import('./cake/Lab'),
+  },
+  {
+    id: 'school', area: 'data-structures-algorithms', title: 'School is closed',
+    task: 'Tell ten families with the shortest chains of calls. Then make one chain too long, and find the rule that saves the most calls.',
+    about: 'It has snowed all night, and every family calls its friends. You decide who’s next.',
+    topics: [{ path: BF, id: 'id-01', title: 'School Is Closed' }, { path: BF, id: 'lo-06', title: 'Parents & Paths' }, { path: BF, id: 'id-03', title: 'Sibel Asks Instead' }, { path: DF, id: 'id-01', title: 'A Cave with Circles' }],
+    height: [788, 1130], load: () => import('./school/Lab'),
+  },
+  {
+    id: 'coat', area: 'data-structures-algorithms', title: 'Whose coat is it?',
+    task: 'Hang up five coats without a list. Then lose one that’s still there, and find out what was missing.',
+    about: 'A cloakroom without tickets, three guests who want the same hook, and a red clip.',
+    topics: [{ path: HM, id: 'id-01', title: 'Theatre Cloakroom' }, { path: HM, id: 'id-02', title: 'Two Guests, One Hook' }, { path: HM, id: 'mo-05', title: 'Insert, Lookup & Delete' }, { path: HM, id: 'mo-06', title: 'Load Factor & Growth' }],
+    height: [607, 947], load: () => import('./coat/Lab'),
+  },
+  {
+    id: 'kids', area: 'data-structures-algorithms', title: 'Pick a child',
+    task: 'Sort eight children with few looks. Then find the row that ruins a good rule, and the habit that nobody can ruin.',
+    about: 'Sports day without a ruler: one child is the measure, the shorter ones go left, the others right.',
+    topics: [{ path: QS, id: 'id-01', title: 'The First in Line' }, { path: QS, id: 'id-02', title: 'Two Helpers, One Field' }, { path: QS, id: 'id-03', title: 'Monday, Shortest First' }, { path: QS, id: 'id-04', title: 'Medals and the Ten Tallest' }],
+    height: [669, 918], load: () => import('./kids/Lab'),
+  },
+  {
+    id: 'coins', area: 'data-structures-algorithms', title: 'Coins of 1, 4 and 6',
+    task: 'Give 8 back with two coins, and fill a strip that knows every answer. Then find out what it forgot at noon.',
+    about: 'A market stall, a strip of paper on the counter, and a till with a single 4.',
+    topics: [{ path: DP, id: 'id-01', title: 'Eight in Change' }, { path: DP, id: 'id-02', title: 'The Strip on the Counter' }, { path: DP, id: 'id-03', title: 'Reading Backwards' }, { path: DP, id: 'id-04', title: 'The Last Coin of 4' }],
+    height: [506, 727], load: () => import('./coins/Lab'),
   },
 ]
 export const labById = (id: string) => LABS.find((l) => l.id === id)

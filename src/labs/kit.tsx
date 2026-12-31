@@ -52,3 +52,25 @@ export function useParts(n: number, finish: () => void) {
   const tick = useCallback((i: number) => set((d) => (d[i] ? d : d.map((x, k) => x || k === i))), [])
   return [done, tick] as const
 }
+/** Parts of a lab behind tabs. `next` opens a part from a button at the end of the part before, and takes the keyboard and the screen to its tab.
+ *  If a pressed button is gone afterwards, the keyboard's place goes to what comes next, and not to the top of the page. */
+export function usePart<T extends string>(first: T) {
+  const box = useRef<HTMLDivElement>(null)
+  const [part, setPart] = useState<T>(first)
+  const next = (p: T) => { setPart(p); requestAnimationFrame(() => box.current?.querySelector<HTMLElement>('.segments [aria-pressed=true]')?.focus()) }
+  useEffect(() => {
+    const el = box.current!
+    let inside = false
+    const came = () => { inside = true }
+    const left = (e: FocusEvent) => { const from = e.target as Node, to = e.relatedTarget; setTimeout(() => { if (!to && from.isConnected) inside = false }) }
+    const seen = new MutationObserver(() => {
+      if (!inside || document.activeElement !== document.body) return
+      const to = el.querySelector<HTMLElement>('.kids-line button, .coin-row button') ?? [...el.querySelectorAll<HTMLElement>('.hero-row button:not([aria-disabled=true])')].at(-1)
+      to?.focus({ preventScroll: true })
+    })
+    seen.observe(el, { childList: true, subtree: true })
+    el.addEventListener('focusin', came); el.addEventListener('focusout', left)
+    return () => { seen.disconnect(); el.removeEventListener('focusin', came); el.removeEventListener('focusout', left) }
+  }, [])
+  return { box, part, setPart, next }
+}

@@ -61,7 +61,7 @@ export default function KeepTheStoneBusy({ onSolved }: LabProps) {
         <p className="note">Baskets in the chute during half an hour.</p>
         {who === 'carmen' && d.falls.length > 0 && <div className="hero-row flat"><button type="button" className="button" onClick={() => setT(Math.ceil(d.falls[0]))}>The first basket falls</button><button type="button" className="button" onClick={() => setT(Math.ceil(d.cuts[0].t))}>She hears of it</button></div>}
       </div>
-      <p className={`verdict-box ${!full ? 'info' : s.fallen || s.chute > 8 ? 'bad' : 'ok'}`} role="status">{verdict}{step === 3 && who === 'carmen' && length === 'long' && one < 300 && ' Go on in time. Five minutes are 150 baskets in front of the small one, at two seconds each.'}{step > 0 && step < 4 && who === 'you' && ' Now let somebody else decide.'}</p>
+      <p className={`verdict-box ${!full ? 'info' : s.fallen || s.chute > 8 ? 'bad' : 'ok'}`} role="status">{verdict}{step === 3 && who === 'carmen' && length === 'long' && one < 300 && ' Move the time to where the line is higher. Five minutes are 150 baskets in front of the small one, at two seconds each.'}{step > 0 && step < 4 && who === 'you' && ' Now let somebody else decide.'}</p>
       <dl className="lab-facts">
         <Fact name="The stone is busy" state={full ? 'ok' : 'warn'} note="in the last minute">{fmt(share * 100)} %</Fact>
         <Fact name="The bell comes after" state={s.bell > 30 ? 'warn' : undefined} note="from tipping to ringing">{s.bell ? secs(s.bell) : 'not yet'}</Fact>

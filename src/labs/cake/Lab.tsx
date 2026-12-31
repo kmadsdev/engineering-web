@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { Fact, Goals, Pick, useParts } from '../kit'
+import { Fact, Goals, Pick, usePart, useParts } from '../kit'
 import type { LabProps } from '../registry'
 import { gone, left, look, PICTURES, search, START, time, type Night, type Rule } from './model'
 
@@ -122,10 +122,10 @@ function RosePart({ solved }: { solved(): void }) {
 }
 
 export default function WhoTookTheCake({ onSolved }: LabProps) {
-  const [part, setPart] = useState<Part>('look')
+  const { box, part, setPart, next } = usePart<Part>('look')
   const [done, tick] = useParts(3, () => onSolved('Each look throws half of the strip away. With twice as many pictures you’d need one look more. The price is a condition: what’s gone has to stay gone. If it comes back, the search still gives an answer, and nothing on it says that it’s the wrong one.'))
   return (
-    <div className="cake">
+    <div className="cake" ref={box}>
       <p className="note">At 22:00 Ludmila locks her bakery, and the birthday cake stands in the shop window. At 6:00 it’s gone. A camera took a picture every minute.</p>
       <Goals parts={[
         [done[0], 'Find the first picture without the cake, in at most nine looks.'],
@@ -133,7 +133,7 @@ export default function WhoTookTheCake({ onSolved }: LabProps) {
         [done[2], 'In the second night, find the picture on which the cake leaves for good, without luck.'],
       ]} />
       <Pick label="What you do" value={part} options={[['look', 'You look'], ['rule', 'Quim’s fingers'], ['rose', 'The second night']]} onChange={setPart} />
-      {part === 'look' ? <LookPart solved={() => tick(0)} next={() => setPart('rule')} /> : part === 'rule' ? <RulePart solved={() => tick(1)} next={() => setPart('rose')} /> : <RosePart solved={() => tick(2)} />}
+      {part === 'look' ? <LookPart solved={() => tick(0)} next={() => next('rule')} /> : part === 'rule' ? <RulePart solved={() => tick(1)} next={() => next('rose')} /> : <RosePart solved={() => tick(2)} />}
     </div>
   )
 }
