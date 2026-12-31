@@ -140,6 +140,9 @@ function repairAnchors(pages: PageData[]): string[] {
     const fix = (s: string) => s.replace(/href="([^"#]*)#([^"]+)"/g, (all, path: string, id: string) => {
       const ids = places.get(path || own)
       if (!ids || ids.has(id)) return all
+      // The archive's own heading is "Level 3: Under the hood", and here the level has only its name
+      const level = id.replace(/^level-\d-/, '')
+      if (ids.has(level)) return `href="${path}#${level}"`
       loose.push(`${p.path}: ${path || 'the page itself'} has no place #${id}`)
       return `href="${path || own}"`
     })
