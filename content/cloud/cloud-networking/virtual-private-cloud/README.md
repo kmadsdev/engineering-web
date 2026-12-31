@@ -604,7 +604,7 @@ sequenceDiagram
 *Figure 14: The guest talks to a router that doesn't exist. It asks for the router and not for the database, because 10.40.96.15 lies in another subnet.*
 
 - **AWS showed this in 2013** for two machines in one subnet: the host intercepts the ARP request, asks the mapping service with network and address, and answers in the owner's name. If a host asks for a network of which it runs no machine, the question is denied and an alarm goes off [[2]](#r2).
-- **DHCP, the question "what's my address?", works the same way.** The host knows the answer, because the control plane, the part of the cloud that carries out orders, gave it the interface.
+- **DHCP, the question "what's my address?", works the same way.** The host knows the answer, because the [control plane](../../../system-design/core-trade-offs/control-plane-vs-data-plane/README.md), the part of the cloud that carries out orders, gave it the interface.
 
 **What breaks when old software moves in.** Everything that needs "everybody on this cable":
 

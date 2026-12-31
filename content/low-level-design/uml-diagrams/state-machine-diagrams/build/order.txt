@@ -1,0 +1,12 @@
+# state   event      next state
+placed    pay        paying
+paying    confirmed  paid
+paying    declined   placed
+paying    timeout    placed
+paid      pack       packed
+packed    hand_over  shipped
+shipped   deliver    delivered
+shipped   returned   canceled
+placed    cancel     canceled
+paid      cancel     canceled
+packed    cancel     canceled

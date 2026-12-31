@@ -744,7 +744,7 @@ In the shop: the workshop was so full of bikes that the repairers couldn't get t
 <a id="rc-23"></a>
 ## `RC-23` GitHub's Webhooks, 2024
 <!-- Real Cases |  | A configuration change after which nobody could put anything into the queue -->
-**What people saw.** A *webhook* is a call that GitHub makes to your server when something happens in your project, such as a new commit. Many teams start their tests that way. On 5 July 2024 from 16:31 UTC these calls came late: 24 minutes on average, and 71 at most. [[23]](#r23)
+**What people saw.** A *[webhook](../../../apis-backend/push-streaming-styles/webhooks/README.md)* is a call that GitHub makes to your server when something happens in your project, such as a new commit. Many teams start their tests that way. On 5 July 2024 from 16:31 UTC these calls came late: 24 minutes on average, and 71 at most. [[23]](#r23)
 
 ![A time line of the afternoon. From 16:31 to 18:08 jobs were rejected, and webhooks came 24 minutes late on average. From 18:21 to 21:14 too few machines took jobs in, and jobs came 45 seconds late on average](./figures/github.svg)
 *Figure 18: The first problem was at the counter, not in the workshop. The second came minutes after the repair of the first. Times from GitHub's report.*

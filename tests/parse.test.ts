@@ -129,6 +129,11 @@ describe('small helpers', () => {
   it('puts the right answer among three different ones', () => {
     for (let n = 3; n < 12; n++) for (let i = 0; i < n; i++) { const o = options(n, i); expect(o).toHaveLength(3); expect(new Set(o).size).toBe(3); expect(o).toContain(i); expect(Math.max(...o)).toBeLessThan(n) }
   })
+  it('drops an anchor that has the name of the heading after it, and keeps others', () => {
+    const p = parsePage(PAGE.replace('# Reference\n', '<a id="reference"></a>\n# Reference\n<a id="reference-machine"></a>\n## Reference machine\nA stove.\n\n<a id="other"></a>\n## Reference pot\nA pot.\n'), env)
+    expect(JSON.stringify(p.levels)).not.toMatch(/<a id=\\"reference/)
+    expect(JSON.stringify(p.levels)).toContain('<a id=\\"other')
+  })
   it('finds a subject before its topics, and finished pages first', () => {
     const e = (title: string, depth: Entry['depth'], code: string): Entry => ({ path: `subjects/cloud/${title}`, title, code, depth, question: '', topics: [{ id: 'aa-01', title: `${title} basics`, answers: '' }] })
     const list = [e('Zones old', 'plan', 'NW-13.02'), e('Zones', 'deep', 'NW-13.03')]

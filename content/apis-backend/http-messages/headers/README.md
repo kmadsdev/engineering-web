@@ -343,7 +343,7 @@ How does a proxy know which is which? The field `Connection` holds a list of nam
 | `TE` | which forms and trailers the sender of it can take |
 | `Upgrade` | "let's switch to another protocol on this connection" |
 
-HTTP/2 doesn't use these fields, and a message with one of them is invalid there. The one exception is `TE: trailers` in a request [[6]](#r6).
+[HTTP/2](../../../networking/http-versions/http-2/README.md) doesn't use these fields, and a message with one of them is invalid there. The one exception is `TE: trailers` in a request [[6]](#r6).
 
 **End-to-end doesn't mean untouched.** `Via` and `X-Forwarded-For` travel to the end, and every proxy adds to them. Nor does it mean secret: each machine that ends the encryption reads all fields.
 

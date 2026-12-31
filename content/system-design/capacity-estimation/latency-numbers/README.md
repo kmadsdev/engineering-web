@@ -637,7 +637,7 @@ All rows: 0.25 ms + size × 8 / rate (**calc**). By hand: 40,000 × 8 / 1 Gbit/s
 <a id="rc-21"></a>
 ## `RC-21` GitHub, 21 October 2018
 <!-- Real Cases | The kitchen that moved away | How programs failed because their healthy databases stood on the other coast -->
-**What people saw.** GitHub showed old and inconsistent data for 24 hours and 11 minutes. Notifications to other programs (*webhooks*) and the building of websites (GitHub Pages) stood still for most of that time. [[10]](#r10)
+**What people saw.** GitHub showed old and inconsistent data for 24 hours and 11 minutes. Notifications to other programs (*[webhooks](../../../apis-backend/push-streaming-styles/webhooks/README.md)*) and the building of websites (GitHub Pages) stood still for most of that time. [[10]](#r10)
 
 **What happened inside.** GitHub's programs ran on the US East Coast, next to the *primary* databases, the ones that accept writes. At 22:52 UTC failing optical equipment was replaced, and the East Coast data center lost its connection to the network hub for 43 seconds. A tool named Orchestrator noticed that the primaries were gone and appointed new ones on the West Coast. That's what it was built for.
 

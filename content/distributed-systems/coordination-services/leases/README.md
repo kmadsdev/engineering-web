@@ -644,7 +644,7 @@ In the house: everybody who isn't sure stops playing and runs up the stairs, aga
 <!-- Real Cases |  | Three hours of backlog after the cause was gone -->
 A caretaker's telephone was dead for the evening, one lease after the other ran out, and when it worked again everybody needed a new one at the same moment. In October 2025 this happened to the system that manages Amazon's servers in Virginia [[14]](#r14). The whole outage, which began with DynamoDB's address, is told in [AWS DynamoDB Outage (2025)](../../../reliability-performance/outage-case-studies/aws-dynamodb-outage/README.md). Here is only the part about the leases.
 
-EC2 rents out virtual machines. The physical servers below them are called droplets inside Amazon. A program called DropletWorkflow Manager keeps a lease for each droplet and checks its state every few minutes. A droplet without a lease gets no new virtual machines.
+EC2 rents out [virtual machines](../../../cloud/compute/virtual-machines/README.md). The physical servers below them are called droplets inside Amazon. A program called DropletWorkflow Manager keeps a lease for each droplet and checks its state every few minutes. A droplet without a lease gets no new virtual machines.
 
 ![A time line. From 11:48 PM to 2:25 AM DynamoDB is ill and leases run out slowly. From 2:25 to 5:28 AM only the leases are missing. At 4:14 AM work is limited and hosts are restarted](./figures/ec2.svg)
 *Figure 17: The backlog lasted longer than its cause. Times from Amazon's report.*

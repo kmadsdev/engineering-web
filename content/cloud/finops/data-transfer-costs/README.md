@@ -167,7 +167,7 @@ The theater grows. Now it's Marola, a shop that sells 50 million tickets a month
 - **Address**: the number under which a server is reached. A private address only works inside the private network, a public one from everywhere.
 - **Endpoint**: a direct way from the private network to a service of the provider. A **gateway endpoint** is only an entry in the route table, for the bucket and for one of the databases, and it's free. An **interface endpoint** is an address of its own for most other services, and costs a little per hour and per GB.
 - **CDN**: a content delivery network, the delivery network of Level 1. Each city where it keeps copies is an **edge**.
-- **Kafka**: a system that passes on streams of messages between programs.
+- **[Kafka](../../../distributed-systems/brokers/apache-kafka/README.md)**: a system that passes on streams of messages between programs.
 - **Route table**: a list that says which way data takes, by destination.
 - **Hub**: a central router that connects many private networks of one company.
 - **Meter**: where the provider counts bytes for the bill. It's the counter at the door.

@@ -51,6 +51,9 @@ const DF = 'subjects/data-structures-algorithms/graph-algorithms/depth-first-sea
 const HM = 'subjects/data-structures-algorithms/hash-based-structures/hash-maps-sets'
 const QS = 'subjects/data-structures-algorithms/sorting-selection/quicksort-quickselect'
 const DP = 'subjects/data-structures-algorithms/algorithm-paradigms/dynamic-programming'
+const RC = 'subjects/low-level-design/concurrency-basics/race-conditions-critical-sections'
+const DR = 'subjects/low-level-design/structural-patterns/decorator'
+const LR = 'subjects/low-level-design/medium-problems/design-an-lru-cache'
 
 export const LABS: Lab[] = [
   {
@@ -241,6 +244,27 @@ export const LABS: Lab[] = [
     about: 'A market stall, a strip of paper on the counter, and a till with a single 4.',
     topics: [{ path: DP, id: 'id-01', title: 'Eight in Change' }, { path: DP, id: 'id-02', title: 'The Strip on the Counter' }, { path: DP, id: 'id-03', title: 'Reading Backwards' }, { path: DP, id: 'id-04', title: 'The Last Coin of 4' }],
     height: [506, 727], load: () => import('./coins/Lab'),
+  },
+  {
+    id: 'bank', area: 'low-level-design', title: 'Break the bank',
+    task: 'Get 160 out of an account with 100, only by choosing who calls next. Then find the rules that nobody can break.',
+    about: 'Two counters, one card, and a man with one telephone. Everybody tells the truth, and the bank still pays twice.',
+    topics: [{ path: RC, id: 'id-01', title: 'Two Surprises, One Account' }, { path: RC, id: 'id-02', title: 'Look Again, One Sentence, Stay on the Line' }, { path: RC, id: 'sm-14', title: 'The Number of Orders' }, { path: RC, id: 'by-23', title: 'Break It: One Teller Keeps the Old Way' }],
+    height: [810, 1140], load: () => import('./bank/Lab'),
+  },
+  {
+    id: 'layers', area: 'low-level-design', title: 'Fatou’s page, please',
+    task: 'Put five layers in an order that keeps every promise. First, show a mother somebody else’s child.',
+    about: 'A kindergarten’s app, five layers that each do their job, and 120 ways to stack them.',
+    topics: [{ path: DR, id: 'id-03', title: 'From Clothes to Layers' }, { path: DR, id: 'lo-08', title: 'Retry & Timeout Order' }, { path: DR, id: 'lo-09', title: 'Cache & Login Order' }, { path: DR, id: 'lo-10', title: 'Where to Count' }, { path: DR, id: 'ao-14', title: 'All 120 Orders' }],
+    height: [871, 1490], load: () => import('./layers/Lab'),
+  },
+  {
+    id: 'dancers', area: 'low-level-design', title: 'Who has to go?',
+    task: 'Choose who leaves the line when somebody new comes in. Then move one child to the front, and lose nobody.',
+    about: 'A birthday party with room for four dancers, an aunt with a simple rule, and six hands that have to change.',
+    topics: [{ path: LR, id: 'id-01', title: 'Cyprian’s Line' }, { path: LR, id: 'id-02', title: 'Board on the Wall' }, { path: LR, id: 'ma-07', title: 'Six Pointers' }, { path: LR, id: 'sm-16', title: 'Order of the Writes' }],
+    height: [563, 800], load: () => import('./dancers/Lab'),
   },
 ]
 export const labById = (id: string) => LABS.find((l) => l.id === id)

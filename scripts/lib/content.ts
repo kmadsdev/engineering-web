@@ -55,11 +55,11 @@ export async function loadContent() {
   async function subjectPage(dir: string, area: string, group: string, section: string): Promise<SubjectPage> {
     const programs: Program[] = []
     const url = `${BASE}/subjects/${dir}`
-    const listed = (d: string) => (existsSync(join(C, d)) ? readdirSync(join(C, d)).filter((f) => statSync(join(C, d, f)).isFile() && f !== 'README.md').map((f) => posix.join(d, f)) : [])
-    for (const f of [...listed(`${dir}/build`), ...listed(dir)]) {
+    const listed = (d: string, deep = false): string[] => (existsSync(join(C, d)) ? readdirSync(join(C, d)).map((f) => posix.join(d, f)).flatMap((f) => (statSync(join(C, f)).isFile() ? (f.endsWith('/README.md') ? [] : [f]) : deep ? listed(f, true) : [])) : [])
+    for (const f of [...listed(`${dir}/build`, true), ...listed(dir)]) {
       const text = read(f)
       const file = f.slice(dir.length + 1)
-      programs.push({ file, name: basename(f), bytes: Buffer.byteLength(text), lines: text.replace(/\n$/, '').split('\n').length, about: aboutProgram(text) })
+      programs.push({ file, name: file.replace(/^build\//, ''), bytes: Buffer.byteLength(text), lines: text.replace(/\n$/, '').split('\n').length, about: aboutProgram(text) })
       files.push({ path: `subjects/${f}`, data: text })
       files.push({ path: `code/${f}.txt`, data: highlight(text, extname(f).slice(1) === 'txt' ? 'text' : extname(f).slice(1)) })
     }

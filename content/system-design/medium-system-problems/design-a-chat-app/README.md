@@ -236,7 +236,7 @@ Some years later. Ana works in Lisbon, Rui lives in São Paulo, and their notes 
 
 These words come up all the time from here on:
 
-- A **server** is a computer that answers others over a network. A **data center** is a building full of them. A **region** is a city or area with several data centers that fail independently, called **zones**.
+- A **server** is a computer that answers others over a network. A **data center** is a building full of them. A **[region](../../../cloud/cloud-models/regions-availability-zones/README.md)** is a city or area with several data centers that fail independently, called **zones**.
 - **ms** is a millisecond, a thousandth of a second. The **median**, also called **p50**, is the middle value: half are faster. At **p99**, 99 of 100 are faster. **kB, MB, GB, TB, PB** are thousand, million, billion, trillion and quadrillion bytes. A **GiB** is 7 % more than a GB.
 - A **frame** is one small packet of data between phone and server, such as "here's a message" (SEND) or "I have it".
 - A **database** keeps rows in tables on a disk. The **commit** is the moment from which a crash can't take a change away any more.

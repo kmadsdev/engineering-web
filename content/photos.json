@@ -1501,6 +1501,579 @@
    750
   ]
  },
+ "low-level-design/behavioral-patterns/iterator/figures/bookmarks.jpg": {
+  "from": "af44ef1ac7e6bde5",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/behavioral-patterns/iterator/figures/bus-interior.jpg": {
+  "from": "dbb9a7a03381b470",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/behavioral-patterns/observer/figures/ice-drill.jpg": {
+  "from": "7e7e18c1bfe29372",
+  "w": 960,
+  "h": 720,
+  "widths": [
+   720,
+   960
+  ]
+ },
+ "low-level-design/behavioral-patterns/observer/figures/ticker.jpg": {
+  "from": "3d779e3cf8ee5f3a",
+  "w": 1200,
+  "h": 1485,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/behavioral-patterns/state/figures/baby-bath.jpg": {
+  "from": "02ee27ffd8eaae0b",
+  "w": 1200,
+  "h": 642,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/behavioral-patterns/state/figures/cam-timer.jpg": {
+  "from": "13cc75422b5e2537",
+  "w": 1200,
+  "h": 1015,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/behavioral-patterns/strategy/figures/tool-changer.jpg": {
+  "from": "e93f514a16376420",
+  "w": 1000,
+  "h": 1504,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/behavioral-patterns/strategy/figures/vegetable-show.jpg": {
+  "from": "e2701f33c3348a9e",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/building-blocks/classes-objects/figures/savings-book.jpg": {
+  "from": "70a4300f220ff0ac",
+  "w": 1000,
+  "h": 756,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/building-blocks/classes-objects/figures/xerox-alto.jpg": {
+  "from": "5c666dbb2fd34b5c",
+  "w": 1200,
+  "h": 960,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/building-blocks/enums/figures/flag-sign.jpg": {
+  "from": "33e65f3253c80264",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/building-blocks/immutable-objects/figures/cookbook.jpg": {
+  "from": "662e0582991e868a",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/building-blocks/immutable-objects/figures/palimpsest.jpg": {
+  "from": "853bb69302b9f40c",
+  "w": 722,
+  "h": 541,
+  "widths": [
+   720,
+   722
+  ]
+ },
+ "low-level-design/building-blocks/interfaces/figures/hospital-socket.jpg": {
+  "from": "ece18b25be531b38",
+  "w": 1200,
+  "h": 1065,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/building-blocks/interfaces/figures/organ.jpg": {
+  "from": "0135686497050435",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/building-blocks/object-equality-hashing/figures/chip-8087.jpg": {
+  "from": "27fa457d0a96bf17",
+  "w": 1000,
+  "h": 770,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/building-blocks/object-equality-hashing/figures/dye-shelf.jpg": {
+  "from": "c2f690b65e3325ce",
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/class-relationships/composition/figures/houseboat.jpg": {
+  "from": "183ace0708b77c05",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/class-relationships/composition/figures/opened-hull.jpg": {
+  "from": "a993beac124f00b4",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-basics/memory-models-happens-before/figures/flag-up.jpg": {
+  "from": "939bd8b2e450ef06",
+  "w": 1200,
+  "h": 796,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-basics/memory-models-happens-before/figures/pentium-pro.jpg": {
+  "from": "fb1b49e1d4130829",
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-basics/race-conditions-critical-sections/figures/bank.jpg": {
+  "from": "4450446d5b10ca7d",
+  "w": 1200,
+  "h": 757,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-basics/race-conditions-critical-sections/figures/lines.jpg": {
+  "from": "170cee811344533a",
+  "w": 1200,
+  "h": 797,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-challenges/deadlock/figures/scissors-glue.jpg": {
+  "from": "d034d75f4e2e6a0e",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-challenges/deadlock/figures/token.jpg": {
+  "from": "7033de6e0fdea40f",
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/concurrency-patterns/producer-consumer-pattern/figures/pancake.jpg": {
+  "from": "88dd4155f9208a55",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-patterns/producer-consumer-pattern/figures/spillway.jpg": {
+  "from": "23f6e0b9214478f7",
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/concurrency-patterns/thread-pool-pattern/figures/booths.jpg": {
+  "from": "68483e573e12bdba",
+  "w": 1200,
+  "h": 673,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-patterns/thread-pool-pattern/figures/switchboard.jpg": {
+  "from": "1440cca468ad270a",
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-problems/design-a-concurrent-hashmap/figures/cloakroom.jpg": {
+  "from": "3b25397bc7ae5c86",
+  "w": 1200,
+  "h": 462,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-problems/design-a-concurrent-hashmap/figures/moved.jpg": {
+  "from": "71556a1a37a0a7a9",
+  "w": 1200,
+  "h": 960,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/concurrency-problems/design-a-thread-safe-blocking-queue/figures/belt.jpg": {
+  "from": "a9d43a04b22bd50d",
+  "w": 620,
+  "h": 240,
+  "widths": [
+   620
+  ]
+ },
+ "low-level-design/concurrency-problems/design-a-thread-safe-blocking-queue/figures/carousel.jpg": {
+  "from": "89abd38e2289910c",
+  "w": 1200,
+  "h": 911,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/coupling-cohesion/composition-over-inheritance/figures/modular-synthesizer.jpg": {
+  "from": "3509f2052165a6d6",
+  "w": 1200,
+  "h": 844,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/coupling-cohesion/composition-over-inheritance/figures/rubber-duck.jpg": {
+  "from": "4d789e1ff98a42a4",
+  "w": 779,
+  "h": 495,
+  "widths": [
+   720,
+   779
+  ]
+ },
+ "low-level-design/coupling-cohesion/deep-vs-shallow-modules/figures/concierge.jpg": {
+  "from": "c4e5a4a2b834ba8f",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/coupling-cohesion/deep-vs-shallow-modules/figures/servants-bells.jpg": {
+  "from": "8e6c12ef0b8f4601",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/coupling-cohesion/high-cohesion-low-coupling/figures/kwic-index.png": {
+  "from": "61ec054b83b97bba",
+  "w": 804,
+  "h": 461,
+  "widths": [
+   720,
+   804
+  ]
+ },
+ "low-level-design/coupling-cohesion/high-cohesion-low-coupling/figures/moving-boxes.jpg": {
+  "from": "3fc38bba9f90b1e2",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/easy-problems/design-a-parking-lot/figures/gate.jpg": {
+  "from": "01f26f62615ca925",
+  "w": 1200,
+  "h": 676,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/easy-problems/design-a-parking-lot/figures/muni.jpg": {
+  "from": "455b8c9b684cde8f",
+  "w": 960,
+  "h": 799,
+  "widths": [
+   720,
+   960
+  ]
+ },
+ "low-level-design/execution-models/event-loop/figures/macintosh.jpg": {
+  "from": "6bedd18c47b30cc8",
+  "w": 1200,
+  "h": 1106,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/execution-models/event-loop/figures/simul.jpg": {
+  "from": "081b968c0d32c7d3",
+  "w": 1200,
+  "h": 1002,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/execution-models/futures-async-await/figures/bookmark.jpg": {
+  "from": "0771b4d0e9d9ec82",
+  "w": 323,
+  "h": 760,
+  "widths": [
+   323
+  ]
+ },
+ "low-level-design/execution-models/futures-async-await/figures/shoe-street.jpg": {
+  "from": "d34bc2df94a4ba99",
+  "w": 880,
+  "h": 700,
+  "widths": [
+   720,
+   880
+  ]
+ },
+ "low-level-design/execution-models/virtual-threads-coroutines/figures/reading-room.jpg": {
+  "from": "9cc78c88646ebefc",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/execution-models/virtual-threads-coroutines/figures/tape-drives.jpg": {
+  "from": "3c60f42c3bd28999",
+  "w": 1200,
+  "h": 675,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/four-pillars/encapsulation/figures/wall-calendar.jpg": {
+  "from": "7efbe1a122e5d959",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/four-pillars/polymorphism/figures/dog-scale.jpg": {
+  "from": "388f02f709e47099",
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/four-pillars/polymorphism/figures/switchboard.jpg": {
+  "from": "dd5ccca057f23742",
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/medium-problems/design-an-lru-cache/figures/chain.jpg": {
+  "from": "b4f30ae749228703",
+  "w": 640,
+  "h": 881,
+  "widths": [
+   640
+  ]
+ },
+ "low-level-design/medium-problems/design-an-lru-cache/figures/dance.jpg": {
+  "from": "e7ac0e084780c798",
+  "w": 1000,
+  "h": 665,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/structural-patterns/decorator/figures/child-snow.jpg": {
+  "from": "03ea8e711c32ee7d",
+  "w": 1200,
+  "h": 1797,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/structural-patterns/decorator/figures/stacked-dolls.jpg": {
+  "from": "7bd60bead91d7372",
+  "w": 1200,
+  "h": 1217,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/synchronization-primitives/atomics-memory-barriers/figures/apple-m1.jpg": {
+  "from": "88c66281bf3936b0",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/synchronization-primitives/atomics-memory-barriers/figures/soldering-stand.jpg": {
+  "from": "5c35217ebf8d2ec3",
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/synchronization-primitives/compare-and-swap/figures/pinball.jpg": {
+  "from": "1f11afbcdab0c766",
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "low-level-design/synchronization-primitives/compare-and-swap/figures/system-370.jpg": {
+  "from": "546b180c9c3b6297",
+  "w": 1200,
+  "h": 1350,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/synchronization-primitives/condition-variables/figures/bells.jpg": {
+  "from": "8e6c12ef0b8f4601",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/synchronization-primitives/condition-variables/figures/hen.jpg": {
+  "from": "f0215f91202212e5",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/synchronization-primitives/mutex/figures/hostel.jpg": {
+  "from": "8fd2e61754419b5a",
+  "w": 1200,
+  "h": 864,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/synchronization-primitives/mutex/figures/token-instrument.jpg": {
+  "from": "33a2bbe84e68b7da",
+  "w": 1200,
+  "h": 1800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/uml-diagrams/state-machine-diagrams/figures/lap-bars.jpg": {
+  "from": "5d138095d7926c22",
+  "w": 1200,
+  "h": 903,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "low-level-design/uml-diagrams/state-machine-diagrams/figures/lever-frame.jpg": {
+  "from": "a31dc34ecde14d99",
+  "w": 1200,
+  "h": 803,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "networking/dns/dns-resolution/figures/patch-panel.jpg": {
   "from": "93a6e25d695b0f68",
   "w": 1200,

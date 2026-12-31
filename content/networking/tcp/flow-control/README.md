@@ -948,7 +948,7 @@ $ python3 step3.py asks
 60 of 60 in the wall
 ```
 
-The first run ends because nothing is left that could happen. That's a deadlock: two sides, each waiting for the other. The second run has the same times as the slow motion of [SM-13](#sm-13), one second for each minute.
+The first run ends because nothing is left that could happen. That's a [deadlock](../../../low-level-design/concurrency-challenges/deadlock/README.md): two sides, each waiting for the other. The second run has the same times as the slow motion of [SM-13](#sm-13), one second for each minute.
 
 **Step 4: the tower.** Bricks need a minute up, slips a minute down.
 

@@ -187,7 +187,7 @@ Some words before we start:
 - **API**: the form in which one program asks another to do something. The reception of a cloud is an API.
 - **Region and zone**: a region is a group of data centers in one area, and a zone is a part of it that's meant to fail alone.
 - **System disk**: the disk with the operating system, from which a machine starts. It's usually a network disk. **Snapshot**: a copy of a disk at one moment, kept elsewhere.
-- **Bandwidth**: how much data fits through a cable in a second. Networks count in bits, disks in bytes: 8 Gbit are 1 GB. A **burst** is a short time in which you get more than you've paid for.
+- **[Bandwidth](../../../networking/network-models/bandwidth-latency-jitter-packet-loss/README.md)**: how much data fits through a cable in a second. Networks count in bits, disks in bytes: 8 Gbit are 1 GB. A **burst** is a short time in which you get more than you've paid for.
 - **Card**: a board in the host with a small processor of its own. It does the work for network and disks, so that the main processor stays free for the machines.
 - **Load balancer**: a program in front of many equal servers. It hands each request to one that's ready.
 

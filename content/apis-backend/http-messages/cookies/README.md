@@ -595,7 +595,7 @@ Sources: [[2]](#r2)[[7]](#r7)[[8]](#r8)[[32]](#r32)[[41]](#r41)
 <!-- Inside the Jar |  | Why one byte more per cookie can cost 152 KB on every page -->
 Each picture carries all tags too. A page of the dashboard makes 60 requests, and many real sites have collected 20 cookies: login, language, tests, statistics. What does it cost if each of them has 100 B?
 
-**Over HTTP/1.1** the line is written out each time. It has 8 + 20 × 100 + 19 × 2 + 2 = 2,048 B, and 60 of them make 122,880 B. At 10 Mbit/s upwards that takes 98 ms (**calc**). It goes in the direction in which home connections are slowest.
+**Over [HTTP/1.1](../../../networking/http-versions/http-1-1/README.md)** the line is written out each time. It has 8 + 20 × 100 + 19 × 2 + 2 = 2,048 B, and 60 of them make 122,880 B. At 10 Mbit/s upwards that takes 98 ms (**calc**). It goes in the direction in which home connections are slowest.
 
 **[HTTP/2](../../../networking/http-versions/http-2/README.md)** has a memory. Both ends keep a table of the header fields that they've already seen, and a repeated field shrinks to a number of one byte. Browsers put each cookie into the table on its own. So the first request pays 20 × 102 B, and the other 59 pay 20 B each: 2,040 + 1,180 = 3,220 B. That's 38 times less.
 

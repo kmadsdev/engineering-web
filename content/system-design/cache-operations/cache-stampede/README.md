@@ -730,7 +730,7 @@ The 1 to 20 minutes shrink the number of renewals by up to twenty. They don't sh
 | | the time stamps of all schemas of the last day are set to "now" by hand, so the cache fills itself |
 | 14:48 | traffic is let in again |
 
-**The cause.** Three things in a row: the switch with its mistake, the cache that emptied, and a rare deadlock inside MySQL, two threads that wait for each other forever. Honeycomb can't say for certain how the deadlock came about. They think that the flood of reads made it more likely. [[11]](#r11)
+**The cause.** Three things in a row: the switch with its mistake, the cache that emptied, and a rare [deadlock](../../../low-level-design/concurrency-challenges/deadlock/README.md) inside MySQL, two threads that wait for each other forever. Honeycomb can't say for certain how the deadlock came about. They think that the flood of reads made it more likely. [[11]](#r11)
 
 **What was changed**: the switch to the new storage system was completed, and all code that could turn off the writes behind the cache was removed. The engineers also expect to be faster next time, because they learned that handing over to the database's copy is the quickest way out of such a lock-up. [[11]](#r11)
 

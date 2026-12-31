@@ -320,7 +320,7 @@ By hand: 25 rows every 17.1 ms are 25 / 0.0171 = 1,462 a second, and 5,000 arriv
 
 PostgreSQL's manual has the same sum for a long way: 100 statements to a server 300 ms away take 30 s one at a time, and as little as 0.3 s of waiting in pipeline mode [[2]](#r2).
 
-- **Read while you send.** If the client only sends, the answers fill the memory between the two sides, the server stops reading, and both wait forever. PostgreSQL's manual warns of this deadlock and recommends the *non-blocking* mode of its library, in which a program that can't send at the moment goes on and reads answers instead [[2]](#r2).
+- **Read while you send.** If the client only sends, the answers fill the memory between the two sides, the server stops reading, and both wait forever. PostgreSQL's manual warns of this [deadlock](../../../low-level-design/concurrency-challenges/deadlock/README.md) and recommends the *non-blocking* mode of its library, in which a program that can't send at the moment goes on and reads answers instead [[2]](#r2).
 - **It needs independent requests.** If the second uses the result of the first, there's nothing to send early.
 - **After an error** PostgreSQL skips the rest of the pipeline up to the next point where the client asked for a fresh start.
 - **Answers in a fixed order** let one slow answer hold up all others. That's one reason why browsers gave the idea up in an older version of the rules by which they talk to servers, [HTTP/1.1](../../../networking/http-versions/http-1-1/README.md).

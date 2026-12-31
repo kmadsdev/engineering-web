@@ -217,7 +217,7 @@ These words are enough for this level:
 - A **fragment** is a finished piece of a page: the card with the picture, the name and the price of the red shoe.
 - A **row** is one line in a table of the database. A **commit** is the moment at which the database promises that a change is final.
 - The database writes each change into its **log**, a file that only grows at the end. A **log follower** is a program that reads along.
-- A **region** is a place with data centers. The **primary** is the database that takes the changes. A **replica** is a copy of the whole database that applies the primary's log. Its **lag** is how far it's behind.
+- A **[region](../../../cloud/cloud-models/regions-availability-zones/README.md)** is a place with data centers. The **primary** is the database that takes the changes. A **replica** is a copy of the whole database that applies the primary's log. Its **lag** is how far it's behind.
 - **ms** is a thousandth of a second.
 
 ## Reference shop

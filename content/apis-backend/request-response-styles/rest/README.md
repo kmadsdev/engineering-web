@@ -357,7 +357,7 @@ What most job adverts call REST is less than that. [Fielding's Definition vs Usa
 <!-- Constraints |  | What travels with each request, and what the server may remember -->
 Otto remembered Ines and went home. A server that keeps a login in its own memory does the same when it's restarted, and servers are restarted with every new version of the program.
 
-Stateless doesn't mean "no database". It means that the server remembers nothing about the *conversation*. There are two kinds of state, and only one of them moves to the client:
+[Stateless](../../../system-design/core-trade-offs/stateless-vs-stateful-services/README.md) doesn't mean "no database". It means that the server remembers nothing about the *conversation*. There are two kinds of state, and only one of them moves to the client:
 
 | State | Example | Where |
 |---|---|---|
@@ -492,7 +492,7 @@ Orchard is at level 2, with a `next` link in its lists. The step from 0 to 2 pay
 <!-- Choosing a Style | Compared with numbers | How many bytes the same order costs in five styles -->
 There are other counters. **RPC** (remote procedure call) looks like a phone line to a colleague: "run `GetOrder` with this id". [JSON-RPC](../json-rpc/README.md) and [gRPC](../grpc/README.md) are of that kind. With [GraphQL](../graphql/README.md) the visitor writes a shopping list of exactly the lines wanted. [SOAP](../soap/README.md) puts each letter into a standard envelope.
 
-"JSON is big, gRPC is small" is true for the body and misleading for the call. [styles.mjs](styles.mjs) reads the order in all five over HTTP/2, with the same token, and counts each byte that passes: headers and frames included, encryption not.
+"JSON is big, gRPC is small" is true for the body and misleading for the call. [styles.mjs](styles.mjs) reads the order in all five over [HTTP/2](../../../networking/http-versions/http-2/README.md), with the same token, and counts each byte that passes: headers and frames included, encryption not.
 
 ![Stacked bars of the bytes per call. REST 551, JSON-RPC 649, GraphQL 704, gRPC 410, SOAP 1,105. The token takes 223 bytes in each](./figures/sizes.svg)
 *Figure 11: The response body of gRPC is a third of REST's, the whole call still three quarters. The blue part, the token, is the same for all, because this library sends it in full each time. Drawn from the output of styles.mjs.*

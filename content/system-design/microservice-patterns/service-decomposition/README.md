@@ -251,7 +251,7 @@ For Maré, somebody has gone through the changes of a year. Now and then one cha
 
 170 + 90 + 95 = 355 changes stay inside, and 30 + 25 + 15 + 30 = 100 cross. So 100 of 455 changes to these two modules, 22 %, would need both sides. That share is what you compare between candidates. (The 30 cleaning days hit every candidate alike. Without them it's 70 of 425, 16 %, and the order of the candidates stays the same.)
 
-Why is a crossing change expensive? Inside one program it's one release. Over a cut, the two sides are never replaced at the same instant, so it takes three: the receiver learns to understand old and new, then the sender switches to the new form, then the receiver forgets the old one. Martin Fowler describes this as [Parallel Change](#r1), also known as expand and contract. [[1]](#r1) Skipping the first step is what happened to the thirty locomotives.
+Why is a crossing change expensive? Inside one program it's one release. Over a cut, the two sides are never replaced at the same instant, so it takes three: the receiver learns to understand old and new, then the sender switches to the new form, then the receiver forgets the old one. Martin Fowler describes this as [Parallel Change](#r1), also known as [expand and contract](../../system-evolution/expand-contract/README.md). [[1]](#r1) Skipping the first step is what happened to the thirty locomotives.
 
 Sources: [[1]](#r1)
 
@@ -782,7 +782,7 @@ Sources: [[9]](#r9)[[21]](#r21)
 <a id="rc-21"></a>
 ## `RC-21` Istio Puts It Back Together, 2020
 <!-- Real Cases |  | A cut that suited its builders and not its users -->
-**What it was about.** Istio controls the traffic between the services of a company. Small helpers next to each service carry the traffic, and a central part, the control plane, tells them the rules. This central part was built from the start as several services: Pilot for finding services, Galley for configuration, Citadel for certificates and Mixer for extensions. In March 2020, version 1.5 joined most of it into one program, `istiod`: Pilot, Galley, Citadel and the part that injects the helpers. [[10]](#r10)
+**What it was about.** Istio controls the traffic between the services of a company. Small helpers next to each service carry the traffic, and a central part, the [control plane](../../core-trade-offs/control-plane-vs-data-plane/README.md), tells them the rules. This central part was built from the start as several services: Pilot for finding services, Galley for configuration, Citadel for certificates and Mixer for extensions. In March 2020, version 1.5 joined most of it into one program, `istiod`: Pilot, Galley, Citadel and the part that injects the helpers. [[10]](#r10)
 
 ```mermaid
 flowchart LR

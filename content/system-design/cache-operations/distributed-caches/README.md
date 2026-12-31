@@ -701,7 +701,7 @@ What the rules in the source code say, step by step: [[2]](#r2)
 4. **The wait before the vote.** The replica waits 500 ms, so that the news gets around, plus 0 to 500 ms by chance, plus a second for each other replica of the same primary with newer data.
 5. **The vote.** Each primary has one vote. With 4 the replica takes the slots.
 
-**What if the machine comes back after 5 seconds?** Then nobody has noticed anything, node 3 is still the primary, and without a snapshot it's empty. Its replica copies the emptiness. That's worse than the failover, and [Settings That Matter](#op-14) says what helps.
+**What if the machine comes back after 5 seconds?** Then nobody has noticed anything, node 3 is still the primary, and without a snapshot it's empty. Its replica copies the emptiness. That's worse than the [failover](../../../distributed-systems/replication-mechanics/failover-promotion/README.md), and [Settings That Matter](#op-14) says what helps.
 
 **Two surprises.** The step from 0.05 to 15 seconds isn't spent working, it's spent *not being sure*. And the full stop at `FAIL` comes from the setting `cluster-require-full-coverage`. For a database it's right to refuse everything rather than half. For a cache it's wrong: write `no`, and the five living nodes go on.
 

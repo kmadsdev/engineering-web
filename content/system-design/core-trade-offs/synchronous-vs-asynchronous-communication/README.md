@@ -565,7 +565,7 @@ While Milo ran the errands himself, three things were true without anybody think
 | **Exactly one call** | the worker sends the mail and dies before it crosses the errand out. The next one sends it again | a number on each job that the receiver recognizes: [Idempotency](../../../apis-backend/correctness-patterns/idempotency/README.md) |
 | **Order** | Hanna orders and cancels. Two workers take "pack 7001" and "cancel 7001", and "cancel" arrives first. The parcel leaves | a version on each message, 1 and 2, and the warehouse remembers the highest. Or both go to the same worker |
 
-A public example of all three is the documentation of Stripe's webhooks. It tries for up to three days. It says that an endpoint may get the same event more than once, and it doesn't guarantee the order. [[5]](#r5) That's no weakness of the product. Whoever takes your messages without knowing them can't promise more, and says so.
+A public example of all three is the documentation of Stripe's [webhooks](../../../apis-backend/push-streaming-styles/webhooks/README.md). It tries for up to three days. It says that an endpoint may get the same event more than once, and it doesn't guarantee the order. [[5]](#r5) That's no weakness of the product. Whoever takes your messages without knowing them can't promise more, and says so.
 
 Retrying needs one more distinction. "The mail server doesn't answer" may be gone in a minute. "No such address" will be wrong in three days too, so further tries only cost time. A good worker treats the first with patience and hands the second to a person at once. The toy in [Shop in Five Steps](#by-22) doesn't distinguish them, and you'll see order 7002 fail three times in the same way.
 

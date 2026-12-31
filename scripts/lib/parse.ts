@@ -205,7 +205,13 @@ export function parsePage(source: string, env: Env): ParsedPage {
   interface RawSection { head: string; lines: string[] }
   const rawLevels: { title: string; intro: string[]; sections: RawSection[] }[] = []
   const anchor = /^<a id="[^"]+"><\/a>\s*$/
+  // The same for an anchor with the name that the heading after it gets anyway
+  const ownAnchor = (head: string) => {
+    const lines = rawLevels.at(-1)?.sections.at(-1)?.lines ?? rawLevels.at(-1)?.intro, i = lines?.findLastIndex((x) => x.trim()) ?? -1
+    if (i >= 0 && lines![i].trim() === `<a id="${slugify(head.replace(/^#+ (Level \d+:\s*)?/, ''))}"></a>`) lines!.splice(i, 1)
+  }
   eachLine(text.slice(end + '<!-- /topics -->'.length), (s, inFence) => {
+    if (!inFence && /^##? /.test(s)) ownAnchor(s)
     if (!inFence && /^# /.test(s)) { rawLevels.push({ title: s.slice(2).trim(), intro: [], sections: [] }); return }
     if (!rawLevels.length) { if (!s.trim() || anchor.test(s)) return; rawLevels.push({ title: '', intro: [], sections: [] }) }
     const level = rawLevels.at(-1)!

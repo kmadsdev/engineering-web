@@ -48,10 +48,16 @@ export const AREAS: readonly AreaText[] = [
     description: 'Networking from a scene in real life down to the bytes: names, addresses, routes, packets and full lines, with labs you can play with.',
   },
   {
-    slug: 'data-structures-algorithms', code: 'HP-04', name: 'Data Structures & Algorithms', hero: 'cake', fresh: true,
+    slug: 'data-structures-algorithms', code: 'HP-04', name: 'Data Structures & Algorithms', hero: 'cake',
     big: 'Find one thing among a million with twenty looks, and say how long a program will take before you run it.',
     line: 'How programs find, sort and remember things, and why one way takes a second and another one years.',
     description: 'Data structures and algorithms from a scene in real life down to the bytes: searching, sorting, hash maps, trees and graphs, with labs you can play with.',
+  },
+  {
+    slug: 'low-level-design', code: 'HP-05', name: 'Low-Level Design', hero: 'bank', fresh: true,
+    big: 'Cut a program into parts that somebody else can change, and prove that it’s right when two things happen at once.',
+    line: 'How the inside of one program is built: its parts, its states, and threads that share things.',
+    description: 'Low-level design from a scene in real life down to the bytes: classes, patterns, state machines, locks and complete designs, with labs you can play with.',
   },
 ]
 export const areaText = (slug: string) => AREAS.find((a) => a.slug === slug)!

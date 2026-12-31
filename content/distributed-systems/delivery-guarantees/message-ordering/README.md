@@ -172,7 +172,7 @@ These words come up from here on:
 - A **server** is a computer that answers others over a network. What one asks the other is a **request**, and it goes over a **connection**, a line that stays open between the two. **ms** is a thousandth of a second.
 - A **database** keeps data in **tables**, one **row** per thing, here one per order. A **transaction** is a group of changes that happen all together or not at all. A **lock** makes sure that only one program at a time works on something: whoever wants it too has to wait.
 - An **event** is a message that says what has happened: "order 7001 is paid". A program that writes events is a **producer**, one that reads them a **consumer**. Several events that travel together are a **batch**.
-- A **broker** is a server that keeps events and hands them out. Kafka, RabbitMQ, Amazon SQS and Google Pub/Sub are brokers.
+- A **broker** is a server that keeps events and hands them out. [Kafka](../../brokers/apache-kafka/README.md), RabbitMQ, Amazon SQS and Google Pub/Sub are brokers.
 - A **topic** is a named stream of events, here `orders`. It's divided into **partitions**. Each partition is a **log**: new events are added at its end, and each gets the next number, its **offset**.
 - A **hash** turns a key into a number that looks random and is always the same for the same key. Divide the hash by the number of partitions, and the remainder is the partition (the remainder is also called *modulo*): that's Jette's "odd or even". More about it is in [Hash Partitioning](../../sharding-strategies/hash-partitioning/README.md).
 - A **consumer group** is a team of programs that share the partitions. Each partition belongs to one **member** at a time ([Consumer Groups](../../messaging-models/consumer-groups/README.md)).

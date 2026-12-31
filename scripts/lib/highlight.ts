@@ -2,8 +2,8 @@
 import { createCssVariablesTheme, createHighlighter } from 'shiki'
 import { esc } from './parse.ts'
 
-const LANGS = ['python', 'sql', 'json', 'bash', 'c', 'cpp', 'ini', 'lua', 'nginx', 'javascript', 'typescript', 'yaml', 'http', 'go', 'java', 'hcl', 'html', 'css', 'toml', 'diff']
-const ALIAS: Record<string, string> = { py: 'python', sh: 'bash', shell: 'bash', conf: 'ini', js: 'javascript', ts: 'typescript', yml: 'yaml', h: 'c' }
+const LANGS = ['python', 'sql', 'json', 'bash', 'c', 'cpp', 'ini', 'lua', 'nginx', 'javascript', 'typescript', 'yaml', 'http', 'go', 'java', 'hcl', 'html', 'css', 'toml', 'diff', 'swift', 'csharp', 'objective-c', 'rust']
+const ALIAS: Record<string, string> = { py: 'python', sh: 'bash', shell: 'bash', conf: 'ini', js: 'javascript', ts: 'typescript', yml: 'yaml', h: 'c', cs: 'csharp', rs: 'rust', objc: 'objective-c' }
 
 export async function makeHighlighter() {
   const theme = createCssVariablesTheme({ name: 'console', variablePrefix: '--c-', fontStyle: false })

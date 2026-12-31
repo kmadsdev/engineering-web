@@ -598,7 +598,7 @@ Blocks rest on one promise: the counter only goes forward. Picture the page of t
 
 In a database that happens in two ways, and both are ordinary bad days:
 
-- **A failover.** The counter's server dies, and its replica, a second server that receives all changes a moment later, takes over. If it hadn't received the last change yet, it hands out the last block again.
+- **A [failover](../../../distributed-systems/replication-mechanics/failover-promotion/README.md).** The counter's server dies, and its replica, a second server that receives all changes a moment later, takes over. If it hadn't received the last change yet, it hands out the last block again.
 - **A backup.** The counter is restored from last night. A day of blocks comes again, up to 1,000 of them with 10 million names.
 
 What happens then depends on the table. Without a unique column, the second link silently replaces the first, or two rows answer for one name. With it, the database refuses each repeated number. The naming program sees errors for a whole block, and no old link is harmed.

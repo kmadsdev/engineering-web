@@ -279,7 +279,7 @@ A logarithm answers one question: how often can I halve this until 1 is left? 1,
 
 - **Search in sorted data** is the standard case: O(log n). A thousand names need 10 looks, a million 20, a billion 30. [Binary Search](../../algorithm-paradigms/binary-search/README.md) has the code. A database with an index finds one row among a billion as quickly, because an index is a sorted list, as the seating plan is. [B-Tree Indexes](../../../data-storage/index-types/b-tree-indexes/README.md) are the usual way to store it.
 - **Doubling** is the same thing backwards. A loop with `j = j * 2` that starts at 1 reaches 1,000 after 10 rounds.
-- **n log n** appears when all n names take part in each of log n rounds. Merge sort does that: it sorts halves, and halves of halves, and in each of the 20 rounds for a million names it touches every name once.
+- **n log n** appears when all n names take part in each of log n rounds. [Merge sort](../../sorting-selection/merge-sort/README.md) does that: it sorts halves, and halves of halves, and in each of the 20 rounds for a million names it touches every name once.
 
 The base hardly matters. Log₂ counts halvings, log₁₀ counts how often you can divide by ten. For 1,000,000 that's 19.9 and 6. One division by ten does the work of 3.32 halvings, whatever n is. So the two differ by a constant, and that's dropped. In O(log n) no base is written.
 

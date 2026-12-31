@@ -327,7 +327,7 @@ from the last to the first:       [8, 4]
 
 - **The simplest cure is a new list** with the elements that stay. That's one pass and one line. If others hold the same list, write the result into it: `balances[:] = ...`.
 - **From the last to the first** works too, because only elements that were already seen slide. It's still one move of the rest for each removal.
-- **Java warns.** Its loop uses an **iterator**, a small object that remembers the index and also counts changes. If somebody else removed an element, the next step ends with the error `ConcurrentModificationException`. But one case is silent: remove the last element but one, and the loop ends without an error and never looks at the last one. The iterator only asks whether its index equals the length, and now it does. `removeIf` does the job in one pass.
+- **Java warns.** Its loop uses an **[iterator](../../../low-level-design/behavioral-patterns/iterator/README.md)**, a small object that remembers the index and also counts changes. If somebody else removed an element, the next step ends with the error `ConcurrentModificationException`. But one case is silent: remove the last element but one, and the loop ends without an error and never looks at the last one. The iterator only asks whether its index equals the length, and now it does. `removeIf` does the job in one pass.
 - **Appending inside the loop** is worse in Python: the loop also visits the new elements, and if each one appends another, it never ends.
 
 Sources: [[7]](#r7)[[17]](#r17)
