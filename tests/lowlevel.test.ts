@@ -109,6 +109,7 @@ describe('buttons that do nothing', () => {
     expect(desk.search(new Set([...card, 'back: start'])).bad).toEqual({ way: ['lock', 'start', 'brake', 'start'], what: 'twice' })
     expect(desk.search(new Set([...card, 'on the track: open'])).bad).toEqual({ way: ['lock', 'start', 'open'], what: 'loose' })
     expect(desk.search(new Set()).stuck).toBe('boarding')
+    for (const [c, where] of [['back: open', 'back'], ['leaving: next', 'leaving'], ['on the track: brake', 'on the track'], ['bars locked: start', 'bars locked']] as const) expect(desk.search(new Set(card.filter((x) => x !== c))).stuck).toBe(where)
   })
   it('needs all four lamps for one button', () => {
     const asks = ['on', 'off', null] as const, good: string[] = []

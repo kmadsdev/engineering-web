@@ -42,9 +42,9 @@ export function search(works: ReadonlySet<Case>): Found {
     }
   }
   const circles = [...ways.keys()]
-  // The train is stuck in a circle from which no way leads back to the track
+  // The train is stuck if no way leads back to the track. The last such circle is where the next button is missing
   const rides = (c: Circle, seen: Circle[] = []): boolean => (to.get(c) ?? []).some((n) => n === 'on the track' || (!seen.includes(n) && rides(n, [...seen, n])))
-  return { circles, bad, stuck: circles.find((c) => !rides(c)) ?? null, noWayOut: !works.has('bars locked: open'), idle: CASES.filter((c) => works.has(c) && !CARD[c]) }
+  return { circles, bad, stuck: circles.findLast((c) => !rides(c)) ?? null, noWayOut: !works.has('bars locked: open'), idle: CASES.filter((c) => works.has(c) && !CARD[c]) }
 }
 
 /** Nilo's four lamps, in this order: bars locked, moving, ride over, gate open. */

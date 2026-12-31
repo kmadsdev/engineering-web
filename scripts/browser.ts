@@ -132,7 +132,7 @@ const tests: Record<string, () => Promise<void>> = {
   },
   async search() {
     const page = await open('/subjects/cloud')
-    ok((await page.locator('.menu li .badge').count()) === 1 && /Data Structures & Algorithms New/.test((await page.locator('.menu li:has(.badge)').textContent())!), 'the menu doesn’t name the new area')
+    ok((await page.locator('.menu li .badge').count()) === 1 && (await page.locator('.menu li:has(.badge)').textContent())!.includes(`${AREAS.find((a) => a.fresh)!.name} New`), 'the menu doesn’t name the new area')
     await page.keyboard.press('/')
     await page.keyboard.type('lease tok')
     await page.locator('#hits li').first().waitFor()
