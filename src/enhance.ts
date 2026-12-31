@@ -4,7 +4,12 @@ import { SWIPE } from './types'
 export function markWide(root: HTMLElement) {
   const word = innerWidth < 720 ? SWIPE : SWIPE.replace('Swipe', 'Scroll')
   const wide = [...root.querySelectorAll<HTMLElement>('.table-frame')].filter((t) => t.clientWidth).map((t) => [t, t.scrollWidth > t.clientWidth + 1] as const)
-  for (const [t, yes] of wide) if (yes) t.dataset.more = word; else delete t.dataset.more
+  for (const [t, yes] of wide) {
+    if (yes) t.dataset.more = word; else delete t.dataset.more
+    // The right edge has a shadow until the reader has reached the end
+    t.onscroll = yes ? () => t.toggleAttribute('data-end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 2) : null
+    t.removeAttribute('data-end')
+  }
 }
 
 // Buttons that stand inside the archive's texts: copy a program, open a drawing in full size.

@@ -62,10 +62,13 @@ for (const p of all) {
 out('subjects/index.html', redirect(''))
 out('404.html', html(missing))
 const question = (area: string, path: string) => { const o = pages.find((x) => x.kind === 'overview' && x.area === area); return o?.kind === 'overview' ? (o.questions[path] ?? '') : '' }
-out('search.json', JSON.stringify(pages.flatMap((p) => p.kind !== 'subject' ? [] : [{
+const searchable = pages.flatMap((p) => p.kind !== 'subject' ? [] : [{
   path: p.path, title: p.title, code: p.code, depth: p.depth, question: question(p.area, p.path.split('/').slice(2).join('/')),
   topics: p.groups.flatMap((g) => g.topics!.map((t) => ({ id: t.code.toLowerCase(), title: t.title, answers: t.answers }))),
-}])))
+}])
+out('search.json', JSON.stringify(searchable))
+// The pages without their topics, a tenth of the size: the first results of a search on a slow line
+out('search-pages.json', JSON.stringify(searchable.map((e) => ({ ...e, topics: [] }))))
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((p) => `<url><loc>${esc(`${ORIGIN}${BASE}/${p.path}`)}</loc></url>`).join('\n')}\n</urlset>\n`)
 out('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}${BASE}/sitemap.xml\n`)
 rmSync('.ssr', { recursive: true, force: true })

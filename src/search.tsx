@@ -5,7 +5,11 @@ import { DepthMark, Icon } from './ui'
 
 export interface Entry { path: string; title: string; code: string; depth: Depth; question: string; topics: { id: string; title: string; answers: string }[] }
 let index: Promise<Entry[]> | null = null
-export const loadIndex = () => (index ??= fetch(url('search.json')).then((r) => { if (!r.ok) throw new Error('search'); return r.json() as Promise<Entry[]> }).catch((e) => { index = null; throw e }))
+const get = (file: string) => fetch(url(file)).then((r) => { if (!r.ok) throw new Error('search'); return r.json() as Promise<Entry[]> })
+export const loadIndex = () => (index ??= get('search.json').catch((e) => { index = null; throw e }))
+/** The same pages without their topics. The file is a tenth of the size, so a slow line shows the first results early. */
+let pagesOnly: Promise<Entry[]> | null = null
+const loadPages = () => (pagesOnly ??= get('search-pages.json').catch((e) => { pagesOnly = null; throw e }))
 
 interface Hit { href: string; title: string; sub: string; depth: Depth; score: number; kind: string }
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -47,9 +51,10 @@ export function Search({ close, go }: { close(): void; go(href: string): void })
   const box = useRef<HTMLDialogElement>(null)
   const [entries, setEntries] = useState<Entry[] | null>(null)
   const [failed, setFailed] = useState(false)
+  const [whole, setWhole] = useState(false)
   const [query, setQuery] = useState('')
   const [at, setAt] = useState(0)
-  useEffect(() => { box.current!.showModal(); loadIndex().then(setEntries, () => setFailed(true)) }, [])
+  useEffect(() => { box.current!.showModal(); loadPages().then((pages) => setEntries((now) => now ?? pages), () => {}); loadIndex().then((all) => { setEntries(all); setWhole(true) }, () => setFailed(true)) }, [])
   const hits = useMemo(() => (entries ? find(entries, query) : []), [entries, query])
   useEffect(() => setAt(0), [query])
   useEffect(() => { box.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' }) }, [at])
@@ -66,7 +71,7 @@ export function Search({ close, go }: { close(): void; go(href: string): void })
         <ul id="hits" role="listbox" aria-label="Results">{hits.map((h, i) => (
           <li key={h.href} id={`hit-${i}`} role="option" aria-selected={i === at} onMouseMove={() => at !== i && setAt(i)} onClick={() => open(h)}><div><b>{h.title}</b><span>{h.sub}</span></div><div className="hit-side"><DepthMark depth={h.depth} /><span className="note">{h.kind}</span></div></li>
         ))}</ul>
-        <p className="search-note" aria-live="polite">{failed ? "The search didn't load. Check your connection." : !entries ? 'The list is loading.' : !query ? 'Type a word. Use the arrow keys and Enter to open a result.' : hits.length === 0 ? 'Nothing found. Try one shorter word.' : `${hits.length === 30 ? 'The best 30 results' : hits.length === 1 ? '1 result' : `${hits.length} results`}`}</p>
+        <p className="search-note" aria-live="polite">{failed ? "The search didn't load. Check your connection." : !entries ? 'The list is loading.' : !query ? 'Type a word. Use the arrow keys and Enter to open a result.' : !whole ? `${hits.length === 0 ? 'No page has this in its name.' : hits.length === 1 ? '1 page so far.' : `${hits.length} pages so far.`} The topics are still loading.` : hits.length === 0 ? 'Nothing found. Try one shorter word.' : `${hits.length === 30 ? 'The best 30 results' : hits.length === 1 ? '1 result' : `${hits.length} results`}`}</p>
       </div>
     </dialog>
   )
