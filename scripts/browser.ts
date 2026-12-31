@@ -38,7 +38,7 @@ const inspect = (page: Page) => page.evaluate((room) => {
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
   while (walk.nextNode()) {
     const el = walk.currentNode.parentElement!
-    if (!walk.currentNode.textContent!.trim() || el.closest('svg, script, noscript, .vh, :disabled, .off') || !el.checkVisibility({ opacityProperty: true, contentVisibilityAuto: true })) continue
+    if (!walk.currentNode.textContent!.trim() || el.closest('svg, script, noscript, .vh, :disabled, [aria-disabled=true], .off') || !el.checkVisibility({ opacityProperty: true, contentVisibilityAuto: true })) continue
     const s = getComputedStyle(el), key = `${s.color}|${s.fontSize}|${s.fontWeight}|${el.className}`
     if (seen.has(key)) continue
     seen.add(key)
