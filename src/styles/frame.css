@@ -39,7 +39,7 @@ kbd{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:1px 6p
 .menu ul{max-height:calc(100dvh - 70px);overflow:auto;position:absolute;top:40px;left:4px;width:320px;max-width:calc(100vw - 24px);background:#1b232d;border:1px solid #424650;border-radius:8px;padding:4px;box-shadow:0 6px 24px #0008}
 .menu a{display:block;padding:10px 14px;border-radius:6px;color:#dedee3;text-decoration:none}
 .menu a:hover{background:#333843;color:#fff}.menu a[aria-current]{box-shadow:inset 3px 0 #42b4ff}
-.menu a b,.menu a span{display:block}.menu a span{color:#a4a4ad;font-size:12px}
+.menu a b,.menu a>span{display:block}.menu a>span{color:#a4a4ad;font-size:12px}
 .search-open{display:flex;align-items:center;gap:10px;width:min(360px,32vw);height:32px;margin:0 auto;padding:0 10px;background:#0f141a;border:1px solid #656871;border-radius:8px;color:#a4a4ad;text-align:left}
 .search-open{flex-shrink:99;min-width:110px}
 .search-open:hover{border-color:#dedee3}.search-open span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.search-open kbd{border-color:#656871}

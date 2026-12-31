@@ -38,6 +38,13 @@ const RA = 'subjects/distributed-systems/consensus/raft'
 const LK = 'subjects/distributed-systems/coordination-services/distributed-locks-fencing-tokens'
 const LS = 'subjects/distributed-systems/coordination-services/leases'
 const QU = 'subjects/distributed-systems/replication-mechanics/quorums'
+const DN = 'subjects/networking/dns/dns-resolution'
+const HL = 'subjects/networking/tcp/head-of-line-blocking'
+const CC = 'subjects/networking/tcp/congestion-control'
+const BW = 'subjects/networking/network-models/bandwidth-latency-jitter-packet-loss'
+const RT = 'subjects/networking/routing/routing-tables'
+const BG = 'subjects/networking/routing/bgp-autonomous-systems'
+const SU = 'subjects/networking/ip-addressing/subnetting-cidr'
 
 export const LABS: Lab[] = [
   {
@@ -165,6 +172,34 @@ export const LABS: Lab[] = [
     about: 'A gate that forgets everything, a door with a notebook, and a packet that has to pass both twice.',
     topics: [{ path: SG, id: 'pw-13', title: 'Missing Return Rule' }, { path: SG, id: 'na-08', title: 'Ephemeral Ports' }, { path: SG, id: 'rm-11', title: 'Connection Failure Symptoms' }],
     height: [824, 1244], load: () => import('./packet/Lab'),
+  },
+  {
+    id: 'number', area: 'networking', title: 'Ask your way to a number',
+    task: 'Find somebody you’ve never heard of with one telephone number. Then see what happens when he moves.',
+    about: 'A night porter, three offices that each know a little, and a notebook that’s sometimes wrong.',
+    topics: [{ path: DN, id: 'id-02', title: 'The Notebook' }, { path: DN, id: 'id-01', title: 'A Night Porter’s Telephone' }, { path: DN, id: 'ca-11', title: 'TTL & Cache Hit Rate' }, { path: DN, id: 'wa-14', title: 'Iterative Resolution' }],
+    height: [460, 830], load: () => import('./number/Lab'),
+  },
+  {
+    id: 'lost-car', area: 'networking', title: 'One car is missing',
+    task: 'Lose one packet out of 420 and make six pictures wait. Then find out who really had to.',
+    about: 'A page with six pictures, one lost packet, and three ways to stand in line.',
+    topics: [{ path: HL, id: 'sm-08', title: 'One Loss, Three Designs' }, { path: HL, id: 'id-01', title: 'The Driver of Car 4' }, { path: HL, id: 'id-02', title: 'Six Lanes, or No Lanes' }],
+    height: [760, 1200], load: () => import('./lost-car/Lab'),
+  },
+  {
+    id: 'stone', area: 'networking', title: 'Keep the stone busy',
+    task: 'Find the number of baskets that keeps the stone busy and lets nobody wait. Then see how two people find it who can’t look.',
+    about: 'A millstone behind a wall, a chute that fills, and a bell that rings late.',
+    topics: [{ path: CC, id: 'id-02', title: 'Two at One Chute' }, { path: CC, id: 'id-01', title: 'The Bell Behind the Wall' }, { path: CC, id: 'sm-11', title: 'First Second in Slow Motion' }, { path: BW, id: 'dl-06', title: 'Bufferbloat' }, { path: BW, id: 'ca-08', title: 'Bandwidth-Delay Product' }],
+    height: [900, 1400], load: () => import('./stone/Lab'),
+  },
+  {
+    id: 'longest', area: 'networking', title: 'Which label wins?',
+    task: 'Sort six letters by their lamps, take one out of the big sack, and see how a stranger takes some of yours.',
+    about: 'Addresses as rows of lamps, labels of different length, and one rule that every router follows.',
+    topics: [{ path: RT, id: 'rt-05', title: 'Longest Prefix Match' }, { path: RT, id: 'id-01', title: 'Sorting Wall on the Night Train' }, { path: SU, id: 'pl-05', title: 'Prefix Length & Subnet Masks' }, { path: BG, id: 'rc-29', title: 'YouTube & Pakistan Telecom, February 24, 2008' }],
+    height: [600, 760], load: () => import('./longest/Lab'),
   },
 ]
 export const labById = (id: string) => LABS.find((l) => l.id === id)

@@ -19,7 +19,11 @@
 @container (min-width:696px) and (max-width:1051.9px){.cards.areas{grid-template-columns:1fr 1fr}.areas>:nth-child(odd):last-child{grid-column:1/-1}}
 @container (min-width:1052px){.cards.areas{grid-template-columns:repeat(6,1fr)}.areas>*{grid-column:span 2}
 .areas>:nth-child(3n+1):nth-last-child(4),.areas>:nth-child(3n+2):nth-last-child(3),.areas>:nth-child(3n):nth-last-child(2),.areas>:nth-child(3n+1):last-child,.areas>:nth-child(3n+1):nth-last-child(2),.areas>:nth-child(3n+2):last-child{grid-column:span 3}}
-.cards.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+/* The same for chapters and labs, whose cards are narrower */
+.cards-room{container-type:inline-size}.cards.three{grid-template-columns:1fr}
+@container (min-width:556px) and (max-width:841.9px){.cards.three{grid-template-columns:1fr 1fr}.three>:nth-child(odd):last-child{grid-column:1/-1}}
+@container (min-width:842px){.cards.three{grid-template-columns:repeat(6,1fr)}.three>*{grid-column:span 2}
+.three>:nth-child(3n+1):nth-last-child(4),.three>:nth-child(3n+2):nth-last-child(3),.three>:nth-child(3n):nth-last-child(2),.three>:nth-child(3n+1):last-child,.three>:nth-child(3n+1):nth-last-child(2),.three>:nth-child(3n+2):last-child{grid-column:span 3}}
 .cards .container{margin:0}
 /* The three parts of every card share their rows, so the numbers stand on one line whatever the length of a description */
 .cards.areas{align-items:stretch}.areas .container{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.areas .kv{display:grid;grid-template-columns:1.25fr 1.25fr .7fr}.areas .kv>div{padding:0 0 0 12px;min-width:0}.areas .kv>div:first-child{padding-left:0}

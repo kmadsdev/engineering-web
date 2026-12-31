@@ -37,7 +37,7 @@ export function find(entries: Entry[], query: string, limit = 30): Hit[] {
     if (s) hits.push({ href: url(e.path), title: e.title, sub: e.question, depth: e.depth, score: s + 14 + rank[e.depth], kind: area })
     for (const t of e.topics) {
       const n = score(t.title, `${t.answers} ${e.title}`, t.id)
-      if (n) hits.push({ href: url(`${e.path}#${t.id}`), title: t.title, sub: t.answers, depth: e.depth, score: n + rank[e.depth], kind: e.title })
+      if (n) hits.push({ href: url(`${e.path}#${t.id}`), title: t.title, sub: t.answers, depth: e.depth, score: n + rank[e.depth], kind: `${e.title}, ${area}` })
     }
   }
   return hits.sort((a, b) => b.score - a.score).slice(0, limit)

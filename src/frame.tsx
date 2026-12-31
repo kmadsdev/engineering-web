@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { closeOverlays, togglePanel, useFrame } from './app'
 import { LABS } from './labs/registry'
+import { areaText } from './areas'
 import { AREAS, area, DEPTHS, subjectAt, url } from './site'
 import { getSaved, save, useSaved } from './store'
 import type { Depth } from './types'
@@ -30,7 +31,7 @@ export function TopBar({ busy }: { busy: boolean }) {
       <details className="menu" ref={menu}>
         <summary><span className="menu-name">{a?.name ?? 'Subjects'}</span> <Icon name="down" size={12} /></summary>
         <ul>
-          {AREAS.map((x) => <li key={x.slug}><a href={url(`subjects/${x.slug}`)} aria-current={a?.slug === x.slug ? 'true' : undefined}><b>{x.name}</b><span>{x.groups.reduce((n, g) => n + g.subjects.length, 0)} subjects in {x.groups.length} chapters</span></a></li>)}
+          {AREAS.map((x) => <li key={x.slug}><a href={url(`subjects/${x.slug}`)} aria-current={a?.slug === x.slug ? 'true' : undefined}><b>{x.name}{areaText(x.slug).fresh && <> <span className="badge">New</span></>}</b><span>{x.groups.reduce((n, g) => n + g.subjects.length, 0)} subjects in {x.groups.length} chapters</span></a></li>)}
           <li><a href={url('about')}><b>About the archive</b><span>What the three depths mean, licenses and photo credits</span></a></li>
         </ul>
       </details>
@@ -80,7 +81,7 @@ export function Nav() {
       <div className="veil nav-veil" onClick={closeOverlays} />
       <nav className="nav" aria-label="Contents" ref={box}>
         <div className="nav-head"><a href={url(a ? `subjects/${a.slug}` : '')}>{a?.name ?? 'Engineering Archive'}</a><button type="button" className="round" onClick={() => togglePanel('nav', false)} aria-label="Close the navigation"><Icon name="left" /></button></div>
-        {!a && <ul className="nav-list">{AREAS.map((x) => <li key={x.slug}><a href={url(`subjects/${x.slug}`)}>{x.name}</a></li>)}<li><a href={url('about')} aria-current={here('about')}>About the archive</a></li></ul>}
+        {!a && <ul className="nav-list">{AREAS.map((x) => <li key={x.slug}><a href={url(`subjects/${x.slug}`)}><span>{x.name}{areaText(x.slug).fresh && <> <span className="badge">New</span></>}</span></a></li>)}<li><a href={url('about')} aria-current={here('about')}>About the archive</a></li></ul>}
         {a && <>
           <ul className="nav-list">
             <li><a href={url(`subjects/${a.slug}`)} aria-current={here(`subjects/${a.slug}`)}>Overview</a></li>

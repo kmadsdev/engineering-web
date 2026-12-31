@@ -18,6 +18,7 @@ with tempfile.TemporaryDirectory(dir="/tmp") as d:
             if c == 64:
                 time.sleep(2); seen = run("psql", *at, "-c", "SELECT count(*), left(query, 44) AS query FROM pg_stat_activity WHERE state = 'active' AND pid <> pg_backend_pid() GROUP BY 2 ORDER BY 1 DESC LIMIT 1", "postgres")
             o = p.communicate()[0]
-            print(f"{c:11}  {float(re.search(r'latency average = ([\d.]+)', o)[1]):12.0f} ms  {float(re.search(r'tps = ([\d.]+)', o)[1]):9.0f}")
+            wait, rate = (float(re.search(name + r" = ([\d.]+)", o)[1]) for name in ("latency average", "tps"))
+            print(f"{c:11}  {wait:12.0f} ms  {rate:9.0f}")
         print("\nWhat the database shows at 64 connections:\n" + seen.rstrip())
     finally: subprocess.run([f"{BIN}/pg_ctl", "-D", d + "/data", "-m", "immediate", "stop"], stdout=subprocess.DEVNULL)

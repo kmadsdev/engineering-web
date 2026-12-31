@@ -30,7 +30,7 @@ export const AREAS: readonly AreaText[] = [
     description: 'Backend and APIs from a scene in real life down to the bytes: HTTP, contracts, payments that count once, limits and webhooks, with labs you can play with.',
   },
   {
-    slug: 'distributed-systems', code: 'AD-08', name: 'Distributed Systems', hero: 'cut', fresh: true,
+    slug: 'distributed-systems', code: 'AD-08', name: 'Distributed Systems', hero: 'cut',
     big: 'Know what a machine may promise while it can’t hear the others, and prove that no order gets lost.',
     line: 'How several computers act as one: copies, votes, clocks, queues, and what happens when the line is cut.',
     description: 'Distributed systems from a scene in real life down to the bytes: copies, elections, clocks, locks and queues, with labs you can play with.',
@@ -40,6 +40,12 @@ export const AREAS: readonly AreaText[] = [
     big: 'Know what you rent, what it costs, and what still works when a building goes dark.',
     line: 'What is behind a rented server: buildings, private networks, permissions and the bill.',
     description: 'Cloud from a scene in real life down to the bytes: zones, private networks, permissions and the bill, with labs you can play with.',
+  },
+  {
+    slug: 'networking', code: 'NW-11', name: 'Networking', hero: 'number', fresh: true,
+    big: 'Follow one message from a finger on a phone to the other side of the world, and say where it waits.',
+    line: 'How computers find each other and talk: names, addresses, packets, routes, and lines that are full.',
+    description: 'Networking from a scene in real life down to the bytes: names, addresses, routes, packets and full lines, with labs you can play with.',
   },
 ]
 export const areaText = (slug: string) => AREAS.find((a) => a.slug === slug)!

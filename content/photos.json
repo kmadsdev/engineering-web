@@ -107,8 +107,8 @@
    1152
   ]
  },
- "apis-backend/correctness-patterns/money-precision/figures/cash-box.jpg": {
-  "from": "59c7567915fd1fff",
+ "apis-backend/correctness-patterns/money-precision/figures/coins-in-hand.jpg": {
+  "from": "656c1dcb1191bd19",
   "w": 1200,
   "h": 799,
   "widths": [
@@ -1086,6 +1086,491 @@
   "widths": [
    720,
    750
+  ]
+ },
+ "networking/dns/dns-resolution/figures/patch-panel.jpg": {
+  "from": "93a6e25d695b0f68",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/dns/dns-resolution/figures/village-exchange.jpg": {
+  "from": "053a20a7442786ec",
+  "w": 1200,
+  "h": 675,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/high-performance-servers/event-driven-servers/figures/annunciator.jpg": {
+  "from": "011fa887f528c7ed",
+  "w": 1200,
+  "h": 1800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/high-performance-servers/event-driven-servers/figures/corridor.jpg": {
+  "from": "6c872cfcafc41c7a",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/http-versions/http-1-1/figures/register.jpg": {
+  "from": "713d0a83e9c48831",
+  "w": 1200,
+  "h": 777,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/http-versions/http-1-1/figures/telegraph.jpg": {
+  "from": "4067d6b5da9130ac",
+  "w": 1200,
+  "h": 813,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/http-versions/http-2/figures/baudot.jpg": {
+  "from": "d3fef334b0fcdd3f",
+  "w": 1200,
+  "h": 1286,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/http-versions/http-2/figures/codebook.jpg": {
+  "from": "6fd83fb137378cd9",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/ip-addressing/ipv4-ipv6/figures/dial.jpg": {
+  "from": "f399c6eeb6349634",
+  "w": 1068,
+  "h": 1068,
+  "widths": [
+   720,
+   1068
+  ]
+ },
+ "networking/ip-addressing/ipv4-ipv6/figures/exchange.jpg": {
+  "from": "053a20a7442786ec",
+  "w": 1200,
+  "h": 675,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/ip-addressing/ipv4-ipv6/figures/imp.jpg": {
+  "from": "d5399a6c21f0a89c",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/ip-addressing/private-addresses-nat/figures/campsite.jpg": {
+  "from": "ec67e2ef57a227d4",
+  "w": 1024,
+  "h": 768,
+  "widths": [
+   720,
+   1024
+  ]
+ },
+ "networking/ip-addressing/private-addresses-nat/figures/po-boxes.jpg": {
+  "from": "e53c4c0abd4fdfb5",
+  "w": 1000,
+  "h": 714,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "networking/ip-addressing/private-addresses-nat/figures/router-inside.jpg": {
+  "from": "011c89e64b357256",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/ip-addressing/subnetting-cidr/figures/beach.jpg": {
+  "from": "8ef1099d08179933",
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "networking/ip-addressing/subnetting-cidr/figures/ice.jpg": {
+  "from": "d1e3c8e71d227695",
+  "w": 1200,
+  "h": 584,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/load-balancing/layer-4-vs-layer-7-balancing/figures/castle-courtyard.jpg": {
+  "from": "d5b7f614e2ad7cee",
+  "w": 1200,
+  "h": 809,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/load-balancing/layer-4-vs-layer-7-balancing/figures/wikimedia-servers.jpg": {
+  "from": "4536ae69dbaf94e0",
+  "w": 1000,
+  "h": 998,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "networking/local-networks/ethernet-mac-addresses/figures/magneto-telephone.jpg": {
+  "from": "82296cdd858f7060",
+  "w": 1200,
+  "h": 1091,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/local-networks/ethernet-mac-addresses/figures/party-line-ad.jpg": {
+  "from": "28bb2c75d0e8e21c",
+  "w": 1000,
+  "h": 1182,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "networking/local-networks/ethernet-mac-addresses/figures/small-switch.jpg": {
+  "from": "ee3fe522b8ea65ec",
+  "w": 1200,
+  "h": 798,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-models/bandwidth-latency-jitter-packet-loss/figures/cable-ship.jpg": {
+  "from": "e764ac4752545b08",
+  "w": 1200,
+  "h": 402,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-models/bandwidth-latency-jitter-packet-loss/figures/strawberries.jpg": {
+  "from": "a6aa7054a1617e1b",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-models/packet-encapsulation/figures/network-card.jpg": {
+  "from": "62460b23ebce9b0b",
+  "w": 1200,
+  "h": 758,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-models/packet-encapsulation/figures/sorting-room.jpg": {
+  "from": "c1afecd4abc62aee",
+  "w": 1200,
+  "h": 903,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-models/packet-encapsulation/figures/switch-chip.jpg": {
+  "from": "a6dfd041ea8b547a",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-models/tcp-ip-model/figures/dogsled.jpg": {
+  "from": "5ed1bfc5cb431db8",
+  "w": 1200,
+  "h": 897,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-models/tcp-ip-model/figures/imp.jpg": {
+  "from": "0ac2a508f9510537",
+  "w": 1200,
+  "h": 803,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-models/tcp-ip-model/figures/mail-boat.jpg": {
+  "from": "e1eb19a9722e35ea",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-troubleshooting/packet-captures/figures/managed-switch.jpg": {
+  "from": "ee3fe522b8ea65ec",
+  "w": 1200,
+  "h": 798,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/network-troubleshooting/packet-captures/figures/milk-cans.jpg": {
+  "from": "5f159e9d65e3da1c",
+  "w": 1200,
+  "h": 675,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/proxies-cdns/content-delivery-networks/figures/patch-panel.jpg": {
+  "from": "93a6e25d695b0f68",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/proxies-cdns/content-delivery-networks/figures/plate.jpg": {
+  "from": "f060215aa9e05dc7",
+  "w": 945,
+  "h": 1230,
+  "widths": [
+   720,
+   945
+  ]
+ },
+ "networking/proxies-cdns/forward-vs-reverse-proxy/figures/market-hall.jpg": {
+  "from": "ca78557ac33fa9bf",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/proxies-cdns/forward-vs-reverse-proxy/figures/switchboard.jpg": {
+  "from": "b77811f66a9dc30b",
+  "w": 1200,
+  "h": 1200,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/routing/bgp-autonomous-systems/figures/exchange.jpg": {
+  "from": "e90e1587340cdbcf",
+  "w": 1200,
+  "h": 1506,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/routing/bgp-autonomous-systems/figures/mule-train.jpg": {
+  "from": "cb2e79d56a738944",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/routing/routing-tables/figures/mail-car.jpg": {
+  "from": "204d5c1e68cef5d2",
+  "w": 1200,
+  "h": 863,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/routing/routing-tables/figures/router-7609.jpg": {
+  "from": "c24d13673c93683b",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/tcp/congestion-control/figures/imp.jpg": {
+  "from": "0ac2a508f9510537",
+  "w": 1200,
+  "h": 803,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/tcp/congestion-control/figures/mill.jpg": {
+  "from": "082e602266afa5eb",
+  "w": 800,
+  "h": 1200,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "networking/tcp/flow-control/figures/masons.jpg": {
+  "from": "6882529ec1c57939",
+  "w": 1200,
+  "h": 661,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/tcp/flow-control/figures/printer.jpg": {
+  "from": "ab0fcc295207f0dc",
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/tcp/head-of-line-blocking/figures/ferry-lanes.jpg": {
+  "from": "cdf84530b5707997",
+  "w": 670,
+  "h": 470,
+  "widths": [
+   670
+  ]
+ },
+ "networking/tcp/retransmission/figures/advice-of-delivery.jpg": {
+  "from": "c93c0d914be095ae",
+  "w": 1200,
+  "h": 771,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/tcp/retransmission/figures/tall-clock.jpg": {
+  "from": "238e22393ca12c60",
+  "w": 800,
+  "h": 1066,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "networking/tcp/sockets-ports/figures/lighthouse-1902.jpg": {
+  "from": "9575aaeb6c9f3ac7",
+  "w": 1000,
+  "h": 701,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "networking/tcp/sockets-ports/figures/switchboard.jpg": {
+  "from": "b77811f66a9dc30b",
+  "w": 1200,
+  "h": 1200,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/tcp/three-way-handshake/figures/radio-repeater.jpg": {
+  "from": "e717a39d27ea6575",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/udp-quic/quic/figures/cell-tower.jpg": {
+  "from": "1f690a2103f26f80",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/udp-quic/quic/figures/pouch.jpg": {
+  "from": "39be748049c53b94",
+  "w": 1000,
+  "h": 1339,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "networking/udp-quic/udp/figures/network-card.jpg": {
+  "from": "fc23ffc88197712d",
+  "w": 1200,
+  "h": 927,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "networking/udp-quic/udp/figures/pigeon-loft.jpg": {
+  "from": "ba8f0beccc626aa8",
+  "w": 800,
+  "h": 631,
+  "widths": [
+   720,
+   800
+  ]
+ },
+ "networking/udp-quic/udp/figures/pigeongram-stamp.jpg": {
+  "from": "389ab4572bbe6432",
+  "w": 1200,
+  "h": 1040,
+  "widths": [
+   720,
+   1152
   ]
  },
  "system-design/architecture-records/architecture-decision-records/figures/jetty.jpg": {

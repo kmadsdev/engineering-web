@@ -50,7 +50,7 @@ export function Overview({ page }: { page: OverviewPage }) {
       <StartMap page={page} />
       {labs.length > 1 && <LabCards slug={a.slug} skip={say.hero} />}
       <h2 className="section-title" id="chapters">Chapters <span className="counter">({a.groups.length})</span></h2>
-      <div className="cards three">
+      <div className="cards-room"><div className="cards three">
         {a.groups.map((g, i) => {
           const ready = g.subjects.filter((s) => s.depth === 'deep')
           return (
@@ -60,7 +60,7 @@ export function Overview({ page }: { page: OverviewPage }) {
             </details>
           )
         })}
-      </div>
+      </div></div>
       {page.cases.length > 0 && <Container title="What broke in real life" count={page.cases.length} note="Real outages and repairs, told on the finished pages." flush>
         <Cases page={page} />
       </Container>}
@@ -108,9 +108,9 @@ export function LabCards({ slug, skip }: { slug: string; skip?: string }) {
   const done = useSaved().labs
   return (
     <section aria-labelledby="labs-title"><h2 className="section-title" id="labs-title">{skip ? 'More labs' : 'All labs'}</h2>
-      <div className="cards three">{LABS.filter((l) => l.area === slug && l.id !== skip).map((l) => (
+      <div className="cards-room"><div className="cards three">{LABS.filter((l) => l.area === slug && l.id !== skip).map((l) => (
         <a key={l.id} className="lab-card" href={url(`subjects/${slug}/labs/${l.id}`)}><b>{l.title}</b><span>{l.task}</span><span className="note">{l.about}</span><Solved done={done.includes(l.id)} /></a>
-      ))}</div></section>
+      ))}</div></div></section>
   )
 }
 

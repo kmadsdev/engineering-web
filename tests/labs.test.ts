@@ -19,6 +19,10 @@ import { enough, loads, nodeOf, slotOf } from '../src/labs/node/model'
 import { BEFORE, flip, next, PEOPLE, prevented, SEATS, start as ferry, total, twice as promised } from '../src/labs/cut/model'
 import { play as sleep } from '../src/labs/late/model'
 import { ask as askR, MINUTES, stops } from '../src/labs/quorum/model'
+import { address, call, clock, GOOD_FOR, GUESTS, H, knows, MOVES, OFFICES, plan, start as evening, tell, wrong as wrongDoor, write as note } from '../src/labs/number/model'
+import { at as moment, DESIGNS, losses, picture as pictureOf, run as ferries, TOTAL } from '../src/labs/lost-car/model'
+import { Bbr, busy, day, HOME, Line, MILL, Reno, Sender, single } from '../src/labs/stone/model'
+import { ANSWERS, arrives, differs, dots, fits, ip, LETTERS, own, SACK, takes, THEIRS, VISITORS, WALL, WANTED, winner, written, YOURS } from '../src/labs/longest/model'
 import { evaluate, PRESETS, refusedInFailover, spareCost, survivesAny, type Plan } from '../src/labs/zones/model'
 
 const page = (p: string) => readFileSync(`content/${p}/README.md`, 'utf8')
@@ -456,5 +460,151 @@ describe('how many have to answer', () => {
       if (w + r > n) expect(a.misses).toBe(0)
       else if (!mask) expect(a.misses).toBeGreaterThan(0)
     }
+  })
+})
+
+describe('ask your way to a number', () => {
+  const text = page('networking/dns/dns-resolution')
+  const find = () => (['capital', 'Lipa', 'Oldtown'] as const).reduce((d, o) => note(call(d, o)), evening())
+  it('has the evening of ID-01 and ID-02', () => {
+    const d = find()
+    expect([clock(GUESTS[0].at), clock(d.now), d.calls, address(d)!.house]).toEqual(['9:56 p.m.', '10:00 p.m.', 3, 12])
+    expect(d.notes.map((n) => n.says)).toEqual(['2', '53', '12'])
+    expect(clock(d.notes[2].until)).toBe('12:00 a.m.')
+    expect(Object.values(OFFICES).reduce((s, o) => s + o.secs, 0)).toBe(240)
+    for (const s of ['**The capital**, after 10 seconds', '**Lipa**, after 30 seconds', '**Oldtown**, after 3 minutes and 20 seconds: "Zoran? Mill Lane 12. That\'s good for two hours."', 'Its number is 2.', 'Its number is 53.', 'At eleven Zoran moves to number 30', 'For the next day every other name in `photos.example` costs one question']) expect(text).toContain(s)
+  })
+  it('sends the third guest to the wrong door, and the fourth to the right one after one call', () => {
+    let d = tell(tell(tell(find())))
+    expect(d.served.map((s) => [s.calls, s.house, wrongDoor(s)])).toEqual([[3, 12, false], [0, 12, false], [0, 12, true]])
+    expect([clock(d.now), address(d), knows(d, 'Oldtown')]).toEqual(['12:10 a.m.', undefined, true])
+    d = tell(call(d, 'Oldtown'))
+    expect(d.served[3]).toMatchObject({ calls: 1, house: 30 })
+    expect(tell(d)).toBe(d)
+  })
+  it('needs all three calls again without a note, and never calls an office without its number', () => {
+    let d = evening()
+    expect(call(d, 'Oldtown')).toMatchObject({ lacks: 'Oldtown', calls: 0, now: d.now })
+    for (const o of ['capital', 'Lipa', 'Oldtown'] as const) d = call(d, o)
+    d = tell(d)
+    expect([d.notes, address(d), knows(d, 'Lipa')]).toEqual([[], undefined, false])
+  })
+  it('plans the move: the old notes have to run out before it', () => {
+    expect([plan(MOVES, GOOD_FOR).minutes, plan(0, GOOD_FOR).minutes]).toEqual([120, 120])
+    for (let cut = 0; cut <= MOVES; cut += 600) for (const short of [60, 600]) {
+      // Somebody copies the line in every minute before the move. The last note that's still good says how long the old address lives
+      let worst = MOVES
+      for (let t = 0; t <= MOVES; t += 60) worst = Math.max(worst, t + (t >= cut && t < MOVES ? short : t < cut ? GOOD_FOR : 0))
+      expect(Math.abs(plan(cut, short).until - worst)).toBeLessThanOrEqual(60)
+      expect(plan(cut, short).minutes <= 1).toBe(short === 60 && cut <= H)
+    }
+    expect(text).toContain('make the TTL short, and wait until the old one has run out everywhere')
+  })
+})
+
+describe('one car is missing', () => {
+  const text = page('networking/tcp/head-of-line-blocking')
+  const names = { one: 'one connection', six: 'six connections', streams: 'streams' }
+  it('prints the tables of step2.py for packet 40 and for 40 to 49', () => {
+    for (const many of [1, 10]) {
+      const table = text.split(many === 1 ? '$ python3 step2.py 40\n' : '$ python3 step2.py 40-49\n')[1]
+      for (const d of DESIGNS) {
+        const r = ferries(d, losses(40, many)), row = table.split('\n').find((l) => l.startsWith(names[d]))!
+        expect(row.slice(16).trim().split(/\s+/)).toEqual([...r.done.map((t) => t.toFixed(1)), String(r.waited)])
+      }
+    }
+  })
+  it('holds back what slowrun.py says at every moment', () => {
+    const lines = text.split('$ python3 slowrun.py')[1].split('```')[0].split('\n').filter((l) => / ms /.test(l))
+    expect(lines).toHaveLength(8)
+    for (const l of lines) {
+      const [t, ...rest] = l.replace(' ms', '').trim().split(/\s+/).map(Number)
+      expect(DESIGNS.flatMap((d) => { const m = moment(ferries(d, losses(40, 1)), t); return [m.held, m.given, m.pictures] })).toEqual(rest)
+    }
+  })
+  it('makes all six late in one line, and one in the others, except at the end', () => {
+    const late = (n: number, many = 1) => DESIGNS.map((d) => ferries(d, losses(n, many)).late)
+    expect([pictureOf(4), pictureOf(40), pictureOf(TOTAL)]).toEqual([4, 4, 6])
+    for (let n = 18; n <= TOTAL - 6; n++) expect(late(n)).toEqual([[1, 2, 3, 4, 5, 6], [pictureOf(n)], [pictureOf(n)]])
+    // An early copy is there before the last packets are, so in the end nothing is late with one line
+    for (let n = 1; n <= 11; n++) expect(late(n)[0]).toEqual([])
+    expect(late(TOTAL)).toEqual([[6], [6], [6]])
+    for (const n of [40, 300]) expect(late(n, 6).map((l) => l.length)).toEqual([6, 6, 6])
+    expect(late(40, 5).map((l) => l.length)).toEqual([6, 5, 5])
+    expect(late(0).flat()).toEqual([])
+  })
+})
+
+describe('keep the stone busy', () => {
+  const text = page('networking/tcp/congestion-control')
+  it('has the table of step1.py mill for a fixed number under way', () => {
+    const rows = [...text.split('$ python3 step1.py mill')[1].split('```')[0].matchAll(/^ +(\d+) +([\d.]+) +(\d+) s +(\d+)$/gm)]
+    expect(rows).toHaveLength(5)
+    for (const [, w, minute, bell, lost] of rows) {
+      const line = new Line(MILL), s = new Sender(line, +w)
+      s.fill(); line.run(600)
+      const done = s.done, fallen = line.dropped
+      line.run(4200)
+      expect([((s.done - done) / 60).toFixed(1), String(s.trip), String(line.dropped - fallen)]).toEqual([minute, bell, lost])
+    }
+  })
+  it('tells Carmen’s morning as ID-01', () => {
+    const d = day('carmen', 0, 20), at = (t: number) => d.seconds[t]
+    expect(at(60)).toMatchObject({ underWay: 24, slides: 8, chute: 15, grinds: true, fallen: 0 })
+    expect(text).toContain('After one minute 24 baskets are under way (8 slide, 15 wait, one is being ground)')
+    expect(d.falls[0]).toBe(72)
+    expect(d.cuts.slice(0, 2).map((c) => [c.t, Math.round(c.from), Math.round(c.to)])).toEqual([[116, 51, 26], [218, 27, 14]])
+    for (const s of ['At 1:12 basket number 50 finds the chute full', 'At 1:56 the boy calls', 'from 51 to 26', 'About a hundred seconds later another number is missing, and she halves again, from 27 to 14']) expect(text).toContain(s)
+    expect(d.falls.filter((f) => f < 116)).toHaveLength(22)
+  })
+  it('is Esteban of step4.py on the home line', () => {
+    const line = new Line(HOME), e = new Bbr(line, 10)
+    e.watch(); line.run(120)
+    const says = /measured: ([\d.]+) Mbit\/s and (\d+) ms, so (\d+) packets fit\n(\d+) lost, ([\d.]+) Mbit\/s, round trip (\d+) ms on average/.exec(text)!.slice(1)
+    expect([((e.best * 1448 * 8) / 1e6).toFixed(1), (e.least * 1000).toFixed(0), (e.best * e.least).toFixed(0), String(line.dropped), ((e.done * 1448 * 8) / 120 / 1e6).toFixed(1), ((1000 * e.log.reduce((s, x) => s + x[2], 0)) / e.log.length).toFixed(0)]).toEqual(says)
+  })
+  it('is Carmen of step2.py on the home line', () => {
+    const line = new Line(HOME), c = new Reno(line, 10)
+    c.watch(); line.run(1.2)
+    expect([line.falls[0], c.cuts[0].t, c.cuts[1].t].map((t) => Math.round(t * 1000))).toEqual([401, 561, 961])
+    expect(c.cuts[0]).toMatchObject({ from: 1625 })
+  })
+  it('can be solved by hand with 5 and 6 only, and the long chute keeps a small basket for five minutes', () => {
+    const right = Array.from({ length: 40 }, (_, i) => i + 1).filter((w) => { const d = day('you', w, 20), s = d.seconds[600]; return busy(d, 600) === 1 && s.chute <= 1 })
+    expect(right).toEqual([5, 6])
+    const most = (who: 'carmen' | 'esteban', room: number) => Math.max(...day(who, 0, room).seconds.map(single))
+    expect(most('carmen', 20)).toBeLessThan(120)
+    expect(most('carmen', 200)).toBeGreaterThan(400)
+    expect(most('esteban', 200)).toBe(most('esteban', 20))
+    expect(day('esteban', 0, 20).seconds.at(-1)!.fallen).toBe(0)
+  })
+})
+
+describe('which label wins', () => {
+  const text = page('networking/routing/routing-tables')
+  it('sends each address where step1.py sends it', () => {
+    const rows = [...text.split('$ python3 step1.py\n')[1].split('```')[0].matchAll(/^(\S+) +(\S+) +next/gm)]
+    expect(rows).toHaveLength(4)
+    for (const [, a, label] of rows) { const l = winner(WALL, ip(a))!; expect(l.len ? written(l) : '0.0.0.0/0').toBe(label) }
+    expect(LETTERS.map((a) => winner(WALL, a)!.len)).toEqual([26, 20, 8, 0, 20, 8])
+    expect(dots(ip('255.0.10.1'))).toBe('255.0.10.1')
+  })
+  it('names the lamp in which a label differs exactly when it doesn’t fit', () => {
+    for (const a of [...LETTERS, ...SACK, ...VISITORS]) for (const l of [...WALL, YOURS, THEIRS, ...ANSWERS.two]) expect(differs(a, l) === -1).toBe(fits(a, l))
+    expect(differs(ip('10.20.7.130'), WALL[0])).toBe(25)
+  })
+  it('takes one letter out of the sack with all 32 lamps, and none with 8 or fewer', () => {
+    expect(SACK.every((a) => winner(WALL, a)!.len === 8)).toBe(true)
+    expect(takes(32)).toEqual([WANTED])
+    for (let len = 0; len <= 32; len++) { expect(takes(len).length).toBe(takes(len).filter((a) => fits(a, own(len))).length); if (len <= 8) expect(takes(len)).toEqual([]); else if (len < 32) expect(takes(len).length).toBeGreaterThan(1) }
+  })
+  it('gives YouTube its visitors back as RC-29 says', () => {
+    const all = (s: boolean, a: 'none' | 'same' | 'two') => VISITORS.map((v) => arrives(v, s, a))
+    expect(all(true, 'none')).toEqual(['YouTube', 'Pakistan', 'Pakistan', 'YouTube', 'YouTube'])
+    expect(all(true, 'same')).toEqual(['YouTube', 'both', 'both', 'YouTube', 'YouTube'])
+    expect(new Set([...all(true, 'two'), ...all(false, 'none')])).toEqual(new Set(['YouTube']))
+    const bgp = page('networking/routing/bgp-autonomous-systems')
+    for (const s of [`announces ${written(YOURS)}`, `18:47 | Pakistan Telecom (17557) announces ${written(THEIRS)}`, '20:07 | YouTube announces the same /24', '20:18 | YouTube adds two /25']) expect(bgp).toContain(s)
+    expect(text).toContain('the longest prefix that most networks accept from each other')
   })
 })

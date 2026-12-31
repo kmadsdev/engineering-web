@@ -107,8 +107,8 @@ Three children, a lemonade stand and one cent too many. No computer needed.
 <!-- The Idea | The last cent | Why three honest children can't share ten euros -->
 Lea, Max and Nils sold lemonade all afternoon. In the evening there are 10.00 euros in the cash box, and they want to share them equally.
 
-![Two small metal cash boxes with handles, one white and one blue, stacked on a cloth](./figures/cash-box.jpg)
-*Figure 1: A cash box is honest. In the evening it holds exactly what was put into it, and the shares have to add up to that. Photo: Jay Superthato, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://commons.wikimedia.org/wiki/File:A_display_of_Petty_Cash_Box-Lebokoso_la_madi.jpg). Scaled down.*
+![An open hand with six euro coins of different sizes. The smallest, copper-colored one lies at the lower left](./figures/coins-in-hand.jpg)
+*Figure 1: The small copper coin at the lower left is one cent, and the euro has nothing smaller. Whatever the three agree on has to be payable with coins like these. Photo: European Commission, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), [source](https://commons.wikimedia.org/wiki/File:Croatian_euro_coins_%285%29.jpg). Scaled down.*
 
 Ten divided by three is 3.33 and a bit. Nobody can pay out "a bit", so they try the two things that everybody tries:
 
