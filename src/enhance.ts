@@ -1,3 +1,12 @@
+import { SWIPE } from './types'
+
+/** A table that is wider than its frame says so in a line below it, like a drawing. All widths are read before anything is written. */
+export function markWide(root: HTMLElement) {
+  const word = innerWidth < 720 ? SWIPE : SWIPE.replace('Swipe', 'Scroll')
+  const wide = [...root.querySelectorAll<HTMLElement>('.table-frame')].filter((t) => t.clientWidth).map((t) => [t, t.scrollWidth > t.clientWidth + 1] as const)
+  for (const [t, yes] of wide) if (yes) t.dataset.more = word; else delete t.dataset.more
+}
+
 // Buttons that stand inside the archive's texts: copy a program, open a drawing in full size.
 export function enhance(e: MouseEvent) {
   const el = e.target as Element

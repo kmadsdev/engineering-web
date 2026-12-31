@@ -212,6 +212,36 @@ const tests: Record<string, () => Promise<void>> = {
     ok(seen.size > 1, 'a slow motion on a phone doesn’t follow its steps')
     await m.close()
   },
+  async tables() {
+    // A wide table says that it goes on, a narrow one says nothing, and the line doesn't move the topic of a link
+    for (const w of [1440, 390]) {
+      const page = await open('/subjects/distributed-systems/consensus/raft#sl-12', { w })
+      const top = await page.locator('#sl-12').evaluate((e) => e.getBoundingClientRect().top)
+      ok(top > 90 && top < 240, `tables ${w}: the topic of the link is at ${top} px`)
+      let wide = 0
+      for (const t of await page.locator('[role=tab]').all()) {
+        await t.click()
+        await page.waitForTimeout(80)
+        const r = await page.locator('.prose .table-frame').evaluateAll((l) => (l as HTMLElement[]).filter((e) => e.checkVisibility()).map((e) => [e.scrollWidth > e.clientWidth + 1, !!e.dataset.more]))
+        ok(r.every(([a, b]) => a === b), `tables ${w}: the hint is wrong`)
+        wide += r.filter(([a]) => a).length
+      }
+      ok(w > 700 || wide > 5, `tables: only ${wide} wide ones on a phone`)
+      await page.close()
+    }
+    // Copy gives the whole program, and on a phone the question of "Lose the answer" comes into sight
+    const page = await open('/subjects/distributed-systems/fundamental-limits/cap-theorem#cu-13', { w: 390 })
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    const code = page.locator('#cu-13 .code').first()
+    await code.locator('[data-copy]').click()
+    ok((await page.evaluate(() => navigator.clipboard.readText())) === (await code.locator('code').textContent()), 'copy doesn’t give the whole text')
+    await page.close()
+    const lab = await open('/subjects/apis-backend/labs/lost-answer', { w: 390 })
+    await lab.getByRole('button', { name: 'The call gets lost', exact: true }).click()
+    await lab.waitForTimeout(900)
+    ok(await lab.getByRole('button', { name: 'He calls again' }).evaluate((e) => e.getBoundingClientRect().bottom <= innerHeight), 'lose the answer: the question stays below the screen')
+    await lab.close()
+  },
   async quiz() {
     const page = await open(`${CA}#check`)
     const q = page.locator('.question').first()

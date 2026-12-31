@@ -29,6 +29,7 @@ export default function Cookie({ onSolved }: LabProps) {
         <Pick label="Sami’s browser" value={b} options={[['Chrome', 'Chrome'], ['Firefox', 'Firefox'], ['Safari', 'Safari']]} onChange={(x: Browser) => setB(x)} />
       </div>
       <p className="set-cookie"><code>{header(t)}</code></p>
+      <p className="verdict-box info" role="status">{wrong.length ? `Not right in ${b}: ${list(wrong.map((r) => SHORT[r.id]))}.` : elsewhere.length ? `All seven are right in ${b}. But not in ${elsewhere.join(' and ')}. Change the browser and see why.` : 'All seven are right, in all three browsers.'}</p>
       <ul className="errands">{REQUESTS.map((r) => { const a = carries(r, t, b), good = a.carries === r.wanted; return (
         <li key={r.id} className={`${r.wanted ? 'wanted' : ''}${good ? '' : ' bad'}`}>
           <p><b>{r.who}</b> {r.does}<br /><code>{r.address}</code></p>
@@ -36,7 +37,6 @@ export default function Cookie({ onSolved }: LabProps) {
           <p><Status kind={good ? 'ok' : 'bad'}>{r.wanted ? (a.carries ? 'He’s logged in' : 'He has to log in again') : a.carries ? 'Gets the number' : 'Gets nothing'}</Status><br /><span className="note">{a.why}</span></p>
         </li>) })}</ul>
       {b === 'Chrome' && t.sameSite === 'missing' && <p className="note">In its first two minutes, Chrome still sends such a cookie with a strange form. The lab shows it after that.</p>}
-      <p className="verdict-box info" role="status">{wrong.length ? `Not right in ${b}: ${list(wrong.map((r) => SHORT[r.id]))}.` : elsewhere.length ? `All seven are right in ${b}. But not in ${elsewhere.join(' and ')}. Change the browser and see why.` : 'All seven are right, in all three browsers.'}</p>
     </div>
   )
 }

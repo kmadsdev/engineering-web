@@ -1,6 +1,6 @@
 # Add an area
 
-For the next area of the archive. Backend & APIs was added this way.
+For the next area of the archive. Backend & APIs and Distributed Systems were added this way.
 
 ## By hand
 
@@ -21,6 +21,8 @@ pnpm check                               # needs CHROME_BIN
 
 - A file of an unknown kind: add its ending to `PROGRAMS` in `scripts/sync.ts`.
 - Something that the parser can't read: repair `scripts/lib/parse.ts` and add a test. Never change `content/`.
+- A lab with more than two steps shows them with `Goals` from `src/labs/kit.tsx`.
+- A lab with rules of its own (an election, a protocol) also gets random runs, as in `tests/leader.test.ts`.
 - Class names in `labs.css` must not repeat those of `frame.css` and `page.css`.
 
 ## Comes by itself

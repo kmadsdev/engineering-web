@@ -1,4 +1,5 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { markWide } from '../enhance'
 import { useFrame } from '../app'
 import { LabFrame } from '../labs/LabFrame'
 import { labsAt } from '../labs/registry'
@@ -76,12 +77,19 @@ export function Subject({ page }: { page: SubjectPage }) {
     panels.current?.querySelectorAll<HTMLElement>('[data-level]').forEach((p) => {
       if (Number(p.dataset.level) === active) p.removeAttribute('hidden'); else p.setAttribute('hidden', 'until-found')
     })
+    // Before the page goes to a topic, because each line below a wide table moves what follows
+    markWide(panels.current!)
     // On a phone the row of levels is wider than the window
     const tab = tablist.current?.children[active] as HTMLElement | undefined
     if (tab) tablist.current!.scrollLeft = tab.offsetLeft - (tablist.current!.clientWidth - tab.offsetWidth) / 2
     land()
   }, [active, page])
 
+  useEffect(() => {
+    const size = new ResizeObserver(([e]) => markWide(e.target as HTMLElement))
+    size.observe(panels.current!)
+    return () => size.disconnect()
+  }, [page])
   useEffect(() => {
     const box = panels.current!
     // The browser's own search opens the level in which it finds something

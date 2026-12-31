@@ -117,7 +117,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .bolt{display:grid;place-items:center;width:36px;height:36px;border:1.5px solid var(--border-input-default);border-radius:50%;background:var(--card)}.bolt svg{width:18px;height:18px;fill:var(--text2)}
 .cut:hover .bolt{border-color:var(--border-status-error)}.cut:hover .bolt svg{fill:var(--text-status-error)}.cut[aria-pressed=true]{color:var(--text-status-error);font-weight:700}.cut[aria-pressed=true] .bolt{background:var(--text-status-error);border-color:var(--text-status-error)}.cut[aria-pressed=true] .bolt svg{fill:var(--card)}
 @container (max-width:760px){.trip{grid-template-columns:1fr;gap:4px}.trip li{gap:4px;text-align:left}.trip-stop{display:block;min-height:0;margin:0;padding:7px 12px}.trip-stop b{margin-right:6px}.cut{left:0;grid-template-columns:32px 1fr;align-items:center;justify-items:start;gap:10px;margin-left:16px;min-height:36px;font-size:14px;text-align:left}.bolt{width:32px;height:32px}}
-.lost-story{min-height:68px;margin-top:4px}.lost-story p{margin-bottom:10px}.lost .button[aria-pressed=true]{background:var(--background-item-selected);border-color:var(--accent)}
+.lost-story{scroll-margin-bottom:24px;min-height:68px;margin-top:4px}.lost-story p{margin-bottom:10px}.lost .button[aria-pressed=true]{background:var(--background-item-selected);border-color:var(--accent)}
 .two-books{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin:16px 0}@container (max-width:680px){.two-books{grid-template-columns:1fr}}
 .two-books section{display:flex;flex-direction:column;min-height:158px;padding:12px 16px;border:1px solid var(--line);border-top:4px solid var(--border-input-default);border-radius:10px}.two-books section.bad{border-color:var(--border-status-error);background:var(--background-status-error)}
 .two-books li+li{margin-top:6px}.big-word{margin-top:auto;padding-top:10px;font-weight:700;font-size:17px}
@@ -157,7 +157,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .errands{display:grid;margin:12px 0}.errands li{display:grid;grid-template-columns:minmax(0,1.15fr) 78px minmax(0,1fr);gap:4px 16px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--soft);border-left:4px solid transparent}.errands .wanted{border-left-color:var(--accent)}.errands .bad{background:var(--background-status-error)}.errands code{font-size:12.5px;overflow-wrap:anywhere}
 .mini-tag{justify-self:start;padding:3px 10px;border:2px solid var(--charts-palette-categorical-5);border-radius:6px 6px 12px 12px;font-weight:700;color:var(--text-heading-default)}.mini-tag.none{border:1.5px dashed var(--border-input-default);font-weight:400;font-size:13px;color:var(--text2)}
 @container (max-width:640px){.errands li{grid-template-columns:minmax(0,1fr) 78px}.errands li>:last-child{grid-column:1/-1}}
-/* The switches are far above the requests: the sum stays at the lower edge of the screen while the lab is in sight */
+/* The sum stands between the switches and the requests. While the switches are in sight it stays at the lower edge of the screen, and it never covers a request */
 .cookie .verdict-box{position:sticky;bottom:8px;z-index:2;box-shadow:0 2px 10px rgb(0 0 0/.18)}.cookie input,.cookie button{scroll-margin-bottom:76px}
 
 

@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Icon, Status } from '../../ui'
-import { fmt, Pick } from '../kit'
+import { fmt, Pick, useCalm } from '../kit'
 import { LabHeading } from '../LabFrame'
 import type { LabProps } from '../registry'
 import { doubles, MOMENTS, outcome, PRICE, type Moment, type Rules } from './model'
@@ -15,6 +15,9 @@ export default function LostAnswer({ onSolved }: LabProps) {
   const [again, setAgain] = useState<boolean | null>(null)
   const [all, setAll] = useState(false)
   const [twice, setTwice] = useState(false)
+  // On a phone the question stands below the screen when one of the first bolts is pressed
+  const story = useRef<HTMLDivElement>(null), calm = useCalm()
+  useEffect(() => { if (cut) story.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }) }, [cut, calm])
   const at = MOMENTS.findIndex((m) => m.id === cut)
   const o = cut && outcome(cut, r)
   const rules = (x: Rules) => { setRules(x); setAgain(null); setAll(false) }
@@ -38,7 +41,7 @@ export default function LostAnswer({ onSolved }: LabProps) {
         <Pick label="What Ben says" value={r.word ? 'word' : 'plain'} options={[['plain', 'Only his order'], ['word', 'His order and the word “mia-1”']]} onChange={(v) => rules({ word: v === 'word', bank: false })} />
         {r.word && <Pick label="Who recognizes the word" value={r.bank ? 'both' : 'bakery'} options={[['bakery', 'The bakery'], ['both', 'The bakery and the bank']]} onChange={(v) => rules({ word: true, bank: v === 'both' })} />}
       </div>
-      {o ? <div className="lost-story">
+      {o ? <div className="lost-story" ref={story}>
         <p><b>{MOMENTS[at].says}</b> Ben hears nothing. What does he do?</p>
         <div className="hero-row flat"><button type="button" className="button" aria-pressed={again === true} onClick={call}>He calls again</button><button type="button" className="button" aria-pressed={again === false} onClick={() => setAgain(false)}>He leaves it</button></div>
       </div> : <p className="lost-story note">Press one of the lightning bolts. That’s the moment when it breaks.</p>}
