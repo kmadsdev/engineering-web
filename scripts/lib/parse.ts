@@ -63,7 +63,8 @@ export function makeMarkdown(env: Env) {
   inlineLink.code_inline = (tokens, i) => {
     const s = tokens[i].content, name = (w: string) => /[^\w\s]/.test(w) && w.length > 1 && w.length <= 32
     if (/^(?=.*[.:].*[.:])[0-9a-f.:/]{7,43}$/i.test(s)) return `<code class="whole">${esc(s)}</code>`
-    if (!/\s/.test(s)) return `<code${name(s) ? ' class="name"' : ''}>${esc(s)}</code>`
+    // A plain word of up to 12 signs stays whole too: in a narrow cell `Context` stood as “Contex” and “t”
+    if (!/\s/.test(s)) return `<code${name(s) || (s.length > 1 && s.length <= 12) ? ' class="name"' : ''}>${esc(s)}</code>`
     // A short expression like `x > 0` or `& 0xff` reads as one thing too
     if (s.length <= 12) return `<code class="name">${esc(s)}</code>`
     return `<code>${oneFormula(s).split(/([ ]+)/).map((w) => (name(w) ? `<span class="name">${esc(w)}</span>` : esc(w))).join('')}</code>`

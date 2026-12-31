@@ -159,6 +159,9 @@ describe('small helpers', () => {
     for (const a of ['-O2', 'std::priority_queue', 'count(birds)']) expect(md.renderInline(`\`${a}\``), a).toContain('class="name"')
     expect(md.renderInline('`cc -O2 -o fast main`')).toBe('<code>cc <span class="name">-O2</span> <span class="name">-o</span> fast main</code>')
     for (const a of ['x > 0', '& 0xff', 'a - b', 'SELECT 1']) expect(md.renderInline(`\`${a}\``), a).toBe(`<code class="name">${a.replace('&', '&amp;').replace('>', '&gt;')}</code>`)
+    // A plain word of up to 12 signs is one piece too, a longer one may break
+    expect(md.renderInline('`Context`')).toBe('<code class="name">Context</code>')
+    expect(md.renderInline('`compare_exchange_weak`')).toBe('<code>compare_exchange_weak</code>')
     for (const a of ['a', 'n', 'SELECT name FROM guests', `x.${'y'.repeat(40)}`]) expect(md.renderInline(`\`${a}\``), a).not.toContain('class=')
     expect(md.renderInline('About ⌊log₂ 11⌋ and n log n looks, in a log of a day')).toBe('About ⌊log₂\u00a011⌋ and n log\u00a0n looks, in a log of a day')
   })

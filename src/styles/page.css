@@ -15,6 +15,8 @@
 .kv dt{font-weight:700}.big{font-size:32px;line-height:42px;font-weight:700;color:var(--text-heading-default)}.big a{text-decoration-thickness:2px}
 .cards{display:grid;gap:16px;margin-bottom:24px;align-items:start}
 /* Any number of areas, and none stands alone in its row. Three in a row. If one is left over, the last four stand two by two, and if two are left over, they share the last row. With two in a row, a last odd one takes the whole row */
+/* The newest area, for whoever doesn't see the list at the side */
+.hero-new{display:none}@media (max-width:1099px){.hero-new{display:block}}
 .home{container-type:inline-size}.cards.areas{grid-template-columns:1fr}.areas .plain-list{columns:230px;column-gap:24px}.areas .plain-list li{break-inside:avoid}.areas .plain-list .note{white-space:nowrap}
 @container (min-width:696px) and (max-width:1051.9px){.cards.areas{grid-template-columns:1fr 1fr}.areas>:nth-child(odd):last-child{grid-column:1/-1}}
 @container (min-width:1052px){.cards.areas{grid-template-columns:repeat(6,1fr)}.areas>*{grid-column:span 2}

@@ -5,11 +5,12 @@ import { useSaved } from '../store'
 import { Container, DepthMark, Icon } from '../ui'
 
 export function Home() {
-  const last = useSaved().last
+  const last = useSaved().last, fresh = AREAS.find((a) => areaText(a.slug).fresh)
   return (
     <div className="home">
       <header className="hero"><h1 tabIndex={-1}>Learn how big systems work, from a scene in real life down to the bytes.</h1>
         <p>A public study guide. You need no knowledge to begin. Each finished page starts with people and an everyday problem, shows the same problem in a computer, and ends with a small version that you build yourself.</p>
+        {fresh && <p className="hero-new"><span className="badge">New</span> <a href={url(`subjects/${fresh.slug}`)}>{fresh.name}</a></p>}
         {last && <p><a className="button primary" href={url(last.path) + (last.topic ? `#${last.topic}` : '')}>Continue with {last.title} <Icon name="right" /></a></p>}
       </header>
       <div className="cards areas">
