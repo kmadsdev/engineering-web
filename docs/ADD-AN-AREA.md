@@ -36,3 +36,7 @@ pnpm check                               # needs CHROME_BIN
 ## Look at it
 
 Each finished page at 1,440 and 390 px, light and dark, every level. Compare the number of questions, drawings and slow motions with the page in the archive. A page with fewer of them than the archive has a form that the parser takes for something else: a slow motion shown as a picture, or a table of mistakes with another heading.
+
+## The search list grows with each area
+
+`search.json` holds every topic of every page with its answer: 312 KB compressed with five areas. Each area added 34 to 90 KB. It loads with the first search. `search-pages.json` holds only the pages and comes first, so the reader sees results early (decision 110). After the next area, measure the first search on a slow line again (400 kbit/s). If the whole list needs more than about ten seconds, split the topics into one file for each area and load the reader's own area first.
