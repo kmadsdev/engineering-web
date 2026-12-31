@@ -53,10 +53,10 @@ export function makeMarkdown(env: Env) {
     const end = stack.pop()!
     return end === '</span>' ? `<span class="vh"> (${OFFSITE})</span></span>` : end
   }
-  // A cell with a whole sentence gets room on a phone. Otherwise the other columns leave it one word per line
+  // A cell with a whole sentence gets room on a phone, and one with half a sentence gets some. Otherwise the other columns leave it one word per line
   inlineLink.td_open = (tokens, i, o, _, self) => {
     const words = (tokens[i + 1].children ?? []).reduce((n, t) => n + (t.type === 'text' || t.type === 'code_inline' ? t.content.length : 1), 0)
-    if (words > 70) tokens[i].attrJoin('class', 'long')
+    if (words >= 30) tokens[i].attrJoin('class', words > 70 ? 'long' : 'mid')
     return self.renderToken(tokens, i, o)
   }
   // An address never breaks in the middle. The longest one, IPv6 written in full, fits on a phone. A short name with signs in it doesn't break either, a command only at its spaces, and a short expression not at all

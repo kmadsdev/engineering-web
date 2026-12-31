@@ -65,7 +65,7 @@ export function usePart<T extends string>(first: T) {
     const left = (e: FocusEvent) => { const from = e.target as Node, to = e.relatedTarget; setTimeout(() => { if (!to && from.isConnected) inside = false }) }
     const seen = new MutationObserver(() => {
       if (!inside || document.activeElement !== document.body) return
-      const to = el.querySelector<HTMLElement>('.kids-line button, .coin-row button') ?? [...el.querySelectorAll<HTMLElement>('.hero-row button:not([aria-disabled=true])')].at(-1)
+      const to = el.querySelector<HTMLElement>('.kids-line button, .coin-row button, .line-kids button:not([aria-disabled=true])') ?? [...el.querySelectorAll<HTMLElement>('.hero-row button:not([aria-disabled=true])')].at(-1)
       to?.focus({ preventScroll: true })
     })
     seen.observe(el, { childList: true, subtree: true })

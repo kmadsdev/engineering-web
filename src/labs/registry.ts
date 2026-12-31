@@ -54,6 +54,7 @@ const DP = 'subjects/data-structures-algorithms/algorithm-paradigms/dynamic-prog
 const RC = 'subjects/low-level-design/concurrency-basics/race-conditions-critical-sections'
 const DR = 'subjects/low-level-design/structural-patterns/decorator'
 const LR = 'subjects/low-level-design/medium-problems/design-an-lru-cache'
+const SD = 'subjects/low-level-design/uml-diagrams/state-machine-diagrams'
 
 export const LABS: Lab[] = [
   {
@@ -265,6 +266,13 @@ export const LABS: Lab[] = [
     about: 'A birthday party with room for four dancers, an aunt with a simple rule, and six hands that have to change.',
     topics: [{ path: LR, id: 'id-01', title: 'Cyprian’s Line' }, { path: LR, id: 'id-02', title: 'Board on the Wall' }, { path: LR, id: 'ma-07', title: 'Six Pointers' }, { path: LR, id: 'sm-16', title: 'Order of the Writes' }],
     height: [563, 800], load: () => import('./dancers/Lab'),
+  },
+  {
+    id: 'desk', area: 'low-level-design', title: 'Buttons that do nothing',
+    task: 'Decide which of 25 buttons work on the desk of a roller coaster. Let something go wrong first, and then make it safe.',
+    about: 'Five buttons, five places for the train, and a card on which most things are missing on purpose.',
+    topics: [{ path: SD, id: 'id-01', title: 'Buttons That Do Nothing' }, { path: SD, id: 'id-02', title: 'Four Lamps' }, { path: SD, id: 'id-03', title: 'A Raised Finger' }, { path: SD, id: 'sm-07', title: 'Flags or States' }],
+    height: [673, 802], load: () => import('./desk/Lab'),
   },
 ]
 export const labById = (id: string) => LABS.find((l) => l.id === id)

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import * as bank from '../src/labs/bank/model'
 import * as layers from '../src/labs/layers/model'
 import * as dancers from '../src/labs/dancers/model'
+import * as desk from '../src/labs/desk/model'
 
 const page = (p: string) => readFileSync(`content/low-level-design/${p}/README.md`, 'utf8')
 
@@ -86,5 +87,33 @@ describe('who has to go?', () => {
       const at = (l: number) => o.indexOf(l), closed = Math.max(at(1), at(2)) < Math.min(at(3), at(4)), last = at(6) > Math.max(at(4), at(5))
       expect(dancers.whole(o.reduce((h, l) => dancers.hand(h, l), dancers.HANDS))).toBe(closed && last)
     }
+  })
+})
+
+describe('buttons that do nothing', () => {
+  const text = page('uml-diagrams/state-machine-diagrams'), card = Object.keys(desk.CARD) as desk.Case[]
+  const right = (w: Iterable<desk.Case>) => { const f = desk.search(new Set(w)); return !f.bad && !f.stuck && !f.noWayOut && !f.idle.length }
+  it('has the card of the page, and the train does what the arrows say', () => {
+    expect(text).toContain('Lock leads from boarding to bars locked, open leads back. Start leads to on the track, brake to back, open to leaving, next to boarding.')
+    expect([desk.CASES.length, card.length]).toEqual([25, 6]); expect(text).toContain('the card has only 6 arrows')
+    for (const c of card) { const [circle, b] = c.split(': ') as [desk.Circle, desk.Button]; expect(desk.circleOf(desk.press(desk.TRAIN[circle], b))).toBe(desk.CARD[c]) }
+  })
+  it('accepts only the card: every other desk with one button more or less has a reason', () => {
+    expect(right(card)).toBe(true)
+    for (const c of desk.CASES) expect(right(card.includes(c) ? card.filter((x) => x !== c) : [...card, c])).toBe(false)
+    const bad = desk.CASES.filter((c) => !card.includes(c) && desk.search(new Set([...card, c])).bad)
+    expect(bad).toEqual(['boarding: start', 'on the track: open', 'back: start', 'leaving: start'])
+  })
+  it('finds the shortest way into trouble', () => {
+    expect(desk.search(new Set(desk.CASES)).bad).toEqual({ way: ['start'], what: 'loose' })
+    expect(desk.search(new Set([...card, 'back: start'])).bad).toEqual({ way: ['lock', 'start', 'brake', 'start'], what: 'twice' })
+    expect(desk.search(new Set([...card, 'on the track: open'])).bad).toEqual({ way: ['lock', 'start', 'open'], what: 'loose' })
+    expect(desk.search(new Set()).stuck).toBe('boarding')
+  })
+  it('needs all four lamps for one button', () => {
+    const asks = ['on', 'off', null] as const, good: string[] = []
+    for (const a of asks) for (const b of asks) for (const c of asks) for (const d of asks) if (desk.ALL_PICTURES.every((p) => desk.allows([a, b, c, d], p) === (desk.circleShown(p) === 'bars locked'))) good.push([a, b, c, d].join())
+    expect(good).toEqual(['on,off,off,off'])
+    expect(desk.ALL_PICTURES.filter((p) => !desk.circleShown(p))).toHaveLength(11); expect(text).toContain('Only 5 of them belong to a circle on the card. The other 11 make no sense')
   })
 })
