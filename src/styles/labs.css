@@ -170,3 +170,33 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .office-rules{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:0 0 14px}
 .came{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.came li{display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}.came .later{border-style:dashed}.came b,.came small{display:block}.came small{color:var(--text2);line-height:16px}
 @container (max-width:640px){.offices{grid-template-columns:1fr 1fr;gap:8px}.cable{grid-column:1/-1;order:-1}.cable svg{height:26px}.office{padding:10px}.seats li{gap:6px;padding:6px 7px;font-size:13px;line-height:17px;min-height:48px}.office-rules{gap:8px}.office-rules .segments button{padding:5px 9px}.came{grid-template-columns:1fr;gap:4px}.came li{flex-direction:row;align-items:center;padding:5px 10px}.ferry .verdict-box{min-height:104px}}
+
+/* The parts of a task, in labs with more than two */
+.goals{display:grid;gap:3px;margin:10px 0 14px;padding:10px 14px;border-radius:10px;background:var(--shade)}.goals li{display:flex;gap:9px}.goals .icon{flex:none;margin-top:3px;color:var(--text2)}.goals .done .icon{color:var(--text-status-success)}
+
+/* Choose a leader */
+.machines{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.machine{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 12px;border:2px solid var(--line);border-radius:12px}.machine h4{display:flex;justify-content:space-between;align-items:baseline;margin:0}.machine-term{font-size:13px;font-weight:400;color:var(--text2)}
+.machine.leads{border-color:var(--charts-palette-categorical-3)}.machine.away{border-style:dashed;border-color:var(--border-status-error)}.machine.dead{border-style:dotted}.machine.talks{box-shadow:0 0 0 3px var(--accent)}
+.machine-role{display:flex;flex-wrap:wrap;gap:2px 8px;min-height:40px;font-size:13px;line-height:20px;align-content:start}.crown{align-self:start;padding:0 10px;border-radius:10px;background:var(--background-status-success);border:1px solid var(--border-status-success);color:var(--text-status-success)}.machine-cut{font-weight:700;color:var(--text-status-error)}
+.lines{display:grid;gap:4px;align-content:start;min-height:120px}.lines li{display:flex;gap:7px;padding:2px 8px;border:1.5px dashed var(--border-status-warning);border-radius:6px;font-size:13px;line-height:20px;white-space:nowrap}.lines .sure{border:1.5px solid var(--border-status-success);background:var(--background-status-success)}.lines small{margin-left:auto;color:var(--text2)}
+.machine-do{display:grid;gap:4px;margin-top:auto}.machine-do .button{padding:4px 6px;font-size:13px}
+.post-bar{display:grid;gap:10px;margin:14px 0;padding:12px 14px;border:1px solid var(--accent);border-radius:12px;background:var(--card)}.post-next{min-height:42px}.post-last{display:none}
+.vote-foot{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}.vote-log{min-height:110px}.vote-orders{display:grid;gap:4px}
+@container (max-width:900px){.machines{gap:6px}.machine{padding:8px}.lines li{gap:5px;padding:2px 6px;font-size:12.5px}}
+@container (max-width:740px){.machines{grid-template-columns:1fr;gap:8px}.machine{padding:8px 10px;gap:5px}.machine-role{min-height:20px}.lines{display:flex;flex-wrap:wrap;min-height:27px}.lines small{margin-left:0}.lines li:first-child span{display:none}.machine-do{grid-template-columns:1.2fr 1fr 1fr}
+.post-bar{position:sticky;bottom:6px;z-index:3;gap:6px;padding:9px 10px;box-shadow:0 2px 12px rgb(0 0 0/.25)}.post-last{display:block;font-size:13px;line-height:18px;font-weight:700}.post-next{font-size:13px;line-height:18px;min-height:36px}.post-bar .hero-row{flex-wrap:wrap;gap:6px}.post-bar .button{padding:4px 11px}.vote button{scroll-margin-bottom:170px}.vote-foot{grid-template-columns:1fr;gap:12px}}
+
+/* The late writer, and the sliders of the quorum lab */
+.late-set{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px;align-items:start;margin:0 0 16px}
+.lanes{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;align-items:center;font-size:13px}.lanes>p{font-weight:700}
+.lane{position:relative;height:30px;border-radius:6px;background:var(--shade)}.lane i{position:absolute;top:0;bottom:0;overflow:hidden;min-width:4px;border-radius:5px;padding-left:7px;font-style:normal;font-weight:700;line-height:28px;white-space:nowrap;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card))}.lane i:empty{padding:0}
+.l-a{--c:var(--charts-palette-categorical-1)}.l-b{--c:var(--charts-palette-categorical-3)}.l-old{--c:var(--border-input-default)}.l-good{--c:var(--border-status-success)}.l-bad{--c:var(--border-status-error)}.lane .l-sleep{--c:var(--text2);border-style:dashed;background:none;font-weight:400;color:var(--text2)}
+.lane u{position:absolute;top:-4px;bottom:-4px;border-left:3px solid var(--text-heading-default);text-decoration:none;z-index:1}.lane u span{position:absolute;left:4px;top:8px;padding:0 5px;border-radius:4px;background:var(--card);line-height:22px;font-weight:700}.lane u.bad{border-color:var(--text-status-error);color:var(--text-status-error)}
+.lane-times{position:relative;height:18px;color:var(--text2)}.lane-times span{position:absolute;transform:translateX(-50%);white-space:nowrap}.lane-times span:first-child{transform:none}
+@container (max-width:640px){.late-set{grid-template-columns:1fr}.lanes{grid-template-columns:1fr;gap:2px}.lanes>p{margin-top:4px}.lanes>p:empty{display:none}.late .verdict-box,.many .verdict-box{min-height:124px}}
+
+/* How many have to answer? */
+.lab-facts+.after{margin-top:14px}
+.many .nodes{grid-template-columns:repeat(6,1fr)}.node-box span{font-weight:700}.node-box.note-new{background:var(--background-status-success);border-color:var(--border-status-success)}.node-box.note-old{border-color:var(--border-status-warning);background:var(--background-status-warning)}.node-box.dead span{color:var(--text2)}@container (max-width:560px){.many .nodes{grid-template-columns:repeat(3,1fr)}}
+.asks{margin:16px 0}.asks ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.asks li{display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid var(--border-status-success);border-radius:8px}.asks li span{margin-left:auto}.asks .icon{color:var(--text-status-success)}.asks .bad{border-color:var(--border-status-error);background:var(--background-status-error)}.asks .bad .icon,.asks .bad span{color:var(--text-status-error);font-weight:700}

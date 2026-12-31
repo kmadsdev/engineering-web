@@ -34,6 +34,10 @@ const PG = 'subjects/apis-backend/contract-design/pagination'
 const WF = 'subjects/apis-backend/binary-contracts/field-numbers-the-wire-format'
 const CK = 'subjects/apis-backend/http-messages/cookies'
 const CP = 'subjects/distributed-systems/fundamental-limits/cap-theorem'
+const RA = 'subjects/distributed-systems/consensus/raft'
+const LK = 'subjects/distributed-systems/coordination-services/distributed-locks-fencing-tokens'
+const LS = 'subjects/distributed-systems/coordination-services/leases'
+const QU = 'subjects/distributed-systems/replication-mechanics/quorums'
 
 export const LABS: Lab[] = [
   {
@@ -126,6 +130,27 @@ export const LABS: Lab[] = [
     about: 'Two offices sell the seats of one ferry, and a storm tears the line between them.',
     topics: [{ path: CP, id: 'id-02', title: 'Forty-Two Tickets' }, { path: CP, id: 'cu-13', title: '43 Seconds, Copy by Copy' }, { path: CP, id: 'pr-11', title: 'Gilbert-Lynch Proof' }],
     height: [600, 1000], load: () => import('./cut/Lab'),
+  },
+  {
+    id: 'leader', area: 'distributed-systems', title: 'Choose a leader',
+    task: 'Get two machines that both believe they lead. Then lose an order, and try to lose a confirmed one.',
+    about: 'Five machines, one list of orders, and every message in your hands.',
+    topics: [{ path: RA, id: 'fl-08', title: 'Leader Election' }, { path: RA, id: 'sl-12', title: 'Leader Cut Off Mid-Entry' }, { path: RA, id: 'me-14', title: 'RequestVote & Up-to-Date Check' }, { path: RA, id: 'sp-22', title: 'Leader Completeness' }],
+    height: [950, 1560], load: () => import('./leader/Lab'),
+  },
+  {
+    id: 'late', area: 'distributed-systems', title: 'The late writer',
+    task: 'Let a sleeping program destroy a file. Try to prevent it with a longer lock, then with a number.',
+    about: 'A lock that runs out, and a program that stands still and doesn’t know it.',
+    topics: [{ path: LK, id: 'lw-12', title: 'Late Write in Slow Motion' }, { path: LK, id: 'fe-08', title: 'Fencing Tokens' }, { path: LK, id: 'lw-14', title: 'Pause Length vs Lease' }, { path: LS, id: 'lt-15', title: 'Holder Pauses' }],
+    height: [690, 1220], load: () => import('./late/Lab'),
+  },
+  {
+    id: 'quorum', area: 'distributed-systems', title: 'How many have to answer?',
+    task: 'Read an old note although it was changed. Make that impossible, then see what it costs.',
+    about: 'Copies on three to six machines, and every group of them that a reader can ask.',
+    topics: [{ path: QU, id: 'ov-06', title: 'R + W > N' }, { path: QU, id: 'sz-09', title: 'Choosing R and W' }, { path: QU, id: 'sz-10', title: 'Availability & Odd Groups' }],
+    height: [650, 1040], load: () => import('./quorum/Lab'),
   },
   {
     id: 'policy', area: 'cloud', title: 'Test a policy',

@@ -16,6 +16,9 @@ import { border, catchUp, run as mail } from '../src/labs/slow-mail/model'
 import { CLIENTS, dropped, FIRST as RULES, walk } from '../src/labs/packet/model'
 import { CALLERS, decide, FIRST as POLICY } from '../src/labs/policy/model'
 import { enough, loads, nodeOf, slotOf } from '../src/labs/node/model'
+import { BEFORE, flip, next, PEOPLE, prevented, SEATS, start as ferry, total, twice as promised } from '../src/labs/cut/model'
+import { play as sleep } from '../src/labs/late/model'
+import { ask as askR, MINUTES, stops } from '../src/labs/quorum/model'
 import { evaluate, PRESETS, refusedInFailover, spareCost, survivesAny, type Plan } from '../src/labs/zones/model'
 
 const page = (p: string) => readFileSync(`content/${p}/README.md`, 'utf8')
@@ -373,5 +376,79 @@ describe('who gets the cookie', () => {
     const ok = (s: SameSite) => BROWSERS.every((b) => !wrongIn({ ...good, sameSite: s }, b).length)
     expect((['missing', 'Strict', 'Lax', 'None'] as const).filter(ok)).toEqual(['Lax'])
     expect(header({ ...good, sameSite: 'Lax' })).toBe('Set-Cookie: session=8131; Path=/; Secure; HttpOnly; SameSite=Lax')
+  })
+})
+
+describe('cut the line', () => {
+  const text = page('distributed-systems/fundamental-limits/cap-theorem')
+  const all = (f: ReturnType<typeof ferry>) => { for (const _ of PEOPLE) f = next(f); return f }
+  it('sells 42 tickets if both go on, and 40 if one of them refuses', () => {
+    const both = all(flip(ferry()))
+    expect(total(both)).toBe(42)
+    expect(text).toContain('37 + 3 + 2 = 42 tickets for 40 seats')
+    expect([BEFORE + both.lists.harbor.length, BEFORE + both.lists.island.length]).toEqual([40, 39])
+    expect(promised(both)).toEqual([38, 39])
+    const one = all(flip(ferry({ harbor: true, island: false })))
+    expect([total(one), promised(one), prevented(one)]).toEqual([40, [], true])
+    expect(total(all(flip(ferry({ harbor: false, island: false }))))).toBe(BEFORE)
+  })
+  it('gives each person the answer of timeline.py', () => {
+    const rows = (part: string) => PEOPLE.map((p) => new RegExp(`${p.hour} s  ${p.who.replace(/^the /, 'an? ').replace('.', '\\.')} at \\S+\\s+(error|seat \\d+)`).exec(part)![1])
+    const [, one, any] = text.split(/one truth: only a majority answers|always answer, every ticket is a row/)
+    const says = (f: ReturnType<typeof ferry>) => all(flip(f)).came.map((c) => ('seat' in c ? `seat ${c.seat}` : 'error'))
+    expect(says(ferry({ harbor: true, island: false }))).toEqual(rows(one))
+    expect(says(ferry())).toEqual(rows(any))
+  })
+  it('needs no refusal while the line works, and says that the ferry is full', () => {
+    const f = all(ferry())
+    expect([total(f), promised(f), prevented(f)]).toEqual([SEATS, [], false])
+    expect(f.came.slice(3)).toEqual([{ cut: false, no: 'full' }, { cut: false, no: 'full' }])
+  })
+})
+
+describe('the late writer', () => {
+  const text = page('distributed-systems/coordination-services/distributed-locks-fencing-tokens')
+  it('has the moments of LW-12', () => {
+    const plain = sleep({ lock: 10, pause: 10, compares: false }), safe = sleep({ lock: 10, pause: 10, compares: true })
+    const at = (what: string) => plain.moments.find((m) => m.what === what)!.t
+    expect([at('A reads'), at('A stands still'), at('order 119'), at('B gets the lock'), at('B reads'), at('B writes'), at('A writes')]).toEqual([0.5, 1, 5, 10, 10.2, 10.5, 11])
+    for (const t of ['0.5', '1.0', '5.0', '10.0', '10.2', '10.5', '11.0']) expect(text).toContain(`| ${t} s |`)
+    expect([plain.file, safe.file, safe.refused]).toEqual([118, 119, true])
+    expect(text).toContain('A goes on with its next line and writes 118 invoices with number 33 | **118** | 119 |')
+  })
+  it('never loses the invoice with numbers, and always can without them', () => {
+    for (let lock = 5; lock <= 60; lock++) {
+      for (let pause = 0; pause <= 90; pause++) {
+        expect(sleep({ lock, pause, compares: true }).file).toBe(119)
+        const s = sleep({ lock, pause, compares: false })
+        expect(s.file === 118).toBe(1 + pause > s.b + 0.5)
+      }
+      expect(sleep({ lock, pause: 90, compares: false }).file).toBe(118)
+    }
+  })
+})
+
+describe('how many have to answer', () => {
+  const text = page('distributed-systems/replication-mechanics/quorums')
+  it('counts the reads that miss as the table of SZ-09', () => {
+    const rows = [...text.matchAll(/^ (\d)  (\d)  (\d)  (yes|no)\s+(yes|no)\s+(\d+) of (\d+)\s+(\S+)\s+(\S+)/gm)]
+    expect(rows.length).toBe(9)
+    for (const [, n, w, r, meet, , miss, of, write, read] of rows) {
+      const a = askR({ n: +n, w: +w, r: +r, off: [] })
+      expect([a.misses, a.sets.length]).toEqual([+miss, +of])
+      expect(+w + +r > +n).toBe(meet === 'yes')
+      expect(stops(+n, +w).toExponential(1)).toBe(Number(write).toExponential(1))
+      expect(stops(+n, +r).toExponential(1)).toBe(Number(read).toExponential(1))
+    }
+  })
+  it('stops for the minutes of SZ-10', () => {
+    for (const [, k, n, minutes] of text.matchAll(/^(\d) of (\d) +\d +\S+ +([\d.]+)$/gm)) expect((stops(+n, +k) * MINUTES).toFixed(2)).toBe(minutes)
+  })
+  it('misses nothing whenever W + R > N, whatever is down', () => {
+    for (let n = 3; n <= 6; n++) for (let w = 1; w <= n; w++) for (let r = 1; r <= n; r++) for (let mask = 0; mask < 2 ** n; mask++) {
+      const a = askR({ n, w, r, off: Array.from({ length: n }, (_, i) => i).filter((i) => mask >> i & 1) })
+      if (w + r > n) expect(a.misses).toBe(0)
+      else if (!mask) expect(a.misses).toBeGreaterThan(0)
+    }
   })
 })

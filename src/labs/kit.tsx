@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Icon } from '../ui'
 
 export const fmt = (x: number, digits = 0) => x.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 export const useCalm = () => { const [calm, set] = useState(false); useEffect(() => set(matchMedia('(prefers-reduced-motion: reduce)').matches), []); return calm }
@@ -38,3 +39,6 @@ export function useSettled(yes: boolean, then: () => void, ms = 700) {
   call.current = then
   useEffect(() => { if (!yes) return; const t = setTimeout(() => call.current(), ms); return () => clearTimeout(t) }, [yes, ms])
 }
+/** The parts of a task, with a tick at each one that's done. */
+export const Goals = ({ parts }: { parts: readonly (readonly [boolean, ReactNode])[] }) =>
+  <ol className="goals" aria-label="What to do">{parts.map(([done, text], i) => <li key={i} className={done ? 'done' : undefined}><Icon name={done ? 'ticked' : 'box'} /><span>{text}{done && <span className="vh"> Done.</span>}</span></li>)}</ol>
