@@ -1,10 +1,10 @@
 # Add an area
 
-For the next area of the archive. Backend & APIs and Distributed Systems were added this way.
+For the next area of the archive. Backend & APIs, Distributed Systems and Networking were added this way.
 
 ## By hand
 
-1. **Texts**: one entry in `src/areas.ts`, at its place in the order: System Design, Backend & APIs, Distributed Systems, Cloud, Networking, Data Structures & Algorithms, Low-Level Design, Data Storage, Reliability & Performance, AI Engineering. `slug` is the folder in the archive, `code` its code. `big` says what the reader will be able to do. `line` and `description` say what it's about. Move `fresh: true` to the new entry, so that the start page writes "New" next to it.
+1. **Texts**: one entry in `src/areas.ts`, at its place in the order: System Design, Backend & APIs, Distributed Systems, Cloud, Networking, Data Structures & Algorithms, Low-Level Design, Data Storage, Reliability & Performance, AI Engineering. `slug` is the folder in the archive, `code` its code. `big` says what the reader will be able to do. `line` and `description` say what it's about. Move `fresh: true` to the new entry, so that the start page and the menus write "New" next to it.
 2. **The lab at the top** (`hero`): the one that somebody without knowledge understands in five seconds. The overview needs it, so build this lab first.
 3. **More labs**: `src/labs/<id>/model.ts` calculates, `Lab.tsx` draws, one entry in `src/labs/registry.ts`. The first topic of the entry is where the lab stands on its page. Names, people and numbers come from the pages.
 4. **Tests of a lab**: its numbers against the page in `tests/labs.test.ts`, its way to the solution under `labs` in `scripts/browser.ts`.
@@ -23,6 +23,7 @@ pnpm check                               # needs CHROME_BIN
 - Something that the parser can't read: repair `scripts/lib/parse.ts` and add a test. Never change `content/`.
 - A lab with more than two steps shows them with `Goals` from `src/labs/kit.tsx`.
 - A lab with rules of its own (an election, a protocol) also gets random runs, as in `tests/leader.test.ts`.
+- A lab that runs a program of the page is written again line by line, and a test compares it with the output that the page prints.
 - Class names in `labs.css` must not repeat those of `frame.css` and `page.css`.
 
 ## Comes by itself
@@ -34,4 +35,4 @@ pnpm check                               # needs CHROME_BIN
 
 ## Look at it
 
-Each finished page at 1,440 and 390 px, light and dark, every level. Compare the number of questions, drawings and slow motions with the page in the archive.
+Each finished page at 1,440 and 390 px, light and dark, every level. Compare the number of questions, drawings and slow motions with the page in the archive. A page with fewer of them than the archive has a form that the parser takes for something else: a slow motion shown as a picture, or a table of mistakes with another heading.
