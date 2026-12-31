@@ -53,6 +53,14 @@ export function makeMarkdown(env: Env) {
     const end = stack.pop()!
     return end === '</span>' ? `<span class="vh"> (${OFFSITE})</span></span>` : end
   }
+  // A cell with a whole sentence gets room on a phone. Otherwise the other columns leave it one word per line
+  inlineLink.td_open = (tokens, i, o, _, self) => {
+    const words = (tokens[i + 1].children ?? []).reduce((n, t) => n + (t.type === 'text' || t.type === 'code_inline' ? t.content.length : 1), 0)
+    if (words > 70) tokens[i].attrJoin('class', 'long')
+    return self.renderToken(tokens, i, o)
+  }
+  // An address never breaks in the middle. The longest one, IPv6 written in full, fits on a phone
+  inlineLink.code_inline = (tokens, i) => `<code${/^(?=.*[.:].*[.:])[0-9a-f.:/]{7,43}$/i.test(tokens[i].content) ? ' class="whole"' : ''}>${esc(tokens[i].content)}</code>`
   inlineLink.fence = (tokens, i) => {
     const lang = tokens[i].info.trim().split(/\s+/)[0]
     return lang === 'mermaid' ? env.diagram(tokens[i].content, '') : env.code(tokens[i].content, lang)
@@ -198,7 +206,7 @@ export function parsePage(source: string, env: Env): ParsedPage {
   })
 
   const everything = rawLevels.flatMap((l) => l.sections)
-  const named = everything.filter((s) => /People Get Wrong|Mistakes/i.test(s.head)).flatMap((s) => wrongIdeas(s.lines, true))
+  const named = everything.filter((s) => /People Get Wrong|Mistakes|Misconceptions/i.test(s.head)).flatMap((s) => wrongIdeas(s.lines, true))
   const quiz = (named.length ? named : everything.flatMap((s) => wrongIdeas(s.lines, false))).map(([says, truth]) => ({ says: md.renderInline(says), truth: md.renderInline(truth) }))
   const levels: Level[] = rawLevels.map((l, li) => {
     const info = topics.levels.find((t) => t.title === l.title)
@@ -255,6 +263,13 @@ export function motionSteps(svg: string, starts: number[]): MotionStep[] {
     steps[n - 1] = { at: starts[n - 1], time: plain(m[3]), text: plain(m[4].replace(/<\/text>/g, ' ')) }
   }
   return steps.filter(Boolean)
+}
+
+/** A second kind of slow motion has one group for each step, and a keyframe rule that shows it. The first two texts of a group are its time and its caption. */
+export function groupSteps(svg: string): MotionStep[] {
+  const seconds = Number(/\.k0\{animation:k0 ([\d.]+)s/.exec(svg)?.[1])
+  return [...svg.matchAll(/<g class="s k(\d+)[^"]*"><text[^>]*>([^<]*)<\/text><text[^>]*>([^<]*)<\/text>/g)].map(([, n, time, text]) =>
+    ({ at: (Number(new RegExp(`@keyframes k${n}\\{.*?([\\d.]+)%\\{opacity:1\\}`).exec(svg)?.[1]) / 100) * seconds, time: plain(time), text: plain(text) }))
 }
 
 /** Order of reading and the arrows of "Start here" in the index of an area. */

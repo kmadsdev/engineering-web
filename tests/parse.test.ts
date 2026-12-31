@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { darkColor, darkSvg } from '../scripts/lib/figures'
-import { firstSentences, mermaidBlocks, motionSteps, parsePage, parseStart, plain, type Env } from '../scripts/lib/parse'
+import { firstSentences, mermaidBlocks, groupSteps, makeMarkdown, motionSteps, parsePage, parseStart, plain, type Env } from '../scripts/lib/parse'
 import { options } from '../src/quiz'
 import { find, type Entry } from '../src/search'
 
@@ -135,5 +135,17 @@ describe('small helpers', () => {
     expect(find(list, 'stale-set race')[0].title).toBe('Stale-Set Race')
     expect(find(list, 'set')[0].title).toBe('Stale-Set Race')
     for (const q of ['c++', '(', '[a', 'a.b*', '\\', '-', '$^']) expect(() => find(list, q)).not.toThrow()
+  })
+  it('reads a slow motion that has one group for each step', () => {
+    const svg = readFileSync('content/networking/routing/bgp-autonomous-systems/figures/slowmo.svg', 'utf8'), steps = groupSteps(svg)
+    expect(steps).toHaveLength(11)
+    expect(steps[0]).toEqual({ at: 0, time: '0 s', text: 'Arden announces Salt Bay to Brook and Fenn.' })
+    expect(steps[4].time).toBe('1 hour later: 0 s')
+    for (const [i, x] of steps.entries()) expect(x.at).toBeCloseTo((i * 37.4) / 11, 1)
+  })
+  it('keeps an address in one piece, and nothing else', () => {
+    const md = makeMarkdown(env), whole = (s: string) => md.renderInline(`\`${s}\``).includes('class="whole"')
+    for (const a of ['10.20.7.192/26', '2001:0db8:0000:0000:00a0:0000:0000:0001', '02:00:5e:10:00:01', '192.0.2.1:443', 'fe80::1']) expect(whole(a), a).toBe(true)
+    for (const a of ['ip route add', 'net.ipv4.tcp_wmem', '0.5', 'a', 'www.photos.example']) expect(whole(a), a).toBe(false)
   })
 })

@@ -238,6 +238,15 @@ const tests: Record<string, () => Promise<void>> = {
     for (const b of await m.locator('#sm-12 .motion-steps button').all()) { await b.click(); await m.waitForTimeout(60); seen.add(Math.round(await left())) }
     ok(seen.size > 1, 'a slow motion on a phone doesn’t follow its steps')
     await m.close()
+    // The second kind of slow motion: one group for each step, and dots with a clock of their own
+    const g = await open('/subjects/networking/routing/bgp-autonomous-systems', { calm: true }), film = g.locator('.motion')
+    await g.locator(`#tab-${await film.evaluate((e) => e.closest('[role=tabpanel]')!.id)}`).click()
+    await film.scrollIntoViewIfNeeded()
+    await film.getByRole('button', { name: 'Step 8' }).click()
+    const shown = await film.locator('.motion-stage').evaluate((e) => [[...e.shadowRoot!.querySelectorAll('.s')].flatMap((x, i) => (Number(getComputedStyle(x).opacity) > 0.5 ? [i + 1] : [])).join(), e.shadowRoot!.querySelector('svg')!.getCurrentTime()] as const)
+    ok(shown[0] === '8' && shown[1] > 23.8 && shown[1] < 27.2, `the slow motion with groups shows step ${shown[0]} at ${shown[1]} s`)
+    ok(/Dunmore gives up/.test(await film.locator('.motion-text').innerText()), 'the slow motion with groups has no captions')
+    await g.close()
   },
   async tables() {
     // A wide table says that it goes on, a narrow one says nothing, and the line doesn't move the topic of a link

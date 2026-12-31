@@ -6,7 +6,7 @@ import { AREAS } from '../../src/areas.ts'
 import { darkSvg, readableWidth, svgSize } from './figures.ts'
 import { makeHighlighter } from './highlight.ts'
 import { SWIPE } from '../../src/types.ts'
-import { esc, mermaidHash, motionSteps, parseIndex, parsePage, parseStart, type Env } from './parse.ts'
+import { esc, groupSteps, mermaidHash, motionSteps, parseIndex, parsePage, parseStart, type Env } from './parse.ts'
 
 const C = 'content'
 export const BASE = (process.env.SITE_BASE ?? '').replace(/\/+$/, '')
@@ -94,9 +94,10 @@ export async function loadContent() {
         const name = basename(f, '.svg')
         files.push({ path: `subjects/${dir}/figures/${name}.svg`, data: svg }, { path: `subjects/${dir}/figures/${name}.dark.svg`, data: darkSvg(svg) })
         const starts = /data-starts="([^"]+)"/.exec(svg)?.[1].split(',').map(Number)
-        if (starts) {
-          const steps = motionSteps(svg, starts)
-          if (steps.length !== starts.length) problems.push(`${dir}: ${name}.svg has ${starts.length} steps, but texts for ${steps.length}`)
+        const grouped = /data-kind="slowmo" data-steps="(\d+)"/.exec(svg)
+        if (starts || grouped) {
+          const steps = starts ? motionSteps(svg, starts) : groupSteps(svg), many = starts ? starts.length : Number(grouped![1])
+          if (steps.length !== many || steps.some((s) => !Number.isFinite(s.at))) problems.push(`${dir}: ${name}.svg has ${many} steps, but texts for ${steps.length}`)
           return { t: 'motion', src: `${url}/figures/${name}`, w, h, need: readableWidth(svg), seconds: Number(/data-seconds="([^"]+)"/.exec(svg)?.[1]), steps, title: alt, caption }
         }
         return figure(drawing(`${url}/figures/${name}`, w, h, alt), caption, `${url}/figures/${name}`, 'drawing', need(svg))

@@ -27,6 +27,8 @@ export function MotionPlayer({ motion }: { motion: Motion }) {
   const seek = useCallback((t: number) => {
     time.current = t
     for (const a of anims.current) a.currentTime = t * 1000
+    // Dots that move with SVG's own animation have a clock of their own
+    stage.current?.shadowRoot?.querySelector('svg')?.setCurrentTime(t)
     setStep(stepAt(t))
   }, [stepAt])
 
@@ -45,13 +47,14 @@ export function MotionPlayer({ motion }: { motion: Motion }) {
       if (!alive || !svg) return
       const root = stage.current!.shadowRoot ?? stage.current!.attachShadow({ mode: 'open' })
       // For readers who want no motion the drawing turns its animations off and shows only its end. The player needs them: it stands still at the end of a step
-      const steady = svg.replace(/@media \(prefers-reduced-motion:reduce\)\{[^}]*\}\}/, '')
+      const steady = svg.replace(/@media \(prefers-reduced-motion: ?reduce\)\{(?:[^{}]*\{[^}]*\})*\}/, '')
       // The names of the steps repeat in every file, so each drawing lives in its own root
       root.innerHTML = '<style>svg{display:block;width:100%;height:auto}svg>rect:first-of-type{stroke:none;fill:none}</style>' + steady
       anims.current = root.getAnimations ? root.getAnimations() : []
       if (!anims.current.length) anims.current = stage.current!.getAnimations({ subtree: true })
       for (const a of anims.current) a.pause()
-        places.current = wherePerStep(root, steps, (t) => { for (const a of anims.current) a.currentTime = t * 1000 })
+      root.querySelector('svg')!.pauseAnimations()
+        places.current = wherePerStep(root, steps, (t) => { for (const a of anims.current) a.currentTime = t * 1000; root.querySelector('svg')!.setCurrentTime(t) })
       seek(time.current || Math.min(0.9, endOf(0) - 0.1))
       setReady(true)
     }
@@ -127,7 +130,8 @@ function wherePerStep(root: ShadowRoot, steps: Motion['steps'], seek: (t: number
   let before = new Set<SVGGElement>()
   return steps.map((s) => {
     seek(s.at + 1)
-    const now = new Set(parts.filter((g) => Number(getComputedStyle(g).opacity) > 0.5))
+    // In the second kind of drawing a step is one group, and what moves in it says where it happens
+    const now = new Set(!parts.length ? [...root.querySelectorAll<SVGGElement>('.s')].filter((g) => Number(getComputedStyle(g).opacity) > 0.5).flatMap((g) => [...g.querySelectorAll<SVGGElement>('.m')]) : parts.filter((g) => Number(getComputedStyle(g).opacity) > 0.5))
     const fresh = [...now].filter((g) => !before.has(g)).map((g) => g.getBoundingClientRect()).filter((r) => r.width)
     before = now
     if (!fresh.length || !all.width) return null
