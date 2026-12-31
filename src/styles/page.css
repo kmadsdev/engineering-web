@@ -14,7 +14,12 @@
 .kv>div{flex:1 1 110px;padding:0 20px;border-left:1px solid var(--line)}.kv>div:first-child{border:0;padding-left:0}.kv .wide{flex:2 1 260px}
 .kv dt{font-weight:700}.big{font-size:32px;line-height:42px;font-weight:700;color:var(--text-heading-default)}.big a{text-decoration-thickness:2px}
 .cards{display:grid;gap:16px;margin-bottom:24px;align-items:start}
-.cards.areas{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.cards.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+/* Any number of areas, and none stands alone in its row. Three in a row. If one is left over, the last four stand two by two, and if two are left over, they share the last row. With two in a row, a last odd one takes the whole row */
+.home{container-type:inline-size}.cards.areas{grid-template-columns:1fr}.areas .plain-list{columns:230px;column-gap:24px}.areas .plain-list li{break-inside:avoid}.areas .plain-list .note{white-space:nowrap}
+@container (min-width:696px) and (max-width:1051.9px){.cards.areas{grid-template-columns:1fr 1fr}.areas>:nth-child(odd):last-child{grid-column:1/-1}}
+@container (min-width:1052px){.cards.areas{grid-template-columns:repeat(6,1fr)}.areas>*{grid-column:span 2}
+.areas>:nth-child(3n+1):nth-last-child(4),.areas>:nth-child(3n+2):nth-last-child(3),.areas>:nth-child(3n):nth-last-child(2),.areas>:nth-child(3n+1):last-child,.areas>:nth-child(3n+1):nth-last-child(2),.areas>:nth-child(3n+2):last-child{grid-column:span 3}}
+.cards.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .cards .container{margin:0}
 /* The three parts of every card share their rows, so the numbers stand on one line whatever the length of a description */
 .cards.areas{align-items:stretch}.areas .container{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.areas .kv{display:grid;grid-template-columns:1.25fr 1.25fr .7fr}.areas .kv>div{padding:0 0 0 12px;min-width:0}.areas .kv>div:first-child{padding-left:0}
