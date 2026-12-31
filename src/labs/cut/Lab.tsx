@@ -22,7 +22,8 @@ export default function CutTheLine({ onSolved }: LabProps) {
       ? `No seat is promised twice, because only one side went on. The price: the other side sent people home without knowing whether it had to. Nobody can build a way around that. You only choose before the storm which side goes on.`
       : 'No seat is promised twice, because nobody sold anything. All five went home, and three seats stay empty. Try it once more and let one side go on: that’s also safe, and fewer people go home.')
   }
-  const again = () => set(start(f.sells))
+  // The storm goes on: a new round keeps the line as it is, so the rules that were just chosen get their test
+  const again = () => set({ ...start(f.sells), cut: f.cut })
   const Office = ({ side }: { side: Side }) => (
     <section className={`office${f.cut && !f.sells[side] ? ' shut' : ''}`}>
       <LabHeading>{OFFICE[side][0]} <small>{OFFICE[side][1]}</small></LabHeading>

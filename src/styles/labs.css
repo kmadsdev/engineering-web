@@ -185,7 +185,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .vote-foot{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}.vote-log{min-height:110px}.vote-orders{display:grid;gap:4px}
 @container (max-width:900px){.machines{gap:6px}.machine{padding:8px}.lines li{gap:5px;padding:2px 6px;font-size:12.5px}}
 @container (max-width:740px){.machines{grid-template-columns:1fr;gap:8px}.machine{padding:8px 10px;gap:5px}.machine-role{min-height:20px}.lines{display:flex;flex-wrap:wrap;min-height:27px}.lines small{margin-left:0}.lines li:first-child span{display:none}.machine-do{grid-template-columns:1.2fr 1fr 1fr}
-.post-bar{position:sticky;bottom:6px;z-index:3;gap:6px;padding:9px 10px;box-shadow:0 2px 12px rgb(0 0 0/.25)}.post-last{display:block;font-size:13px;line-height:18px;font-weight:700}.post-next{font-size:13px;line-height:18px;min-height:36px}.post-bar .hero-row{flex-wrap:wrap;gap:6px}.post-bar .button{padding:4px 11px}.vote button{scroll-margin-bottom:170px}.vote-foot{grid-template-columns:1fr;gap:12px}}
+.post-bar{position:sticky;bottom:6px;z-index:3;gap:6px;padding:9px 10px;box-shadow:0 2px 12px rgb(0 0 0/.25)}.post-last{display:block;font-size:13px;line-height:18px;font-weight:700}.post-next{font-size:13px;line-height:18px;min-height:36px}.post-bar .hero-row{flex-wrap:wrap;gap:4px}.post-bar .button{padding:4px 9px;font-size:13px;white-space:nowrap}.post-bar .button svg{display:none}.post-bar .button.quiet{padding:4px 7px}.vote button{scroll-margin-bottom:150px}.vote-foot{grid-template-columns:1fr;gap:12px}}
 
 /* The late writer, and the sliders of the quorum lab */
 .late-set{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px;align-items:start;margin:0 0 16px}

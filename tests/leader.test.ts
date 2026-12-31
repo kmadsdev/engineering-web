@@ -79,6 +79,48 @@ describe('choose a leader', () => {
     expect(g.servers.every((s) => s.commit === 82)).toBe(true)
     expect(text).toContain('| 9, 82 | 9, 82 | 9, 82 | 9, 82 | 9, 82 |')
   })
+  it('says what a late vote is: not a no', () => {
+    let g = ask(move(start(), 0), 2)
+    for (let k = 0; k < 20 && leaders(g).length < 2; k++) g = deliver(g)
+    // S5's yes is still on its way, and S3 leads already
+    const late = g.way.findIndex((m) => m.kind === 'vote' && m.yes)
+    expect(late).toBeGreaterThanOrEqual(0)
+    g = deliver(g, late)
+    expect(g.says[0]).toBe('S3 leads already and doesn’t need S5’s vote.')
+    expect(run(g).says.some((t) => /gets a no/.test(t))).toBe(false)
+  })
+  it('replaces an old line that lies on three machines, because no leader of a later term counted it', () => {
+    // Only what the lab's buttons can do: the next message, cut off, switch off, ask, call
+    const all = (g: Group) => { for (let k = 0; k < 200 && g.way.length; k++) g = deliver(g); return g }
+    let g = deliver(order(start(), 0)) // Ana's line 81 of term 7 is on S1 and S2
+    g = move(g, 0) // S1 is cut off before it hears an answer
+    g = ask(g, 4) // S5 wins term 8 with S3 and S4. S2 refuses, its log is newer
+    for (let k = 0; k < 20 && leaders(g).length < 2; k++) g = deliver(g)
+    expect(leaders(g)).toEqual([0, 4])
+    g = power(g, 4) // S5 goes off with its own line 81, which nobody else has
+    expect(g.servers[4].log.map((e) => `${e.term} ${e.what}`)).toEqual(['8 '])
+    g = all(call(move(g, 0))) // S1 is back, calls, and hears that its term is over
+    expect(leaders(g)).toEqual([])
+    g = ask(g, 0)
+    const term = g.servers[0].term
+    for (let k = 0; k < 20 && !leaders(g).length; k++) g = deliver(g)
+    expect(leaders(g)).toEqual([0])
+    g = move(g, 1) // S2 is cut off and keeps its line 81
+    for (let k = 0; k < 40 && g.servers[2].log.length < 2; k++) g = deliver(g) // S3 writes line 81 and the new leader's empty line
+    g = power(g, 0) // S1 is off before it hears of it, so it never counted anything
+    const have81 = g.servers.filter((s) => s.log[0]?.what === 'Ana').length
+    expect([have81, g.orders[0].confirmed, g.servers.map((s) => s.commit)]).toEqual([3, false, [80, 80, 80, 80, 80]])
+    g = move(power(g, 4), 1) // S5 is on again, and S2 is back
+    g = all(ask(g, 4))
+    if (!leaders(g).length) g = all(ask(g, 4))
+    expect(leaders(g)).toEqual([4])
+    expect(g.servers[4].term).toBeGreaterThan(term)
+    g = run(power(run(g), 0))
+    expect(g.orders[0]).toMatchObject({ what: 'Ana', confirmed: false, gone: true })
+    expect([g.seen.lost, g.seen.broken]).toEqual([true, false])
+    expect(new Set(g.servers.map((s) => s.log.map((e) => `${e.term} ${e.what}`).join())).size).toBe(1)
+    expect(text).toContain('Commit Rule for Older Terms (Figure 8)')
+  })
   it('can be solved', () => {
     let g = run(ask(move(start(), 0), 2))
     expect([g.seen.two, solved(g)]).toEqual([true, false])

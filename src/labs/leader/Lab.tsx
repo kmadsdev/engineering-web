@@ -64,10 +64,10 @@ export default function Leader({ onSolved }: LabProps) {
         {g.says[0] && <p className="post-last">{g.says[0]}</p>}
         <p className="post-next">{m ? <><b>{name(m.from)} to {name(m.to)}:</b> {words(m)} {g.way.length > 1 && <span className="note">{g.way.length - 1} more on the way</span>}</> : !lead.length ? 'Nobody leads. Let one machine ask for votes.' : restless(g) ? `No message is on the way. ${list(lead.map(name))} can call the others.` : 'All is quiet. Send an order, cut a machine off, or let one ask for votes.'}</p>
         <div className="hero-row flat">
-          <button type="button" className="button primary" disabled={!m && !lead.length} onClick={() => go(step(g))}>{m || !lead.length ? 'Next message' : 'The leader calls'}</button>
-          <button type="button" className="button" disabled={!busy(g) && !runs} onClick={() => { count.current = 0; setRuns(!runs) }}><Icon name={runs ? 'pause' : 'play'} /> {runs ? 'Stop' : 'Let it run'}</button>
-          <button type="button" className="button quiet" disabled={!busy(g)} onClick={toEnd}>To the end</button>
-          <button type="button" className="button quiet" onClick={() => { setRuns(false); set(start(g.check)) }}>Start again</button>
+          {/* A button that switched itself off would drop the keyboard's focus, so these three only say that they're off */}
+          <button type="button" className="button primary" aria-disabled={!m && !lead.length} onClick={() => (m || lead.length) && go(step(g))}>{m || !lead.length ? 'Next message' : lead.length > 1 ? 'The leaders call' : 'The leader calls'}</button>
+          <button type="button" className="button" aria-disabled={!busy(g) && !runs} onClick={() => { if (!busy(g) && !runs) return; count.current = 0; setRuns(!runs) }}><Icon name={runs ? 'pause' : 'play'} /> {runs ? 'Stop' : 'Let it run'}</button>
+          <button type="button" className="button quiet" aria-disabled={!busy(g)} onClick={() => busy(g) && toEnd()}>To the end</button>
         </div>
       </div>
       <div className="vote-foot">
@@ -77,6 +77,7 @@ export default function Leader({ onSolved }: LabProps) {
           {g.orders.length ? <ul className="vote-orders">{g.orders.slice(-5).map((o) => <li key={o.what}><b>{o.what}</b> <Status kind={o.gone ? 'bad' : o.confirmed ? 'ok' : 'warn'}>{o.gone ? (o.confirmed ? 'Confirmed, and lost!' : 'Lost. Nobody was told yes') : o.confirmed ? 'Confirmed' : 'No answer yet'}</Status></li>)}</ul> : <p className="note">Send one to the machine that leads.</p>}</section>
       </div>
       <div className="lab-row"><Pick label="Who gets a vote" value={g.check ? 'rule' : 'any'} options={[['rule', 'Only a list that isn’t older than mine'], ['any', 'Anybody who asks']]} onChange={(v) => { setRuns(false); set(start(v === 'rule')) }} />
+        <button type="button" className="button" onClick={() => { setRuns(false); set(start(g.check)) }}>Start again</button>
         {!g.check && <p className="note lab-says">{g.seen.broken ? <Status kind="bad">A confirmed order is gone, and no machine reports an error. That’s why the rule exists.</Status> : 'The rule is off, and everything starts again. The way of the fourth step now loses a confirmed order. This doesn’t count for the task.'}</p>}</div>
       {cut > 1 && <p className="note">The {cut} machines that are cut off hear each other.</p>}
     </div>

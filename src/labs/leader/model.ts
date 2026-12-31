@@ -72,7 +72,7 @@ function confirm(g: Group, i: number) {
 }
 function arrive(g: Group, m: Message) {
   const s = g.servers[m.to], who = name(m.to), from = name(m.from)
-  const before = s.term
+  const before = s.term, said = g.says[0]
   see(g, m.to, m.term)
   if (m.kind === 'ask') {
     const old = older(m.last, last(s)), free = s.votedFor === null || s.votedFor === m.from
@@ -82,7 +82,8 @@ function arrive(g: Group, m: Message) {
     send(g, { from: m.to, to: m.from, term: s.term, kind: 'vote', yes, older: old })
     if (!yes && free && old && g.orders.some((o) => o.confirmed && !o.gone && termAt(g.servers[m.from], o.index) !== o.term)) g.seen.refused = true
   } else if (m.kind === 'vote') {
-    if (!m.yes || s.role !== 'candidate' || m.term !== s.term) { say(g, `${who} gets a no from ${from}.`); return }
+    if (!m.yes) { say(g, `${who} gets a no from ${from}.`); return }
+    if (s.role !== 'candidate' || m.term !== s.term) { say(g, s.role === 'leader' && m.term === s.term ? `${who} leads already and doesn’t need ${from}’s vote.` : `${from}’s vote comes too late. ${who} doesn’t ask for votes in term ${m.term} any more.`); return }
     s.votes.push(m.from)
     if (s.votes.length < MAJORITY) { say(g, `${who} has ${s.votes.length} votes. It needs ${MAJORITY}.`); return }
     s.role = 'leader'; s.next = all.map(() => end(s) + 1); s.match = all.map(() => BASE)
@@ -103,7 +104,7 @@ function arrive(g: Group, m: Message) {
     say(g, crossed ? `${who} crosses out ${crossed === 1 ? 'a line' : `${crossed} lines`} that nobody confirmed, and writes what ${from} says.` : added ? `${who} writes down ${added === 1 ? `line ${have}` : `${added} lines`}.` : before < m.term ? `${who} follows ${from} in term ${m.term}.` : `${who} hears that ${from} still leads.`)
     send(g, { from: m.to, to: m.from, term: s.term, kind: 'got', yes: true, have })
   } else {
-    if (s.role !== 'leader' || m.term !== s.term) return
+    if (s.role !== 'leader' || m.term !== s.term) { if (g.says[0] === said) say(g, s.role === 'leader' ? `${from}’s answer is from term ${m.term}. ${who} puts it away.` : `${who} doesn’t lead any more and puts ${from}’s answer away.`); return }
     if (!m.yes) { s.next[m.from] = m.have + 1; say(g, `${who} sends ${from} what it lacks.`); sendLog(g, m.to, m.from); return }
     say(g, `${who} knows that ${from} has everything up to line ${m.have}.`)
     s.match[m.from] = Math.max(s.match[m.from], m.have); s.next[m.from] = Math.max(s.next[m.from], m.have + 1)

@@ -28,7 +28,7 @@ export function TopBar({ busy }: { busy: boolean }) {
     <header className="topbar">
       <a className="brand" href={url('')}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM5 10h14v4H5zM7 15h10v4H7z" /></svg><span>Engineering Archive</span></a>
       <details className="menu" ref={menu}>
-        <summary>{a?.name ?? 'Subjects'} <Icon name="down" size={12} /></summary>
+        <summary><span className="menu-name">{a?.name ?? 'Subjects'}</span> <Icon name="down" size={12} /></summary>
         <ul>
           {AREAS.map((x) => <li key={x.slug}><a href={url(`subjects/${x.slug}`)} aria-current={a?.slug === x.slug ? 'true' : undefined}><b>{x.name}</b><span>{x.groups.reduce((n, g) => n + g.subjects.length, 0)} subjects in {x.groups.length} chapters</span></a></li>)}
           <li><a href={url('about')}><b>About the archive</b><span>What the three depths mean, licenses and photo credits</span></a></li>
