@@ -64,5 +64,12 @@ export function play(order: Order, limit = 1000): Day {
     modest: Math.max(...visits.map((v) => v.asked)) <= 1,
   } }
 }
+/** The layers that stand wrong when a promise is broken, the outer one first: the pairs of the page's table in "All 120 Orders". Empty if the order isn't the reason, because the limit ends even a visit that goes well. */
+export function wrong(order: Order, p: Promised): Layer[] {
+  const out = (a: Layer, b: Layer) => order.indexOf(a) < order.indexOf(b)
+  if (p === 'truthful') return (['login', 'cache', 'retry'] as const).filter((l) => out(l, 'count'))
+  const [a, b] = ({ private: ['cache', 'login'], modest: ['retry', 'login'], recovers: ['limit', 'retry'], patient: ['retry', 'limit'] } as const)[p]
+  return out(a, b) ? [a, b] : []
+}
 export const keeps = (d: Day) => PROMISES.filter((p) => d.kept[p]).length
 export const allOrders = (list: Order = LAYERS): Order[] => (list.length < 2 ? [list] : list.flatMap((x) => allOrders(list.filter((y) => y !== x)).map((rest) => [x, ...rest])))

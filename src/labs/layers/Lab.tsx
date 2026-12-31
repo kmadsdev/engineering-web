@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Icon } from '../../ui'
 import { fmt, Goals, Range, usePart, useParts } from '../kit'
 import type { LabProps } from '../registry'
-import { keeps, play, PROMISES, type Day, type Layer, type Order, type Promised, type Visit } from './model'
+import { keeps, play, PROMISES, wrong, type Day, type Layer, type Order, type Promised, type Visit } from './model'
 
 const FIRST: Order = ['login', 'cache', 'retry', 'limit', 'count']
 const sec = (ms: number) => (ms < 1000 ? `${fmt(ms)} ms` : `${(ms / 1000).toFixed(2)} s`)
@@ -20,6 +20,8 @@ function harm(p: Promised, d: Day): string {
     modest: `It was asked ${Math.max(...d.visits.map((v) => v.asked))} times for one visit.`,
   }[p]
 }
+const THE: Record<Layer, string> = { count: 'the counter', login: 'the login', cache: 'the cache', retry: 'the retries', limit: 'the limit' }
+const and = (l: readonly string[]) => new Intl.ListFormat('en-US').format(l)
 const WHO = ['Gaspar opens “Today”. The server sends an error, then nothing, then the page.', 'Gaspar opens “Today” again.', 'Ines, Leo’s mother, opens “Today”.', 'A stranger without a login opens “Today”.', 'Gaspar opens the photos. The server stays silent.']
 const sees = (v: Visit) => { const m = /page of \/(fatou|leo)/.exec(v.result); return m ? `${m[1] === 'leo' ? 'Leo’s' : 'Fatou’s'} page` : v.result === 'please log in' ? '“Please log in”' : 'no page' }
 
@@ -40,14 +42,18 @@ export default function FatousPage({ onSolved }: LabProps) {
   const slow = seen.includes('patient'), lost = seen.includes('recovers'), proven = slow && lost
   const say = () => { setClaim(true); if (proven) tick(2) }
   const n = day ? keeps(day) : 0, tried = seen.filter((s) => s.includes(',')).length
-  const WHY: Record<Promised, ReactNode> = {
-    private: 'The copies lie outside the login. There the question is only called “Today”, so the first copy is given to everybody.',
-    truthful: 'The counter sees only what the layers outside of it let through, and only what the layers inside of it do.',
-    modest: 'The login lies inside the retries, so each new try asks it again.',
-    recovers: `The limit lies outside the retries. The silence uses up all of its ${fmt(limit)} ms, and no time is left for another try.`,
-    patient: `The limit lies inside the retries, so each of the three tries may take ${fmt(limit)} ms.`,
+  // Each broken promise names the layers that stand wrong
+  const why = (p: Promised): string => {
+    const w = wrong(order, p)
+    if (!w.length) return `The limit of ${fmt(limit)} ms ends even a visit that goes well: the login takes 20 ms, and the server 200.`
+    return {
+      private: 'The cache lies outside the login. There the question is only called “Today”, so the first copy is given to everybody.',
+      truthful: `The counter lies inside ${and(w.map((l) => THE[l]))}. It sees only what ${w.length > 1 ? 'they let' : w[0] === 'retry' ? 'the retries let' : 'it lets'} through, and not the time that ${w.length > 1 || w[0] === 'retry' ? 'they take' : 'it takes'}.`,
+      modest: 'The login lies inside the retries, so each new try asks it again.',
+      recovers: `The limit lies outside the retries. The silence uses up all of its ${fmt(limit)} ms, and no time is left for another try.`,
+      patient: `The limit lies inside the retries, so each of the three tries may take ${fmt(limit)} ms.`,
+    }[p]
   }
-  const broken = day && (['private', 'truthful', 'modest', 'recovers', 'patient'] as const).find((p) => !day.kept[p])
   return (
     <div className="stack-lab" ref={box}>
       <Goals parts={[
@@ -74,9 +80,9 @@ export default function FatousPage({ onSolved }: LabProps) {
             : !day ? <><b>{moved || limit !== 1000 ? 'Which promises does it keep now?' : 'The kindergarten’s app has a page “Today” for each parent.'}</b> {moved || limit !== 1000 ? 'Make a guess, and then send the five visits.' : 'Five layers lie around it, and each question goes through them from the outside to the inside. Move a layer with its arrows, and send the visits.'}</>
               : limit < 200 && n < 5 ? <><b>Now even a good answer is cut off.</b> The server needs 200 ms for a page.</>
                 : n === 5 ? <><b>All five promises, with the limit at {fmt(limit)} ms.</b> The longest visit takes {sec(Math.max(...day.visits.map((v) => v.ms)))}. The price: a good answer that takes longer than {fmt(limit)} ms is thrown away, three times in a row. Three of the 120 orders do it.</>
-                  : <><b>{n === 1 ? 'One promise' : `${n} promises`} kept, {5 - n} broken.</b> {WHY[broken!]}{n === 4 && !done[2] && (proven ? ' You’ve now seen both places for the limit. Can any order keep all five?' : tried > 7 ? ' Look at the limit and the retries: which place of the limit saves which promise?' : ' Can you save this one too?')}</>}
+                  : <><b>{n === 1 ? 'One promise' : `${n} promises`} kept, {5 - n} broken.</b> {n < 4 ? 'Each broken promise says which layers stand wrong.' : done[2] ? 'The broken promise says which layers stand wrong.' : proven ? 'You’ve now seen both places for the limit. Can any order keep all five?' : tried > 7 ? 'Look at the limit and the retries: which place of the limit saves which promise?' : 'The broken promise says which layers stand wrong. Can you save it too?'}</>}
         </div>
-        <ul className="promises" aria-label="Promises">{PROMISES.map((p) => <li key={p} className={day ? (day.kept[p] ? 'ok' : 'bad') : undefined}><Icon name={day ? (day.kept[p] ? 'check' : 'cross') : 'box'} /><span><b>{NAME[p]}</b><small>{day ? (day.kept[p] ? 'Kept.' : harm(p, day)) : 'Not tried in this order yet.'}</small></span></li>)}</ul>
+        <ul className="promises" aria-label="Promises">{PROMISES.map((p) => <li key={p} className={day ? (day.kept[p] ? 'ok' : 'bad') : undefined}><Icon name={day ? (day.kept[p] ? 'check' : 'cross') : 'box'} /><span><b>{NAME[p]}</b><small>{day ? (day.kept[p] ? 'Kept.' : <>{harm(p, day)} <i>{why(p)}</i></>) : 'Not tried in this order yet.'}</small></span></li>)}</ul>
       </div>
       <ol className="visits" aria-label="The five visits">{WHO.map((t, i) => { const v = day?.visits[i]; return <li key={t}><span>{t}</span><b className={v && ((i === 3 && sees(v) !== '“Please log in”') || (i === 2 && sees(v) !== 'Leo’s page') || (i < 2 && sees(v) === 'no page')) ? 'bad' : undefined}>{v ? `${sees(v)}, ${sec(v.ms)}` : 'not sent yet'}</b></li> })}</ol>
     </div>

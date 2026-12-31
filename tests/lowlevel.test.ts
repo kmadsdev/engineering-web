@@ -118,3 +118,18 @@ describe('buttons that do nothing', () => {
     expect(desk.ALL_PICTURES.filter((p) => !desk.circleShown(p))).toHaveLength(11); expect(text).toContain('Only 5 of them belong to a circle on the card. The other 11 make no sense')
   })
 })
+
+describe('Fatou’s page, please: which layers stand wrong', () => {
+  it('names a pair for a broken promise, and none for a kept one, as the table of the page does', () => {
+    for (const o of layers.allOrders()) {
+      const d = layers.play(o)
+      for (const p of layers.PROMISES) expect([o.join(), p, layers.wrong(o, p).length > 0]).toEqual([o.join(), p, !d.kept[p]])
+    }
+  })
+  it('blames the order at every limit of the slider that lets a good visit through', () => {
+    for (const o of layers.allOrders()) for (let limit = 250; limit <= 1500; limit += 50) {
+      const d = layers.play(o, limit)
+      for (const p of layers.PROMISES) if (!d.kept[p]) expect([o.join(), limit, p, layers.wrong(o, p).length > 0]).toEqual([o.join(), limit, p, true])
+    }
+  })
+})

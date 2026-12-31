@@ -35,7 +35,7 @@ function CallsPart({ played, beaten, next }: { played(): void; beaten(): void; n
         <button key={k} type="button" onClick={() => go(k)} aria-disabled={over || !i} aria-label={`${name(k)}, number ${k}${!over && i ? ': out into the garden' : ''}`}><Hat n={k} /><span>{NAME[k] ?? 'a guest'}</span><small>{over ? ' ' : i ? 'send out' : 'just came'}</small></button>
       ))}</div>
       <div className={`verdict-box ${over ? (n < rule ? 'ok' : list ? 'bad' : '') : ''}`} role="status">{over
-        ? <><b>{runs(n)}, {min(seconds(e))} of waiting.</b> With Winifred’s rule it’s {rule} and {min(seconds(RULE))}. Somebody who knows all calls beforehand needs {best}. {list
+        ? <><b>{runs(n)}, {min(seconds(e))} of waiting.</b> Winifred always sends out the child at the end of the line. That takes {rule} runs and {min(seconds(RULE))}. Somebody who knows all calls beforehand needs {best}. {list
           ? n === best ? 'Fewer isn’t possible: 8, 4 and 10 were in the garden at the start.' : n < rule ? 'That’s better than her rule, and one run less is still possible.' : 'Look at the list: who is called again last, or never? That child can go.'
           : 'Now you know all the calls too. Play them again, with the list.'}</>
         : <>{last !== undefined && <>{name(last)} is in the garden now. </>}{e.sent.length ? hits.length ? `Then Cyprian called ${and(hits)}, and ${hits.length > 2 ? 'all of them were' : hits.length > 1 ? 'both were' : 'that child was'} in the line. ` : '' : 'Cyprian calls 3, and Delphine is in the line: five seconds, and she joins again at the front. '}<b>Now he calls {came}.</b> {name(came)} was in the garden. That took a minute, and now five dance where four have room. Who goes out?</>}</div>
@@ -89,7 +89,7 @@ export default function WhoHasToGo({ onSolved }: LabProps) {
   const [done, tick] = useParts(3, () => onSolved('That’s an LRU cache. The line is a list that remembers who was used last, and the end of it shows who can go. Moving somebody costs six small writes, however long the line is. But they have to come in the right order, and one mistake loses somebody without a sound.'))
   return (
     <div className="dancers" ref={box}>
-      <p className="note">At Cyprian’s birthday a line of children dances through the living room. It has room for four. The others wait in the garden. Cyprian calls a number, and that child shows a trick.</p>
+      <p className="note">At Cyprian’s birthday a line of children dances through the living room. It has room for four. The others wait in the garden. Cyprian calls a number, and that child shows a trick. The first two calls are the page’s. The other ten are made up for this lab.</p>
       <Goals parts={[
         [done[0], 'Play the twelve calls. Each time somebody comes in, choose who goes out.'],
         [done[1], 'Play them again with the list, and run to the garden less often than with Winifred’s rule.'],

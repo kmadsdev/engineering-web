@@ -83,7 +83,7 @@ export default function BreakTheBank({ onSolved }: LabProps) {
       </div>
       <div className={`verdict-box ${claim ? (proven ? 'ok' : 'bad') : end ? (bad || isSafe(part) ? 'ok' : '') : ''}`} role="status">
         {claim ? proven ? HOLDS[part]
-          : isSafe(part) ? <><b>How do you know?</b> {seen.length < all.length ? `You’ve seen ${seen.length} of the ${all.length} orders in which the calls can come. Try the ${seen.length ? 'other one' : 'orders'} first.` : 'Nobody has called yet while the other one was on the line. Try that first.'}</>
+          : isSafe(part) ? <><b>How do you know?</b> {seen.length < all.length ? `One order that goes well proves nothing: the old way goes well in ${ALL.old.length - ALL.old.filter(broken).length} of its ${ALL.old.length} orders. Here you’ve seen ${seen.length} of the ${all.length} orders in which the calls can come. Try the ${seen.length ? 'other one' : 'orders'} first.` : 'Nobody has called yet while the other one was on the line. Try that first.'}</>
             : bad ? <><b>But you’ve just done it.</b> 160 is paid out.</> : <><b>Somebody can.</b> You’ve seen {seen.length} of the {all.length} orders in which the calls can come. Let one teller call between the last look and the report of the other one.</>
           : !last ? INTRO[part]
             : end ? bad ? <><b>160 out of an account with 100, and the card says 20.</b> {BROKE[part]}</>
