@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '../ui'
 
 export const fmt = (x: number, digits = 0) => x.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
@@ -42,3 +42,13 @@ export function useSettled(yes: boolean, then: () => void, ms = 700) {
 /** The parts of a task, with a tick at each one that's done. */
 export const Goals = ({ parts }: { parts: readonly (readonly [boolean, ReactNode])[] }) =>
   <ol className="goals" aria-label="What to do">{parts.map(([done, text], i) => <li key={i} className={done ? 'done' : undefined}><Icon name={done ? 'ticked' : 'box'} /><span>{text}{done && <span className="vh"> Done.</span>}</span></li>)}</ol>
+/** A lab whose parts can be done in any order. `finish` is called once, when the last one is done. */
+export function useParts(n: number, finish: () => void) {
+  const [done, set] = useState<readonly boolean[]>(() => Array(n).fill(false))
+  const call = useRef(finish)
+  call.current = finish
+  const all = done.every(Boolean)
+  useEffect(() => { if (all) call.current() }, [all])
+  const tick = useCallback((i: number) => set((d) => (d[i] ? d : d.map((x, k) => x || k === i))), [])
+  return [done, tick] as const
+}

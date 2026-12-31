@@ -134,7 +134,7 @@ export function App({ initial }: { initial: PageData }) {
         <InfoPanel />
       </div>
       <SplitPanel />
-      {searching && <Guard part="search" name="The search" onClose={() => setSearching(false)}><Search close={() => setSearching(false)} go={go} /></Guard>}
+      {searching && <Guard part="search" name="The search" onClose={() => setSearching(false)}><Search here={'area' in page ? page.area : undefined} close={() => setSearching(false)} go={go} /></Guard>}
       </div>
     </Ctx.Provider>
   )

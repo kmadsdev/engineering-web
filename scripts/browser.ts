@@ -132,7 +132,7 @@ const tests: Record<string, () => Promise<void>> = {
   },
   async search() {
     const page = await open('/subjects/cloud')
-    ok((await page.locator('.menu li .badge').count()) === 1 && /Networking New/.test((await page.locator('.menu li:has(.badge)').textContent())!), 'the menu doesn’t name the new area')
+    ok((await page.locator('.menu li .badge').count()) === 1 && /Data Structures & Algorithms New/.test((await page.locator('.menu li:has(.badge)').textContent())!), 'the menu doesn’t name the new area')
     await page.keyboard.press('/')
     await page.keyboard.type('lease tok')
     await page.locator('#hits li').first().waitFor()
@@ -145,6 +145,20 @@ const tests: Record<string, () => Promise<void>> = {
     const top = await page.locator('#rr-11').evaluate((e) => e.getBoundingClientRect().top)
     ok(top > 90 && top < 240, `the topic that was found is at ${top} px`)
     await page.close()
+    // On a slow line the pages come first, then the topics of the open area, then all others
+    const p = await open('/subjects/networking'), held: Record<string, () => void> = {}
+    await p.route('**/search/*.json', async (r) => { await new Promise<void>((go) => { held[r.request().url().split('/').pop()!] = go }); await r.continue() })
+    const until = async (file: string) => { for (let i = 0; i < 80 && !held[file]; i++) await p.waitForTimeout(25); ok(held[file], `the search doesn’t ask for ${file}`); held[file]?.() }
+    const says = (text: string) => p.locator('.search-note', { hasText: text }).waitFor().then(() => ok(true, ''), () => ok(false, `the search never says “${text}”`))
+    await p.keyboard.press('/'); await p.keyboard.type('bufferbloat'); await says('The list is loading.')
+    ok(Object.keys(held).join() === 'pages.json', `the search asks for more than the pages at first: ${Object.keys(held)}`)
+    await until('pages.json'); await says('Nothing so far. The topics are still loading.')
+    ok(!held['cloud.json'], 'the search asks for another area too early')
+    await until('networking.json'); await says('The topics of the other areas are still loading.')
+    ok((await p.locator('#hits li b').first().innerText()) === 'Bufferbloat', 'the search doesn’t find a topic of the open area early')
+    for (const a of AREAS) if (a.slug !== 'networking') await until(`${a.slug}.json`)
+    await p.waitForFunction(() => /^\d+ results?$/.test(document.querySelector('.search-note')!.textContent!)).then(() => ok(true, ''), () => ok(false, 'the search never says that it’s complete'))
+    await p.close()
   },
   async table() {
     const page = await open('/subjects/system-design')

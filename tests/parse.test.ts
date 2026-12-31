@@ -109,6 +109,12 @@ describe('small helpers', () => {
     const svg = readFileSync('content/system-design/caching-strategies/cache-aside/figures/race.svg', 'utf8')
     expect(motionSteps(svg, /data-starts="([^"]+)"/.exec(svg)![1].split(',').map(Number))).toHaveLength(8)
   })
+  it('reads a slow motion without a counter in its captions', () => {
+    const svg = readFileSync('content/data-structures-algorithms/graph-algorithms/shortest-paths/figures/slow-motion.svg', 'utf8')
+    const steps = motionSteps(svg, /data-starts="([^"]+)"/.exec(svg)![1].split(',').map(Number))
+    expect(steps).toHaveLength(9)
+    expect(steps[8]).toEqual({ at: 40, time: 'minute 17', text: 'Hospital is circled at 17. It\'s the goal: done.' })
+  })
   it('reads the reading path', () => {
     const s = parseStart('## Start here\n[A](x/a/README.md) → [B](x/b/README.md)\n```mermaid\n nAD_07_01 --> nAD_07_04\n```\n## Subjects')
     expect(s).toEqual({ order: ['x/a', 'x/b'], edges: [['AD-07.01', 'AD-07.04']] })
@@ -142,6 +148,12 @@ describe('small helpers', () => {
     expect(steps[0]).toEqual({ at: 0, time: '0 s', text: 'Arden announces Salt Bay to Brook and Fenn.' })
     expect(steps[4].time).toBe('1 hour later: 0 s')
     for (const [i, x] of steps.entries()) expect(x.at).toBeCloseTo((i * 37.4) / 11, 1)
+  })
+  it('keeps a short name with signs and a logarithm in one piece', () => {
+    const md = makeMarkdown(env)
+    for (const a of ['-O2', 'std::priority_queue', 'count(birds)']) expect(md.renderInline(`\`${a}\``), a).toContain('class="name"')
+    for (const a of ['a', 'n', 'python3 -O x.py', `x.${'y'.repeat(40)}`]) expect(md.renderInline(`\`${a}\``), a).not.toContain('class=')
+    expect(md.renderInline('About ⌊log₂ 11⌋ and n log n looks, in a log of a day')).toBe('About ⌊log₂\u00a011⌋ and n log\u00a0n looks, in a log of a day')
   })
   it('keeps an address in one piece, and nothing else', () => {
     const md = makeMarkdown(env), whole = (s: string) => md.renderInline(`\`${s}\``).includes('class="whole"')

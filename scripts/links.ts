@@ -49,9 +49,12 @@ for (const [f, s] of bodies) {
   heads.forEach((h, i) => { if (i && h > heads[i - 1] + 1) problems.push(`${f}: h${heads[i - 1]} is followed by h${h}`) })
 }
 for (const m of readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)) if (!fileOf(m[1])) problems.push(`sitemap.xml: ${m[1]} is missing`)
-for (const e of JSON.parse(readFileSync(join(root, 'search.json'), 'utf8')) as { path: string; topics: { id: string }[] }[]) {
-  const f = join(root, `${e.path}.html`)
-  for (const t of e.topics) if (!ids.get(f)?.has(t.id)) problems.push(`search: ${e.path}#${t.id} is missing`)
+const json = (f: string) => JSON.parse(readFileSync(join(root, 'search', f), 'utf8'))
+const topics = Object.assign({}, ...readdirSync(join(root, 'search')).filter((f) => f !== 'pages.json').map(json)) as Record<string, { id: string }[]>
+for (const { path } of json('pages.json') as { path: string }[]) {
+  const f = join(root, `${path}.html`)
+  if (!topics[path]) problems.push(`search: ${path} has no topics`)
+  for (const t of topics[path] ?? []) if (!ids.get(f)?.has(t.id)) problems.push(`search: ${path}#${t.id} is missing`)
 }
 console.log(`${bodies.size} files, ${links} links, base "${BASE || '/'}": ${problems.length ? `${problems.length} problems` : 'no problem'}`)
 if (problems.length) { console.error(problems.slice(0, 60).join('\n')); process.exit(1) }

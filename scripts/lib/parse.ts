@@ -59,8 +59,12 @@ export function makeMarkdown(env: Env) {
     if (words > 70) tokens[i].attrJoin('class', 'long')
     return self.renderToken(tokens, i, o)
   }
-  // An address never breaks in the middle. The longest one, IPv6 written in full, fits on a phone
-  inlineLink.code_inline = (tokens, i) => `<code${/^(?=.*[.:].*[.:])[0-9a-f.:/]{7,43}$/i.test(tokens[i].content) ? ' class="whole"' : ''}>${esc(tokens[i].content)}</code>`
+  // An address never breaks in the middle. The longest one, IPv6 written in full, fits on a phone. A short name breaks only in a table
+  inlineLink.code_inline = (tokens, i) => {
+    const s = tokens[i].content, kind = /^(?=.*[.:].*[.:])[0-9a-f.:/]{7,43}$/i.test(s) ? ' class="whole"' : /^\S*[^\w\s]\S*$/.test(s) && s.length <= 32 ? ' class="name"' : ''
+    return `<code${kind}>${esc(oneFormula(s))}</code>`
+  }
+  inlineLink.text = (tokens, i) => esc(oneFormula(tokens[i].content))
   inlineLink.fence = (tokens, i) => {
     const lang = tokens[i].info.trim().split(/\s+/)[0]
     return lang === 'mermaid' ? env.diagram(tokens[i].content, '') : env.code(tokens[i].content, lang)
@@ -76,6 +80,9 @@ export function makeMarkdown(env: Env) {
   inlineLink.heading_close = (tokens, i) => `</h${Math.min(6, Number(tokens[i].tag[1]) + 1)}>\n`
   return md
 }
+
+/** "log₂ n" stays on one line: the sign and what it's taken of belong together. */
+const oneFormula = (s: string) => s.replace(/\b(log[₀-₉]+|ln|log(?= [a-zA-Z](?![a-zA-Z]))) (?=\S)/g, '$1\u00a0')
 
 const IMAGE = /^!\[((?:[^\]\\]|\\.)*)\]\(([^)\s]+)\)\s*$/
 const CAPTION = /^\*(Figure .*)\*\s*$/
@@ -262,7 +269,12 @@ export function motionSteps(svg: string, starts: number[]): MotionStep[] {
     if (Number(m[2]) !== starts.length || steps[n - 1]) continue
     steps[n - 1] = { at: starts[n - 1], time: plain(m[3]), text: plain(m[4].replace(/<\/text>/g, ' ')) }
   }
-  return steps.filter(Boolean)
+  if (steps.length) return steps.filter(Boolean)
+  // Some drawings leave the counter out. There the last two texts of a step's group are its time and its caption.
+  return [...svg.matchAll(/<g class="f f(\d+)">(.*?)<\/g>/gs)].flatMap(([, n, group]) => {
+    const texts = [...group.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((t) => t[1])
+    return texts.length < 2 ? [] : [{ at: starts[Number(n)], time: plain(texts.at(-2)!), text: plain(texts.at(-1)!) }]
+  })
 }
 
 /** A second kind of slow motion has one group for each step, and a keyframe rule that shows it. The first two texts of a group are its time and its caption. */

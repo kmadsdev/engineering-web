@@ -5,7 +5,7 @@ import { chapterId } from '../frame'
 import { LabFrame } from '../labs/LabFrame'
 import { LABS } from '../labs/registry'
 import { area, DEPTHS, plural, subjectsOf, url } from '../site'
-import { loadIndex } from '../search'
+import { loadTopics } from '../search'
 import { useSaved } from '../store'
 import type { Depth, OverviewPage, SubjectRef } from '../types'
 import { Container, DepthMark, Icon, Progress, Solved } from '../ui'
@@ -133,9 +133,9 @@ function SubjectTable({ page, all }: { page: OverviewPage; all: SubjectRef[] }) 
   const Head = ({ k, children }: { k: Sort; children: string }) => (
     <th key={k} aria-sort={sort.by === k ? (sort.down ? 'descending' : 'ascending') : undefined}><button type="button" onClick={() => setSort({ by: k, down: sort.by === k && !sort.down })}>{children}<svg width="9" height="9" viewBox="0 0 8 8" aria-hidden="true"><path d={sort.by === k && !sort.down ? 'M4 1 7.5 7H.500z' : 'M.5 1h7L4 7z'} /></svg></button></th>
   )
-  const details = (s: SubjectRef) => void loadIndex().then((index) => {
+  const details = (s: SubjectRef) => void loadTopics(a.slug).then((index) => {
     const path = `subjects/${a.slug}/${s.path}`
-    const topics = index.find((x) => x.path === path)?.topics ?? []
+    const topics = index[path] ?? []
     setSplit({ title: s.title, body: <><p>{page.questions[s.path]}.</p><p className="facts"><DepthMark depth={s.depth} />{s.minutes && <span>about {s.minutes} minutes</span>}<a href={url(path)}>Open the page</a></p>
       <h3 className="mini">{s.depth === 'plan' ? 'What it will cover' : 'Topics'} ({topics.length})</h3><ul className="split-topics">{topics.map((t) => <li key={t.id}><a href={url(`${path}#${t.id}`)}>{t.title}</a><span>{t.answers}</span></li>)}</ul></> })
   })

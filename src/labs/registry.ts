@@ -45,6 +45,7 @@ const BW = 'subjects/networking/network-models/bandwidth-latency-jitter-packet-l
 const RT = 'subjects/networking/routing/routing-tables'
 const BG = 'subjects/networking/routing/bgp-autonomous-systems'
 const SU = 'subjects/networking/ip-addressing/subnetting-cidr'
+const BS = 'subjects/data-structures-algorithms/algorithm-paradigms/binary-search'
 
 export const LABS: Lab[] = [
   {
@@ -200,6 +201,13 @@ export const LABS: Lab[] = [
     about: 'Addresses as rows of lamps, labels of different length, and one rule that every router follows.',
     topics: [{ path: RT, id: 'rt-05', title: 'Longest Prefix Match' }, { path: RT, id: 'id-01', title: 'Sorting Wall on the Night Train' }, { path: SU, id: 'pl-05', title: 'Prefix Length & Subnet Masks' }, { path: BG, id: 'rc-29', title: 'YouTube & Pakistan Telecom, February 24, 2008' }],
     height: [600, 760], load: () => import('./longest/Lab'),
+  },
+  {
+    id: 'cake', area: 'data-structures-algorithms', title: 'Who took the cake?',
+    task: 'Find one picture among 480 with nine looks. Then repair a rule that never ends, and see when the search lies.',
+    about: 'A shop window, a camera that takes a picture every minute, and a cake that’s gone in the morning.',
+    topics: [{ path: BS, id: 'id-01', title: 'Who Took the Cake?' }, { path: BS, id: 'id-02', title: 'Two Fingers & a Promise' }, { path: BS, id: 'id-03', title: 'The Repaired Rose' }, { path: BS, id: 'lo-14', title: 'Endless Loops & Loop Forms' }, { path: BS, id: 'lo-16', title: 'More Than One Change' }],
+    height: [600, 900], load: () => import('./cake/Lab'),
   },
 ]
 export const labById = (id: string) => LABS.find((l) => l.id === id)

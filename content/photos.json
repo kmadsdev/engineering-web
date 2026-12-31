@@ -521,6 +521,419 @@
    800
   ]
  },
+ "data-structures-algorithms/algorithm-paradigms/binary-search/figures/cake.jpg": {
+  "from": "9e55915d2e9d43c5",
+  "w": 1200,
+  "h": 814,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/algorithm-paradigms/binary-search/figures/card-deck.jpg": {
+  "from": "4b883f76a217d745",
+  "w": 1200,
+  "h": 914,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/algorithm-paradigms/dynamic-programming/figures/composing-stick.jpg": {
+  "from": "c01c5ccbaa8c67be",
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/algorithm-paradigms/dynamic-programming/figures/peaches.jpg": {
+  "from": "18182a30c1f76715",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/algorithm-paradigms/recursion/figures/keeper.jpg": {
+  "from": "c2ca97f8c8c538ba",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/algorithm-paradigms/recursion/figures/x1-console.jpg": {
+  "from": "2d1491af55be8143",
+  "w": 1000,
+  "h": 1393,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "data-structures-algorithms/asymptotic-analysis/amortized-analysis/figures/album.jpg": {
+  "from": "5d89b31f3d447e36",
+  "w": 1200,
+  "h": 867,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/asymptotic-analysis/amortized-analysis/figures/odometer.jpg": {
+  "from": "47161bfa9fab09ef",
+  "w": 1200,
+  "h": 622,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/asymptotic-analysis/big-o-omega-theta/figures/card-sorter.jpg": {
+  "from": "28da3f2ca421a702",
+  "w": 1200,
+  "h": 797,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/asymptotic-analysis/big-o-omega-theta/figures/wedding-table.jpg": {
+  "from": "6c774a58a4fd677e",
+  "w": 1200,
+  "h": 795,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/graph-algorithms/breadth-first-search/figures/fugaku.jpg": {
+  "from": "e3f7acd7ca1ac3d7",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/graph-algorithms/breadth-first-search/figures/school-bus-1938.jpg": {
+  "from": "68e6e365b6d0954d",
+  "w": 1041,
+  "h": 781,
+  "widths": [
+   720,
+   1041
+  ]
+ },
+ "data-structures-algorithms/graph-algorithms/depth-first-search/figures/cave.jpg": {
+  "from": "0089cab903af8e28",
+  "w": 1200,
+  "h": 797,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/graph-algorithms/depth-first-search/figures/maze.jpg": {
+  "from": "81e00444a09e0c10",
+  "w": 1200,
+  "h": 675,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/graph-algorithms/shortest-paths/figures/ambulance-station.jpg": {
+  "from": "d9fc8f28f9c89dbb",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/graph-algorithms/shortest-paths/figures/interchange.jpg": {
+  "from": "7caafb9e09ec9e0b",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/graphs/directed-acyclic-graphs/figures/breakfast-table.jpg": {
+  "from": "3edf17a9faace298",
+  "w": 1000,
+  "h": 1133,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "data-structures-algorithms/graphs/directed-acyclic-graphs/figures/univac-console.jpg": {
+  "from": "2251667f6a2e21c9",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/graphs/graph-representations/figures/key-cabinet.jpg": {
+  "from": "592192986b199f81",
+  "w": 1000,
+  "h": 860,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "data-structures-algorithms/graphs/graph-representations/figures/memory-module.jpg": {
+  "from": "3b02f3195a6402d1",
+  "w": 1200,
+  "h": 291,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/hash-based-structures/hash-functions/figures/brunsviga.jpg": {
+  "from": "a9ccccb5f1a29cf9",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/hash-based-structures/hash-functions/figures/quiz-notice.jpg": {
+  "from": "0f4c90ee82b00e36",
+  "w": 1200,
+  "h": 821,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/hash-based-structures/hash-maps-sets/figures/cloakroom.jpg": {
+  "from": "859455d4f82d5d9f",
+  "w": 640,
+  "h": 330,
+  "widths": [
+   640
+  ]
+ },
+ "data-structures-algorithms/linear-structures/arrays-dynamic-arrays/figures/cores.jpg": {
+  "from": "387806b42f2249f6",
+  "w": 1000,
+  "h": 812,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "data-structures-algorithms/linear-structures/arrays-dynamic-arrays/figures/seats.jpg": {
+  "from": "90e8ba0e4747181a",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/linear-structures/strings/figures/composing-stick.jpg": {
+  "from": "d1c4cdd2478b3a1b",
+  "w": 1200,
+  "h": 823,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/linear-structures/strings/figures/tape.jpg": {
+  "from": "95d1730fc69c115b",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/math-bits/bit-manipulation/figures/library-card.jpg": {
+  "from": "1de10f9b08ca418c",
+  "w": 1200,
+  "h": 856,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/math-bits/bit-manipulation/figures/punched-card.jpg": {
+  "from": "03bf8ee6aca7869d",
+  "w": 1200,
+  "h": 540,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/math-bits/modular-arithmetic-primes/figures/lehmer-sieve.jpg": {
+  "from": "8fa89f88d819c142",
+  "w": 1000,
+  "h": 1501,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "data-structures-algorithms/math-bits/modular-arithmetic-primes/figures/round-table.jpg": {
+  "from": "a367c3d498401a63",
+  "w": 1200,
+  "h": 1224,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/optimization/cache-friendly-layouts/figures/archive-boxes.jpg": {
+  "from": "e3a32b49ee526b7e",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/optimization/cache-friendly-layouts/figures/memory-1mb.jpg": {
+  "from": "f570ddea322eac84",
+  "w": 1200,
+  "h": 670,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/probabilistic-structures/bloom-filters/figures/hard-disk.jpg": {
+  "from": "653521a894a62776",
+  "w": 1200,
+  "h": 597,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/probabilistic-structures/bloom-filters/figures/pegboard.jpg": {
+  "from": "9cb10602318216de",
+  "w": 1200,
+  "h": 742,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/probabilistic-structures/bloom-filters/figures/record-shop.jpg": {
+  "from": "3ff4dc20c953427f",
+  "w": 1200,
+  "h": 748,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/sorting-selection/merge-sort/figures/card.jpg": {
+  "from": "eb4d30ab65e4104e",
+  "w": 1200,
+  "h": 618,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/sorting-selection/merge-sort/figures/collator.jpg": {
+  "from": "3031b68581314abf",
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/sorting-selection/quicksort-quickselect/figures/children-in-line.jpg": {
+  "from": "f03440f3e8c7d61d",
+  "w": 1000,
+  "h": 449,
+  "widths": [
+   720,
+   1000
+  ]
+ },
+ "data-structures-algorithms/sorting-selection/quicksort-quickselect/figures/elliott-405.jpg": {
+  "from": "aed4e36769835c81",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/trees/binary-search-trees/figures/catalog-drawer.jpg": {
+  "from": "1fc3b52346575013",
+  "w": 1200,
+  "h": 1100,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/trees/binary-search-trees/figures/rose-garden.jpg": {
+  "from": "5a8b011cdc4e8928",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/trees/binary-trees-traversals/figures/cave.jpg": {
+  "from": "84d8d10be6fa4665",
+  "w": 1200,
+  "h": 799,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/trees/binary-trees-traversals/figures/hp-35.jpg": {
+  "from": "ea8762eeabec513a",
+  "w": 1200,
+  "h": 1352,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/trees/heaps-priority-queues/figures/dye-pot.jpg": {
+  "from": "9945d0b2e6b38880",
+  "w": 1200,
+  "h": 803,
+  "widths": [
+   720,
+   1152
+  ]
+ },
+ "data-structures-algorithms/trees/heaps-priority-queues/figures/timer-switch.jpg": {
+  "from": "66fe25af253b2299",
+  "w": 1200,
+  "h": 975,
+  "widths": [
+   720,
+   1152
+  ]
+ },
  "distributed-systems/base/eventual-consistency/figures/cookbook.jpg": {
   "from": "cce62112ffe2de09",
   "w": 1200,

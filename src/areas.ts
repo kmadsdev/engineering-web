@@ -42,10 +42,16 @@ export const AREAS: readonly AreaText[] = [
     description: 'Cloud from a scene in real life down to the bytes: zones, private networks, permissions and the bill, with labs you can play with.',
   },
   {
-    slug: 'networking', code: 'NW-11', name: 'Networking', hero: 'number', fresh: true,
+    slug: 'networking', code: 'NW-11', name: 'Networking', hero: 'number',
     big: 'Follow one message from a finger on a phone to the other side of the world, and say where it waits.',
     line: 'How computers find each other and talk: names, addresses, packets, routes, and lines that are full.',
     description: 'Networking from a scene in real life down to the bytes: names, addresses, routes, packets and full lines, with labs you can play with.',
+  },
+  {
+    slug: 'data-structures-algorithms', code: 'HP-04', name: 'Data Structures & Algorithms', hero: 'cake', fresh: true,
+    big: 'Find one thing among a million with twenty looks, and say how long a program will take before you run it.',
+    line: 'How programs find, sort and remember things, and why one way takes a second and another one years.',
+    description: 'Data structures and algorithms from a scene in real life down to the bytes: searching, sorting, hash maps, trees and graphs, with labs you can play with.',
   },
 ]
 export const areaText = (slug: string) => AREAS.find((a) => a.slug === slug)!
