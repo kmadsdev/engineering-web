@@ -38,13 +38,13 @@ function HangPart({ solved, next }: { solved(): void; next(): void }) {
   )
 }
 
-function FindPart({ lost, solved, next }: { lost(): void; solved(): void; next(): void }) {
+function FindPart({ lost, wasLost, solved, next }: { lost(): void; wasLost: boolean; solved(): void; next(): void }) {
   const [leave, setLeave] = useState<'nothing' | 'clip' | null>(null), [at, setAt] = useState(483), [end, setEnd] = useState<'lost' | 'found' | null>(null), [says, setSays] = useState('')
   const rail = leave ? without(leave === 'clip') : FULL, on = rail[at]
   const reset = (l: typeof leave) => { setLeave(l); setAt(483); setEnd(null); setSays('') }
   const go = (what: 'next' | 'give' | 'no') => {
     if (what === 'next') {
-      if (on === '1483') setSays('The slip says 1 483. That’s his coat.')
+      if (on === '1483') setSays('That’s his number. Give him the coat.')
       else if (!on) setSays('An empty hook ends the walk. If his coat were here, it would hang on this one. Whoever goes on at an empty hook walks along the whole rail for everybody whose coat isn’t here.')
       else { setAt(at + 1); setSays('') }
     } else if (what === 'give') {
@@ -62,7 +62,7 @@ function FindPart({ lost, solved, next }: { lost(): void; solved(): void; next()
           : <div className="hero-row flat"><button type="button" className="button" onClick={() => reset(null)}>Cleo leaves once more</button>{end === 'found' && <button type="button" className="button" onClick={next}>Next: a longer rail</button>}</div>}
       <p className={`verdict-box ${end === 'lost' ? 'bad' : end ? 'ok' : ''}`} role="status">{!leave ? 'Dan is still in the theatre, and his coat hangs on 485.'
         : end === 'lost' ? <><b>“Sorry, your coat isn’t here.” But it hangs on 485!</b> You did everything by the rule. The empty hook broke the way, because it looks as if nothing had ever hung there. Let Cleo leave once more, and leave something else on her hook.</>
-          : end ? <><b>Dan has his coat, after three looks.</b> The clip keeps the way open. It means: go on, there may be more behind it. A new coat may use that hook again.</>
+          : end ? <><b>Dan has his coat, after three looks.</b> The clip keeps the way open. It means: go on, there may be more behind it. A new coat may use that hook again.{!wasLost && ' One thing is still open: let Cleo leave once more, leave nothing on her hook, and see what happens to Dan.'}</>
             : <><b>Hook {at}. {sees}</b> {says}</>}</p>
     </>
   )
@@ -98,7 +98,7 @@ export default function WhoseCoatIsIt({ onSolved }: LabProps) {
         [done[3], 'Move to a longer rail, and give all five their coats.'],
       ]} />
       <Pick label="What you do" value={part} options={[['hang', 'Hang up'], ['find', 'Give back'], ['long', 'A longer rail']]} onChange={setPart} />
-      {part === 'hang' ? <HangPart solved={() => tick(0)} next={() => next('find')} /> : part === 'find' ? <FindPart lost={() => tick(1)} solved={() => tick(2)} next={() => next('long')} /> : <LongPart solved={() => tick(3)} />}
+      {part === 'hang' ? <HangPart solved={() => tick(0)} next={() => next('find')} /> : part === 'find' ? <FindPart lost={() => tick(1)} wasLost={done[1]} solved={() => tick(2)} next={() => next('long')} /> : <LongPart solved={() => tick(3)} />}
     </div>
   )
 }

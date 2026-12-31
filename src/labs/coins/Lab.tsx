@@ -41,7 +41,8 @@ function FillPart({ solved, next }: { solved(): void; next(): void }) {
     const n = withLast(DAY, at, c), best = DAY[at].coins
     if (n > best) { setBad(true); setSays(<><b>With a {c} as the last coin it’s {n}.</b> Under {at - c} stands {DAY[at - c].coins}, and one more makes {n}. Another coin does better. Look under all three places with a frame.</>); return }
     setBad(false); setAt(at + 1); if (at === 10) solved()
-    setSays(<><b>{at} takes {inCoins(n)}.</b> Under {at - c} stands {DAY[at - c].coins}, and the {c} makes {n}. Nobody had to think about how {at - c} is paid. That was settled before.</>)
+    const also = COINS.find((x) => x !== c && x <= at && withLast(DAY, at, x) === n)
+    setSays(<><b>{at} takes {inCoins(n)}.</b> Under {at - c} stands {DAY[at - c].coins}, and the {c} makes {n}. {also && `A ${also} as the last coin makes ${n} too, and Perla may note either. `}Nobody had to think about how {at - c} is paid. That was settled before.</>)
   }
   return (
     <>

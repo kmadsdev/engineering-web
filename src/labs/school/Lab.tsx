@@ -33,9 +33,11 @@ function PilePart({ tick, both, next: on }: { tick(i: number): void; both: boole
     const { who, heard, town: next } = take(town, from), old = LISTS[who].filter((f) => f in town.calls)
     setTown(next); setTaken(taken + 1)
     setSays(<><b>{who === SCHOOL ? 'Ms. Adebayo calls the four on her list.' : `${who}’s family calls everybody on its list.`}</b> {heard.length ? `${and(heard)} ${heard.length === 1 ? 'hears' : 'hear'} it, ${over(next.calls[heard[0]])} away from the school.` : 'Nobody hears anything new.'}{who !== SCHOOL && old.length > 0 && ` ${and(old)} ${old.length === 1 ? 'knows' : 'know'} it already.`}</>)
-    if (!next.pile.length) { const most = next.calls[longest(next)]; tick(most === 4 ? 0 : 2) }
+    if (!next.pile.length) { if (next.calls[longest(next)] > 4) tick(2); else if (FAMILIES.every((f) => next.calls[f] === BY_RINGS.calls[f])) tick(0) }
   }
   const done = !town.pile.length, end = longest(town), most = town.calls[end], front = town.pile[0], top = town.pile.at(-1)
+  // With some mixtures nobody is five calls away, and still somebody hears it later than needed.
+  const late = FAMILIES.filter((f) => town.calls[f] > BY_RINGS.calls[f])
   return (
     <>
       <Corner town={town} note={(f) => (f === SCHOOL ? 'the school' : f in town.calls ? over(town.calls[f]) : 'asleep')} />
@@ -46,8 +48,9 @@ function PilePart({ tick, both, next: on }: { tick(i: number): void; both: boole
         <button type="button" className="button primary" onClick={() => go('top')} aria-disabled={done}>From the top{top && `: ${top}`}</button>
         <button type="button" className="button" onClick={() => { setTown(START); setSays(null); setTaken(0) }} aria-disabled={!taken}>Start again</button>{done && both && <button type="button" className="button" onClick={on}>Next: who told you?</button>}
       </div>
-      <p className={`verdict-box ${done ? 'ok' : ''}`} role="status">{done
-        ? most === 4 ? <><b>Everybody knows, and nobody is more than four calls away.</b> Shorter isn’t possible: Jurek’s friends are Hugo and Sibel, and both are three calls away. The oldest slip first means ring after ring. Now take the newest first, and see how long one chain gets.</>
+      <p className={`verdict-box ${done && (most > 4 || !late.length) ? 'ok' : ''}`} role="status">{done
+        ? most === 4 ? late.length ? <><b>Everybody knows, but {and(late)} heard it later than {late.length === 1 ? 'needed' : 'they had to'}.</b> {late[0]} is {over(BY_RINGS.calls[late[0]])} from the school by way of {BY_RINGS.by[late[0]]}, and the news took {town.calls[late[0]]}. {BY_RINGS.by[late[0]]}’s slip lay in the pile while a newer one was taken. Start again, and take the oldest slip each time.</>
+          : <><b>Everybody knows, and every family over the shortest chain.</b> Jurek is four calls away, and shorter isn’t possible: his friends are Hugo and Sibel, and both are three calls away. The oldest slip first means ring after ring. Now take the newest first, and see how long one chain gets.</>
           : <><b>Everybody knows, but {end} heard it over five calls.</b> {end === 'Hugo' ? 'Three would have been enough, by way of Fenna. Her slip lay in the pile while the news ran ahead through Gitta, Sibel and Jurek.' : 'A shorter way was there, but its slip lay in the pile while the news ran ahead.'} The newest slip first means: deep into the town before the neighbors know. For the shortest chains, take the oldest first.</>
         : says ?? <><b>It’s six in the morning, and there’s no school today.</b> One slip lies on the pile, that of Ms. Adebayo. Take it. Whoever hears the news puts a slip of their own on top.</>}</p>
     </>
@@ -96,7 +99,7 @@ export default function SchoolIsClosed({ onSolved }: LabProps) {
     <div className="school" ref={box}>
       <p className="note">It has snowed all night. The head of the school calls four families, and each family calls everybody on its own list. A line means: these two have each other’s number.</p>
       <Goals parts={[
-        [done[0], 'Tell everybody, and let nobody be more than four calls away from the school.'],
+        [done[0], 'Tell everybody, and let no family hear it over more calls than needed.'],
         [done[2], 'Tell everybody once more, and make one chain five calls long.'],
         [done[1], 'Follow Jurek’s note back to the school.'],
         [done[3], 'Find the time for Sibel’s rule that saves the most calls.'],

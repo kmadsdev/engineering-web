@@ -148,3 +148,23 @@ describe('coins of 1, 4 and 6', () => {
     expect(text).toContain('So 8 now takes 3 coins: 6, 1 and 1.')
   })
 })
+
+describe('what the labs say about a mixture and about Friday’s row', () => {
+  it('names the late families: with no chain of five, only Gitta and Sibel can hear it later than needed', () => {
+    const rings: Record<string, number> = {}
+    for (let t = school.START; ;) { Object.assign(rings, t.calls); if (!t.pile.length) break; t = school.take(t, 'front').town }
+    const late = new Set<string>()
+    const go = (t: school.Town) => {
+      if (!t.pile.length) { if (t.calls[school.longest(t)] === 4) late.add(school.FAMILIES.filter((f) => t.calls[f] > rings[f]).join()); return }
+      go(school.take(t, 'front').town); if (t.pile.length > 1) go(school.take(t, 'top').town)
+    }
+    go(school.START)
+    expect([...late].sort()).toEqual(['', 'Gitta,Sibel'])
+  })
+  it('counts 128 of 40,320 rows that ruin the middle one, and Friday’s is one of them', () => {
+    const rows = (a: number[]): number[][] => (a.length < 2 ? [a] : a.flatMap((x, i) => rows([...a.slice(0, i), ...a.slice(i + 1)]).map((p) => [x, ...p])))
+    const all = rows([...kids.FRIDAY]), worst = all.filter((r) => kids.looks(kids.run(r, 'middle')) === kids.most(8))
+    expect([all.length, worst.length]).toEqual([40320, 128])
+    expect(worst.some((r) => r.join() === kids.FRIDAY.join())).toBe(true)
+  })
+})

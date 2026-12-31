@@ -26,11 +26,11 @@ function Shot({ night, p }: { night: Night; p: number }) {
 }
 
 /** Chooses one of 480 pictures, also with a finger on a phone, where one picture is less than a pixel wide. */
-function Choose({ label, value, onChange }: { label: string; value: number; onChange(p: number): void }) {
-  const id = useId(), go = (p: number) => onChange(Math.max(1, Math.min(PICTURES, p)))
+function Choose({ label, value, onChange, min = 1 }: { label: string; value: number; onChange(p: number): void; min?: 0 | 1 }) {
+  const id = useId(), go = (p: number) => onChange(Math.max(min, Math.min(PICTURES, p)))
   return (
-    <div className="field"><label htmlFor={id}>{label}</label><output htmlFor={id}>{value}, {time(value)}</output>
-      <input id={id} type="range" min={1} max={PICTURES} value={value} aria-valuetext={`Picture ${value}, ${time(value)}`} onChange={(e) => go(Number(e.target.value))} style={{ '--at': `${((value - 1) / (PICTURES - 1)) * 100}%` } as React.CSSProperties} />
+    <div className="field"><label htmlFor={id}>{label}</label><output htmlFor={id}>{value ? `${value}, ${time(value)}` : '22:00, she locks'}</output>
+      <input id={id} type="range" min={min} max={PICTURES} value={value} aria-valuetext={value ? `Picture ${value}, ${time(value)}` : '22:00, when she locks'} onChange={(e) => go(Number(e.target.value))} style={{ '--at': `${((value - min) / (PICTURES - min)) * 100}%` } as React.CSSProperties} />
       <div className="cake-by">{[-10, -1, 1, 10].map((d) => <button key={d} type="button" className="button small" onClick={() => go(value + d)} aria-label={`${Math.abs(d)} ${d < 0 ? 'back' : 'on'}`}>{d < 0 ? '−' : '+'}{Math.abs(d)}</button>)}</div></div>
   )
 }
@@ -58,7 +58,7 @@ function LookPart({ solved, next }: { solved(): void; next(): void }) {
   const says = found ? <><b>Picture {known.gone}, from {time(known.gone)}: the delivery driver.</b> He carries the cake to a birthday. The right cake, and the wrong day. {n > MOST ? `You needed ${n} looks. Nine are always enough: start again, and take the picture in the middle of what’s left each time.` : n < 8 ? `You needed only ${n} ${n === 1 ? 'look' : 'looks'}, so luck helped. With the middle of what’s left, nine are always enough, also without luck.` : `You needed ${n} looks. Picture after picture it would have been 287.`}</>
     : idle ? (p <= known.there ? <><b>You know this one already.</b> The cake was still there on {known.there ? `picture ${known.there}` : 'her way out'}, and that’s later. This look doesn’t count.</> : <><b>You know this one already.</b> {known.gone === PICTURES ? 'At 6:00 Ludmila stood in front of the empty window herself.' : `The cake was already gone on picture ${known.gone}, and that’s earlier.`} This look doesn’t count.</>)
       : !n ? <><b>On which picture is the cake gone for the first time?</b> There you see who took it. You may start with picture 1, or anywhere else.</>
-        : <><b>Picture {last}, {time(last!)}: the cake is {gone(1, last!) ? 'gone' : 'there'}.</b> So it’s {gone(1, last!) ? 'gone on all later ones too' : 'there on all earlier ones too'}. One look, and {did} {did === 1 ? 'picture is' : 'pictures are'} done. {n >= MOST ? 'Nine looks are over. Go on, or start again and look for the picture that does the most work.' : did * 5 < won ? 'Which picture would do more?' : ''}</>
+        : <><b>Picture {last}, {time(last!)}: the cake is {gone(1, last!) ? 'gone' : 'there'}.</b> {gone(1, last!) ? 'So it’s gone on all later ones too.' : last === 1 ? 'It’s the first picture of the night.' : 'So it’s there on all earlier ones too.'} One look, and {did} {did === 1 ? 'picture is' : 'pictures are'} done. {n >= MOST ? 'Nine looks are over. Go on, or start again and look for the picture that does the most work.' : did * 5 < won ? 'Which picture would do more?' : ''}</>
   return (
     <>
       <div className="cake-grid"><Shot night={1} p={shown} />
@@ -100,20 +100,20 @@ function RulePart({ solved, next }: { solved(): void; next(): void }) {
 }
 
 function RosePart({ solved }: { solved(): void }) {
-  const [from, setFrom] = useState(0), [ran, setRan] = useState<number | null>(null)
+  const [from, setFrom] = useState(0), [ran, setRan] = useState<number | null>(null), [seen, setSeen] = useState(false)
   const start = ran ?? from, broken = start > 0 && gone(2, start), run = search({ move: 'on', stop: 'touch' }, 2, start), sure = !broken && run.right === 380 && start >= 250
-  const says = ran === null ? <><b>A week later another cake is gone.</b> {from ? `The left finger starts on picture ${from}.` : 'Ludmila puts her left finger on 22:00, when the cake was there, and her right one on 6:00.'} Let her search.</>
+  const says = ran === null ? (from ? <><b>{seen ? '' : 'A week later another cake is gone. '}Her left finger is on picture {from}, from {time(from)}.</b> Let her search.</> : <><b>A week later another cake is gone.</b> Ludmila puts her left finger on 22:00, when the cake was there, and her right one on 6:00. Let her search.</>)
     : broken ? <><b>On picture {start} the window is empty.</b> The left finger stands for “here the cake is there”. If that’s wrong before the first look, the answer means nothing. Put it on another picture.</>
       : run.right === 230 ? <><b>After {run.looks.length} looks she has picture 230, from 1:50: Quim.</b> “I only repaired a rose! At ten past two it was back in the window.” One look fell into those 20 minutes and said “gone”, so she threw away the night after it. Put her left finger where the cake is back.</>
-        : sure ? <><b>Picture 380, from 4:20: the delivery driver.</b> This time it’s a christening. After 2:10 the cake left the window only once, so the promise leads to the right picture, after {run.looks.length} looks.</>
-          : <><b>Picture 380 is the right one, but only by luck.</b> Between her fingers the cake left twice, and no look fell into the 20 minutes of the repair. With another start the same search says 230. Put her left finger where the cake is back for good.</>
+        : sure ? <><b>Picture 380, from 4:20: the delivery driver.</b> This time it’s a christening. After 2:10 the cake went away only once, so the promise leads to the right picture, after {run.looks.length} looks.</>
+          : <><b>Picture 380, from 4:20: the delivery driver. That’s the right picture, but only by luck.</b> The cake was away once before. From 1:50 to 2:10 Quim had it, to repair a rose. No look fell into those 20 minutes. With her left finger on 22:00 the same search ends on picture 230 and shows Quim. Put her left finger where the cake is back for good.</>
   return (
     <>
       <div className="cake-grid"><Shot night={2} p={ran === null || broken ? start : run.right} />
         <div>
-          {ran === null ? <Strip there={[]} away={[]} at={from} /> : <Strip there={[[0, 230], [250, 380]]} away={[[230, 250], [380, PICTURES]]} marks={broken ? [] : run.looks.map((x) => x.p)} at={start} />}<Key />
-          <Choose label="Her left finger" value={Math.max(1, from)} onChange={(p) => { setFrom(p); setRan(null) }} />
-          <div className="hero-row flat"><button type="button" className="button primary" onClick={() => { setRan(from); if (from >= 250 && !gone(2, from)) solved() }}>Let her search</button><button type="button" className="button" onClick={() => { setFrom(0); setRan(null) }} aria-disabled={!from}>Back to 22:00</button></div>
+          {!seen ? <Strip there={[]} away={[]} at={from} /> : <Strip there={[[0, 230], [250, 380]]} away={[[230, 250], [380, PICTURES]]} marks={ran === null || broken ? [] : run.looks.map((x) => x.p)} at={start} />}<Key />
+          <Choose label="Her left finger" min={0} value={from} onChange={(p) => { setFrom(p); setRan(null) }} />
+          <div className="hero-row flat"><button type="button" className="button primary" onClick={() => { setRan(from); setSeen(true); if (from >= 250 && !gone(2, from)) solved() }}>Let her search</button><button type="button" className="button" onClick={() => { setFrom(0); setRan(null) }} aria-disabled={!from}>Back to 22:00</button></div>
         </div></div>
       <p className={`verdict-box ${ran === null ? '' : sure ? 'ok' : 'bad'}`} role="status">{says}</p>
       {ran !== null && !broken && <p className="note">Her looks: {run.looks.map((x) => `${x.p} ${x.gone ? 'gone' : 'there'}`).join(', ')}.</p>}
