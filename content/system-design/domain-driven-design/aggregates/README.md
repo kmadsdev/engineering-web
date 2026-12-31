@@ -652,15 +652,15 @@ The second price of a large aggregate has nothing to do with collisions. Whoever
 ```text
 $ python3 pg.py load
 lines  whole order ms  root only ms
-    1            0.04          0.05
-   10            0.06          0.04
-  100            0.07          0.04
- 1000            0.38          0.06
- 4000            1.19          0.04
-10000            5.12          0.04
+    1            0.03          0.03
+   10            0.04          0.04
+  100            0.06          0.04
+ 1000            0.33          0.04
+ 4000            0.92          0.03
+10000            2.17          0.04
 ```
 
-A hundred lines cost 0.07 ms, 4,000 cost 1.2 ms, about 30 times as much as the root alone, and 10,000 cost 5 ms, a quarter of our t of 20 ms. This is the smallest price there is: one fast machine, no network, and no program that makes 10,000 objects out of the rows. So for an order the size is no problem. For a list that grows for years it is, and it comes slowly.
+A hundred lines cost 0.06 ms, 4,000 cost 0.92 ms, about 30 times as much as the root alone, and 10,000 cost 2.17 ms, about a tenth of our t of 20 ms. This is the smallest price there is: one fast machine, no network, and no program that makes 10,000 objects out of the rows. So for an order the size is no problem. For a list that grows for years it is, and it comes slowly.
 
 Larger t means more collisions, so both prices multiply. And the total on the root is worth its 4 bytes: with it, `add_line` needs *no* line at all, only budget, total and version.
 

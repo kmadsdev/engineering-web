@@ -26,11 +26,11 @@ function Shot({ night, p }: { night: Night; p: number }) {
 }
 
 /** Chooses one of 480 pictures, also with a finger on a phone, where one picture is less than a pixel wide. */
-function Choose({ label, value, onChange, min = 1 }: { label: string; value: number; onChange(p: number): void; min?: 0 | 1 }) {
+function Choose({ label, value, onChange, min = 1, onEnter }: { label: string; value: number; onChange(p: number): void; min?: 0 | 1; onEnter?(): void }) {
   const id = useId(), go = (p: number) => onChange(Math.max(min, Math.min(PICTURES, p)))
   return (
     <div className="field"><label htmlFor={id}>{label}</label><output htmlFor={id}>{value ? `${value}, ${time(value)}` : '22:00, she locks'}</output>
-      <input id={id} type="range" min={min} max={PICTURES} value={value} aria-valuetext={value ? `Picture ${value}, ${time(value)}` : '22:00, when she locks'} onChange={(e) => go(Number(e.target.value))} style={{ '--at': `${((value - min) / (PICTURES - min)) * 100}%` } as React.CSSProperties} />
+      <input id={id} type="range" min={min} max={PICTURES} value={value} aria-valuetext={value ? `Picture ${value}, ${time(value)}` : '22:00, when she locks'} onChange={(e) => go(Number(e.target.value))} onKeyDown={onEnter && ((e) => { if (e.key === 'Enter') onEnter() })} aria-keyshortcuts={onEnter && 'Enter'} style={{ '--at': `${((value - min) / (PICTURES - min)) * 100}%` } as React.CSSProperties} />
       <div className="cake-by">{[-10, -1, 1, 10].map((d) => <button key={d} type="button" className="button small" onClick={() => go(value + d)} aria-label={`${Math.abs(d)} ${d < 0 ? 'back' : 'on'}`}>{d < 0 ? '−' : '+'}{Math.abs(d)}</button>)}</div></div>
   )
 }
@@ -64,7 +64,7 @@ function LookPart({ solved, next }: { solved(): void; next(): void }) {
       <div className="cake-grid"><Shot night={1} p={shown} />
         <div>
           <Strip there={[[0, known.there]]} away={known.gone < PICTURES ? [[known.gone, PICTURES]] : []} marks={looks} at={found ? undefined : p} /><Key />
-          <Choose label="Picture" value={p} onChange={setP} />
+          <Choose label="Picture" value={p} onChange={setP} onEnter={go} />
           <div className="hero-row flat"><button type="button" className="button primary" onClick={go} aria-disabled={found}>Look at it</button><button type="button" className="button" onClick={again} aria-disabled={!n}>Start again</button></div>
         </div></div>
       <p className={`verdict-box ${found ? (n <= MOST ? 'ok' : '') : ''}`} role="status">{says}</p>
