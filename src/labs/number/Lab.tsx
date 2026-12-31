@@ -38,7 +38,7 @@ function Plan({ onDone }: { onDone(): void }) {
         <p /><div className="lane-times">{[[0, '8 p.m.'], [MOVES, '11 p.m.'], [5 * H, '1 a.m.']].map(([t, s]) => <span key={s} style={{ left: `${(Number(t) / end) * 100}%` }}>{s}</span>)}</div>
       </div>
       <p className={`verdict-box ${p.minutes <= 1 ? 'ok' : 'bad'}`} role="status">{p.minutes <= 1
-        ? <><b>After {clock(p.until)} nobody goes to No. 12 any more.</b> The price: until the move, one busy hostel may call you up to {fmt(p.calls)} times, not once or twice.{cut < 2 * H && ' You could change it a little later and get fewer calls.'}</>
+        ? <><b>After {clock(p.until)} nobody goes to No. 12 any more.</b> One minute is the shortest line you have, and with it a move is known almost at once. The price: until the move, one busy hostel may call you up to {fmt(p.calls)} times, not once or twice.{cut < H ? ' Change it later and you get fewer calls. Nine o’clock is early enough.' : ' Nine o’clock is the latest time that works: a note from just before nine is good until just before eleven.'}</>
         : <><b>Until {clock(p.until)} a porter can still send people to No. 12.</b> {!changed ? 'Somebody copied your line just before eleven, and it was good for two hours.' : p.old > p.late ? `Somebody copied the old line just before ${clock(cut)}, and that note is good for two hours. Your change came too late for it.` : 'The old notes are all gone. But the short line is still copied just before eleven, and it could be shorter.'}</>}</p>
     </section>)
 }

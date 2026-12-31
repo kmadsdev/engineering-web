@@ -35,7 +35,7 @@ export default function WhichLabelWins({ onSolved }: LabProps) {
     if (!said) return 'Compare the lamps from the left. A label fits if all of its lamps are the same as those of the letter. Several fit, and the longest one wins.'
     const { a, l } = said, best = winner(WALL, a)!, off = differs(a, l), all = WALL.filter((x) => fits(a, x))
     if (best === l) return <><b>Right: {dots(a)} goes to {l.to}.</b> {all.length === 1 ? 'Only the hole without a label fits. It takes everything that nobody else wants.' : `${all.length === 2 ? 'Two holes fit' : all.length === 3 ? 'Three holes fit' : 'All four holes fit'}, and this one has the longest label.`}{letter === undefined && ' That was the last letter.'}</>
-    return off >= 0 ? <><b>{written(l)} doesn’t fit.</b> Lamp {off + 1} is {lamps(l.net)[off] ? 'on in the label and off in the letter' : 'off in the label and on in the letter'}.</> : <><b>{written(l)} fits, but a longer label fits too.</b> The longer it is, the more exactly somebody has thought about this letter.</>
+    return off >= 0 ? <><b>{written(l)} doesn’t fit.</b> Lamp {off + 1} is {lamps(l.net)[off] ? 'on in the label and off in the letter' : 'off in the label and on in the letter'}.</> : <><b>{l.len ? `${written(l)} fits, but a longer label fits too.` : 'The hole without a label takes any letter, but a label fits this one.'}</b> The longer a label is, the more exactly somebody has thought about this letter.</>
   }
   const ends = VISITORS.map((a) => arrives(a, stranger, answer)), gone = ends.filter((x) => x !== 'YouTube').length
   return (
@@ -63,14 +63,14 @@ export default function WhichLabelWins({ onSolved }: LabProps) {
       </section>}
       {step > 1 && <section className="labels-part">
         <LabHeading>Somebody else’s label</LabHeading>
-        <p className="note">February 24, 2008. YouTube has told the whole internet its label {written(YOURS)}. At 18:47 a provider in Pakistan, which has to block YouTube at home, tells the world a longer one for a part of it: {written(THEIRS)}. The five visitors are made up.</p>
-        <div className="late-set stranger-set"><Pick label="Pakistan’s label" value={stranger ? 'yes' : 'no'} options={[['no', 'not yet'], ['yes', 'hangs there']]} onChange={(v) => setStranger(v === 'yes')} />
+        <p className="note">February 24, 2008. YouTube has told the whole internet its label {written(YOURS)}. At 18:47 UTC Pakistan Telecom, which has to block YouTube at home, announces a longer one for a part of it: {written(THEIRS)}. The label doesn’t stay in the country. The five visitors are made up.</p>
+        <div className="late-set stranger-set"><Pick label="Pakistan Telecom’s label" value={stranger ? 'yes' : 'no'} options={[['no', 'not yet'], ['yes', 'hangs there']]} onChange={(v) => setStranger(v === 'yes')} />
           <Pick label="YouTube adds" value={answer} options={[['none', 'nothing'], ['same', 'the same /24'], ['two', 'two /25']]} onChange={setAnswer} /></div>
         <ul className="sack plain">{VISITORS.map((a, i) => <li key={a}><code>{dots(a)}</code><Status kind={ends[i] === 'YouTube' ? 'ok' : ends[i] === 'both' ? 'warn' : 'bad'}>{ends[i] === 'both' ? 'here or there' : `to ${ends[i]}`}</Status></li>)}</ul>
         <p className={`verdict-box ${!stranger ? 'info' : gone ? 'bad' : 'ok'}`} role="status">{!stranger ? <>Everything for YouTube arrives there. Now let the other label hang.</>
           : answer === 'none' ? <><b>{gone} of 5 go to Pakistan.</b> Routers don’t ask whose address it is. 24 lamps beat 22. What can YouTube add?</>
             : answer === 'same' ? <><b>Now the same label hangs there twice.</b> Each router chooses, for example by the shorter way. That’s what YouTube did at 20:07, and it helped only in part.</>
-              : <><b>Everything is back.</b> {list(ANSWERS.two.map(written))} are longer than Pakistan’s label. YouTube did this at 20:18. It helps only at networks that accept a /25, and most stop at /24.</>}</p>
+              : <><b>On this wall everything is back.</b> {list(ANSWERS.two.map(written))} are longer than Pakistan Telecom’s label. YouTube did this at 20:18. It helps only at networks that accept a /25, and most stop at /24. The day ended at 21:01, when Pakistan Telecom’s own provider took the wrong label down.</>}</p>
       </section>}
     </div>
   )

@@ -27,7 +27,8 @@ export default function KeepTheStoneBusy({ onSolved }: LabProps) {
     : !full ? <><b>The first baskets are on the way.</b> {who === 'carmen' ? 'Carmen tips two new ones for each bell. Move the time forward.' : 'Move the time forward.'}</>
       : who === 'you' ? (s.fallen ? <><b>The stone is always busy, but {s.fallen} baskets lie in the grass.</b> The chute has no room for so many, and nobody tells you.</>
         : s.chute > 1 ? <><b>The stone is always busy, but {s.chute} baskets only wait.</b> They make nothing faster. The bell comes after {fmt(s.bell)} s, and the shortest possible is 10 s.</>
-          : <><b>That’s the number.</b> Four baskets slide, one is ground{s.chute ? ', and one waits' : ', and none waits'}. One basket every two seconds, ten seconds on the way: 10 / 2 = 5. But you could look behind the wall. Carmen and Esteban can’t.</>)
+          : s.chute ? <><b>Nearly: the stone is always busy, and one basket waits.</b> With five none would wait: four slide, and one is ground. One basket every two seconds, ten seconds on the way: 10 / 2 = 5. But you could look behind the wall. Carmen and Esteban can’t.</>
+            : <><b>That’s the number.</b> Four baskets slide, one is ground, and none waits. One basket every two seconds, ten seconds on the way: 10 / 2 = 5. But you could look behind the wall. Carmen and Esteban can’t.</>)
         : who === 'carmen' ? (cut && t - cut.t < 60 ? <><b>At {time(cut.t)} a number is missing.</b> {cut === d.cuts[0] ? `It fell ${fmt(Math.round(cut.t) - Math.round(d.falls[0]))} s earlier, but the news had to wait in the full chute too. ` : ''}She halves what she has under way, from {fmt(Math.round(cut.from))} to {fmt(Math.round(cut.to))}.</>
           : s.fallen && !cut ? <><b>{s.fallen === 1 ? 'A basket has' : `${s.fallen} baskets have`} fallen, and Carmen doesn’t know it.</b> All bells so far were in order. They only come later and later.</>
             : <><b>{cut ? 'Carmen adds one basket per round, until the next one falls.' : 'Carmen hears nothing bad, so she adds more and more.'}</b> The stone is busy, and {s.chute} baskets wait. The bell comes after {secs(s.bell)}.</>)
@@ -60,13 +61,13 @@ export default function KeepTheStoneBusy({ onSolved }: LabProps) {
         <p className="note">Baskets in the chute during half an hour.</p>
         {who === 'carmen' && d.falls.length > 0 && <div className="hero-row flat"><button type="button" className="button" onClick={() => setT(Math.ceil(d.falls[0]))}>The first basket falls</button><button type="button" className="button" onClick={() => setT(Math.ceil(d.cuts[0].t))}>She hears of it</button></div>}
       </div>
-      <p className={`verdict-box ${!full ? 'info' : s.fallen || s.chute > 8 ? 'bad' : 'ok'}`} role="status">{verdict}{step === 3 && who === 'carmen' && length === 'long' && one < 300 && ' Go on in time. The chute isn’t long enough yet to need five minutes.'}{step > 0 && step < 4 && who === 'you' && ' Now let somebody else decide.'}</p>
+      <p className={`verdict-box ${!full ? 'info' : s.fallen || s.chute > 8 ? 'bad' : 'ok'}`} role="status">{verdict}{step === 3 && who === 'carmen' && length === 'long' && one < 300 && ' Go on in time. Five minutes are 150 baskets in front of the small one, at two seconds each.'}{step > 0 && step < 4 && who === 'you' && ' Now let somebody else decide.'}</p>
       <dl className="lab-facts">
         <Fact name="The stone is busy" state={full ? 'ok' : 'warn'} note="in the last minute">{fmt(share * 100)} %</Fact>
         <Fact name="The bell comes after" state={s.bell > 30 ? 'warn' : undefined} note="from tipping to ringing">{s.bell ? secs(s.bell) : 'not yet'}</Fact>
         <Fact name="One small basket, tipped now" state={one >= 60 ? 'bad' : one > 30 ? 'warn' : 'ok'} note="it stands behind all the others, like a word of a call behind a film">{secs(one)}</Fact>
       </dl>
-      <p className="note after">With whole baskets Esteban measures coarsely, so about five still wait. A computer’s packets are much smaller. There the same rule needs 41 ms on a line whose shortest time is 40.</p>
+      {who === 'esteban' && <p className="note after">About five baskets still wait with Esteban, so his bell comes after about 20 seconds, not 10. He can only count whole baskets, and that’s a coarse measure. A computer’s packets are much smaller. On the home line of the page the same rule gets its answer after 41 ms on average, and the shortest possible time is 40 ms.</p>}
     </div>
   )
 }
