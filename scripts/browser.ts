@@ -132,10 +132,12 @@ const tests: Record<string, () => Promise<void>> = {
   },
   async search() {
     const page = await open('/subjects/cloud')
+    ok((await page.locator('.menu li .badge').count()) === 1 && /Networking New/.test((await page.locator('.menu li:has(.badge)').textContent())!), 'the menu doesn’t name the new area')
     await page.keyboard.press('/')
     await page.keyboard.type('lease tok')
     await page.locator('#hits li').first().waitFor()
     ok((await page.locator('#hits li b').first().innerText()) === 'Lease Tokens', 'the search doesn’t find Lease Tokens first')
+    ok((await page.locator('#hits .hit-side .note').first().innerText()) === 'Cache-Aside, System Design', 'a topic in the search doesn’t name its area')
     await page.keyboard.press('Enter')
     await page.waitForURL('**/cache-aside#rr-11')
     await page.locator('#tab-under-the-hood[aria-selected=true]').waitFor()
@@ -154,6 +156,31 @@ const tests: Record<string, () => Promise<void>> = {
     await page.keyboard.press('Escape')
     ok(!(await page.locator('.split').count()), 'Escape doesn’t close the details')
     await page.close()
+    // The filter with the keyboard alone, and with a finger
+    for (const w of [1440, 390]) {
+      const p = await open('/subjects/networking', { w }), rows = () => p.locator('#subjects tbody tr').count(), use = async (name: string) => { const b = p.locator('#subjects').getByRole('button', { name, exact: true }); if (w < 700) await b.tap(); else { await b.focus(); await p.keyboard.press('Space') } }
+      const all = await rows(), field = p.getByLabel('Find subjects')
+      if (w < 700) await field.tap(); else await field.focus()
+      await p.keyboard.type('tcp')
+      const some = await rows()
+      ok(some > 2 && some < all, `filter ${w}: “tcp” leaves ${some} of ${all} rows`)
+      await use('Learning path')
+      const ready = await rows()
+      ok(ready > 0 && ready < some && (await p.locator('#subjects tbody .d-deep').count()) === ready, `filter ${w}: “Learning path” leaves ${ready} of ${some} rows`)
+      if (w > 700) ok(await p.evaluate(() => document.activeElement?.textContent === 'Learning path'), 'filter: the button loses the keyboard')
+      await field.fill('no such subject')
+      await use('Clear the filter')
+      ok((await rows()) === all && (await field.inputValue()) === '', `filter ${w}: it isn’t clear again`)
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `filter ${w}: the page scrolls sideways`)
+      await p.close()
+    }
+    // No chapter and no lab stands alone in its row
+    for (const a of AREAS) for (const w of [1440, 1024]) {
+      const p = await open(`/subjects/${a.slug}`, { w })
+      const lonely = await p.locator('.cards.three').evaluateAll((l) => l.filter((g) => { const tops = [...g.children].map((e) => Math.round(e.getBoundingClientRect().top)), last = g.lastElementChild!; return tops.length > 1 && tops.filter((t) => t === tops.at(-1)).length === 1 && last.getBoundingClientRect().width < g.getBoundingClientRect().width - 2 }).length)
+      ok(!lonely, `${a.slug} ${w}: a card stands alone in its row`)
+      await p.close()
+    }
   },
   async motion() {
     const page = await open(`${CA}#rr-10`)
@@ -455,6 +482,10 @@ const tests: Record<string, () => Promise<void>> = {
       await p.close()
       p = await at('leader')
       const ticks = () => p.locator('.goals .done').count()
+      if (w < 700) {
+        await p.locator('.machines').evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 100))
+        ok(await p.evaluate(() => [...document.querySelectorAll('.machine')].at(-1)!.getBoundingClientRect().bottom <= document.querySelector('.post-bar')!.getBoundingClientRect().top), 'leader: not all five machines fit above the bar on a phone')
+      }
       await press(p, 'Cut off S1', 'S3: ask for votes')
       ok(/S3 to S2:[^]*lead term 8/.test(await p.locator('.post-next').innerText()), 'leader: the first message isn’t a question for S2')
       await press(p, 'Next message')

@@ -143,7 +143,7 @@ export const LABS: Lab[] = [
     task: 'Get two machines that both believe they lead. Then lose an order, and try to lose a confirmed one.',
     about: 'Five machines, one list of orders, and every message in your hands.',
     topics: [{ path: RA, id: 'fl-08', title: 'Leader Election' }, { path: RA, id: 'sl-12', title: 'Leader Cut Off Mid-Entry' }, { path: RA, id: 'me-14', title: 'RequestVote & Up-to-Date Check' }, { path: RA, id: 'sp-22', title: 'Leader Completeness' }],
-    height: [950, 1560], load: () => import('./leader/Lab'),
+    height: [950, 1370], load: () => import('./leader/Lab'),
   },
   {
     id: 'late', area: 'distributed-systems', title: 'The late writer',
@@ -192,7 +192,7 @@ export const LABS: Lab[] = [
     task: 'Find the number of baskets that keeps the stone busy and lets nobody wait. Then see how two people find it who can’t look.',
     about: 'A millstone behind a wall, a chute that fills, and a bell that rings late.',
     topics: [{ path: CC, id: 'id-02', title: 'Two at One Chute' }, { path: CC, id: 'id-01', title: 'The Bell Behind the Wall' }, { path: CC, id: 'sm-11', title: 'First Second in Slow Motion' }, { path: BW, id: 'dl-06', title: 'Bufferbloat' }, { path: BW, id: 'ca-08', title: 'Bandwidth-Delay Product' }],
-    height: [900, 1400], load: () => import('./stone/Lab'),
+    height: [830, 1400], load: () => import('./stone/Lab'),
   },
   {
     id: 'longest', area: 'networking', title: 'Which label wins?',
